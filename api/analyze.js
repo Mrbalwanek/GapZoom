@@ -29,7 +29,8 @@ Return ONLY valid JSON matching this exact structure:
       "check_question": "1 quick intuition-check question before unlocking level 2.",
       "options": [
         { "text": "Plausible correct intuition", "correct": true },
-        { "text": "Common misconception", "correct": false }
+        { "text": "Common misconception 1", "correct": false },
+        { "text": "Common misconception 2", "correct": false }
       ],
       "level2_deep": "Clear deeper 'aha!' mechanism showing the full cause-and-effect (2 sentences).",
       "root_cause": "Domain: Specific Missing Prerequisite",
@@ -40,23 +41,22 @@ Return ONLY valid JSON matching this exact structure:
     "question": "1 brand-new short scenario testing if the student can apply the main root concept somewhere else.",
     "options": [
       { "text": "Correct transfer answer", "correct": true },
-      { "text": "Plausible wrong answer", "correct": false }
+      { "text": "Plausible wrong answer 1", "correct": false },
+      { "text": "Plausible wrong answer 2", "correct": false }
     ],
     "explanation": "1-2 sentences explaining why."
   }
 }
 
 Rules:
-- Split into 2 to 5 key sentences max (if input is longer, pick the core sequential reasoning sentences verbatim). Keep "sentences" text and "jargon" KEYS verbatim in the original language of the input so inline highlighting matches.
-- Write ALL other fields (title, jargon VALUES, gap_label, level1_bridge, check_question, options, level2_deep, root_cause, root_tip, transfer_check) strictly in TARGET_LANG.
+- Split into 2 to 5 key sentences max (verbatim from input). Keep "sentences" text and "jargon" KEYS verbatim in the original language of the input so inline highlighting matches.
 - Create 1 to 3 gaps between the most confusing transitions (after_sentence is 0-based index).
-- Keep options array length = 2, exactly one option true.
+- Provide exactly 3 options per question (1 true, 2 realistic misconceptions).
 - Keep jargon keys to 2-4 exact words/phrases present inside the sentences.
 `;
 
 const PREREQ_PROMPT = `
 Explain the missing prerequisite concept to a student in plain, intuitive everyday language.
-Write ALL values strictly in TARGET_LANG.
 Return ONLY valid JSON:
 {
   "analogy": "2 crisp sentences using an everyday physical analogy.",
@@ -85,7 +85,7 @@ module.exports = async (req, res) => {
       const rootCause = String(body.rootCause || "").slice(0, 200);
       const context = String(body.context || "").slice(0, 600);
       if (!rootCause) return res.status(400).json({ ok: false, error: "Missing rootCause." });
-      userPrompt = `${PREREQ_PROMPT.replaceAll("TARGET_LANG", targetLang)}\n\nMissing prerequisite: ${rootCause}\nContext: ${context}`;
+      userPrompt = `${PREREQ_PROMPT}\n\nMissing prerequisite: ${rootCause}\nContext: ${context}\n\nCRITICAL LANGUAGE RULE: Write ALL JSON values strictly in ${targetLang}. Do NOT reply in English unless the requested language is English.`;
     } else {
       const text = String(body.text || "").trim();
       if (text.length < 25) {
@@ -94,7 +94,7 @@ module.exports = async (req, res) => {
       if (text.length > 2400) {
         return res.status(400).json({ ok: false, error: "Text is too long (max 2400 characters)." });
       }
-      userPrompt = `${ANALYZE_SCHEMA_PROMPT.replaceAll("TARGET_LANG", targetLang)}\n\nINPUT TEXT:\n"""\n${text}\n"""`;
+      userPrompt = `${ANALYZE_SCHEMA_PROMPT}\n\nINPUT TEXT:\n"""\n${text}\n"""\n\nCRITICAL LANGUAGE RULE: Write "title", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in ${targetLang}. Keep ONLY "sentences" and "jargon" KEYS copied verbatim from INPUT TEXT. Do NOT output English explanations unless the target language is English.`;
     }
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
@@ -108,7 +108,7 @@ module.exports = async (req, res) => {
         contents: [{ parts: [{ text: userPrompt }] }],
         generationConfig: {
           responseMimeType: "application/json",
-          temperature: 0.3
+          temperature: 0.25
         }
       })
     });

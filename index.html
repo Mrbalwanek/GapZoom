@@ -25,7 +25,7 @@
         <strong id="progress-val">0 / 3</strong>
       </div>
 
-      <button id="profile-btn" class="profile-chip" type="button" title="Local profile & XP (saved in browser)">
+      <button id="profile-btn" class="profile-chip" type="button" title="Local profile & XP">
         <span id="profile-lvl">LVL 1</span>
         <strong id="profile-xp">0 XP</strong>
       </button>
@@ -39,20 +39,6 @@
       <button id="theme-btn" class="top-btn" aria-label="Toggle theme">☾</button>
     </div>
   </header>
-
-  <!-- LOCAL PROFILE DRAWER -->
-  <section id="profile-drawer" class="drawer-wrap hidden">
-    <div class="drawer-card profile-card">
-      <div class="drawer-head">
-        <div>
-          <span id="profile-kicker" class="kicker"></span>
-          <h2 id="profile-title"></h2>
-        </div>
-        <button id="close-profile-btn" class="top-btn"></button>
-      </div>
-      <div id="profile-body"></div>
-    </div>
-  </section>
 
   <div class="strip">
     <div id="tabs" class="tabs"></div>
@@ -98,6 +84,17 @@
     <section id="main-card" class="main-card"></section>
     <aside id="side" class="side"></aside>
   </main>
+
+  <!-- PROFILE MODAL OVERLAY -->
+  <div id="profile-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="profile-kicker" class="kicker"></span>
+        <button id="close-profile-btn" class="top-btn">✕</button>
+      </div>
+      <div id="profile-body"></div>
+    </div>
+  </div>
 
   <div id="xp-toast" class="xp-toast hidden" aria-live="polite"></div>
 

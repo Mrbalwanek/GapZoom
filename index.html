@@ -24,6 +24,12 @@
         <span id="progress-lbl">STEPS</span>
         <strong id="progress-val">0 / 3</strong>
       </div>
+
+      <button id="profile-btn" class="profile-chip" type="button" title="Local profile & XP (saved in browser)">
+        <span id="profile-lvl">LVL 1</span>
+        <strong id="profile-xp">0 XP</strong>
+      </button>
+
       <div class="lang-group" role="group" aria-label="Language">
         <button class="top-btn" data-lang="en">EN</button>
         <button class="top-btn" data-lang="pl">PL</button>
@@ -34,12 +40,26 @@
     </div>
   </header>
 
+  <!-- LOCAL PROFILE DRAWER -->
+  <section id="profile-drawer" class="drawer-wrap hidden">
+    <div class="drawer-card profile-card">
+      <div class="drawer-head">
+        <div>
+          <span id="profile-kicker" class="kicker"></span>
+          <h2 id="profile-title"></h2>
+        </div>
+        <button id="close-profile-btn" class="top-btn"></button>
+      </div>
+      <div id="profile-body"></div>
+    </div>
+  </section>
+
   <div class="strip">
     <div id="tabs" class="tabs"></div>
     <button id="paste-btn" class="cta-paste"></button>
   </div>
 
-  <!-- COLLAPSIBLE LIVE AI INPUT -->
+  <!-- COLLAPSIBLE LIVE AI + FILE UPLOAD INPUT -->
   <section id="custom-drawer" class="drawer-wrap hidden">
     <div class="drawer-card">
       <div class="drawer-head">
@@ -49,10 +69,24 @@
         </div>
         <button id="cancel-custom-btn" class="top-btn"></button>
       </div>
-      <textarea id="custom-text" rows="4"></textarea>
+
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <input id="file-input" type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" hidden />
+        <div class="dropzone-inner">
+          <span class="drop-icon">📎</span>
+          <div>
+            <strong id="dropzone-label"></strong>
+            <div id="dropzone-sub" class="drop-sub"></div>
+          </div>
+        </div>
+        <span id="file-chip" class="file-chip hidden"></span>
+      </div>
+
+      <textarea id="custom-text" rows="5"></textarea>
       <div class="drawer-foot">
         <div class="drawer-left">
           <button id="sample-fill-btn" class="link-btn" type="button"></button>
+          <span id="char-count" class="char-count">0 / 2400</span>
           <span id="analyze-status" class="msg" style="margin:0;"></span>
         </div>
         <button id="analyze-btn" class="btn-burg"></button>
@@ -64,6 +98,8 @@
     <section id="main-card" class="main-card"></section>
     <aside id="side" class="side"></aside>
   </main>
+
+  <div id="xp-toast" class="xp-toast hidden" aria-live="polite"></div>
 
   <script type="module" src="app.js"></script>
 </body>

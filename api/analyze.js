@@ -47,7 +47,7 @@ Return ONLY valid JSON matching this exact structure:
 }
 
 Rules:
-- Split into 2 to 5 sentences max. Keep "sentences" text and "jargon" KEYS verbatim in the original language of the input so inline highlighting matches.
+- Split into 2 to 5 key sentences max (if input is longer, pick the core sequential reasoning sentences verbatim). Keep "sentences" text and "jargon" KEYS verbatim in the original language of the input so inline highlighting matches.
 - Write ALL other fields (title, jargon VALUES, gap_label, level1_bridge, check_question, options, level2_deep, root_cause, root_tip, transfer_check) strictly in TARGET_LANG.
 - Create 1 to 3 gaps between the most confusing transitions (after_sentence is 0-based index).
 - Keep options array length = 2, exactly one option true.
@@ -91,8 +91,8 @@ module.exports = async (req, res) => {
       if (text.length < 25) {
         return res.status(400).json({ ok: false, error: "Paste at least 25 characters (2+ sentences work best)." });
       }
-      if (text.length > 1800) {
-        return res.status(400).json({ ok: false, error: "Text is too long (max 1800 characters)." });
+      if (text.length > 2400) {
+        return res.status(400).json({ ok: false, error: "Text is too long (max 2400 characters)." });
       }
       userPrompt = `${ANALYZE_SCHEMA_PROMPT.replaceAll("TARGET_LANG", targetLang)}\n\nINPUT TEXT:\n"""\n${text}\n"""`;
     }

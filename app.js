@@ -1,181 +1,141 @@
-const I18N = {
+const UI = {
   en: {
-    brandSub: "Zoom into skipped steps",
-    depth: "Depth",
-    examples: "Examples",
-    pasteBtn: "+ Paste any text",
-    drawerKicker: "Live AI Analysis",
+    sub: "Unfold skipped steps in any dense text",
+    steps: "STEPS",
+    paste: "+ Paste your text",
+    drawerKicker: "Live AI Analyzer",
     drawerTitle: "Paste any confusing paragraph",
-    drawerPlaceholder: "Paste a dense textbook paragraph, documentation, or AI explanation (English, Polish, Spanish, German, etc.)...",
-    trySamplePrompt: "Fill with Quantum example",
-    samplePromptText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
+    placeholder: "Paste a dense textbook paragraph, docs, or AI explanation (any language)...",
+    fillSample: "Try Quantum example",
+    sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Close",
-    scanBtn: "Map hidden steps",
+    scanBtn: "Map hidden steps →",
     scanning: "Mapping gaps...",
-    badgeSample: "Interactive sample",
-    badgeAI: "Live AI map",
-    hint: "Tap highlighted terms or gaps",
-    zoomPrompt: "Zoom into gap",
-    l1Tag: "Level 1 · Missing step",
-    intuitionLabel: "Quick intuition check:",
-    tryAgain: "Not quite — reread Level 1 above and try the other option.",
-    l2Tag: "Level 2 · Full mechanism",
-    radarKicker: "Diagnostic map",
-    radarTitle: "What actually blocked you",
-    waitingTitle: "Nothing opened yet",
-    waitingDesc: "Tap a dashed gap inside the text to reveal the hidden reasoning step and diagnose the prerequisite.",
-    rootLabel: "Missing prerequisite",
-    flowS1: "Surface sentence A",
-    flowGap: "Hidden bridge",
-    flowS2: "Surface sentence B",
-    flowRoot: "Underlying rule",
-    prereqBtn: "Learn this prerequisite (30s)",
-    prereqLoading: "Loading brief...",
-    prereqTag: "30-second brief",
-    analogy: "Analogy",
-    rule: "Core rule",
-    example: "Example",
-    transferTag: "Transfer check",
-    transferLockedTitle: "Locked",
-    transferLockedDesc: "Unlock Level 2 on any gap to test the same concept in a brand-new context.",
-    transferReadyTitle: "Apply it somewhere new",
-    transferOk: "Transfer verified.",
-    transferBad: "Same rule applies:",
+    kickerSample: "Interactive example",
+    kickerAI: "Live AI map",
+    gapBtn: "Unfold skipped step",
+    openTag: "OPEN",
+    l1: "Level 1 · Hidden bridge",
+    check: "Quick intuition check:",
+    wrong: "Not quite — check Level 1 above and try the other option.",
+    l2: "Level 2 · Full mechanism",
+    radar: "Root blocker",
+    waitTitle: "Click the burgundy gap bar",
+    waitDesc: "Unfold the gap between sentences to see which missing prerequisite actually blocked you.",
+    briefBtn: "Teach this prerequisite (30s) →",
+    briefLoading: "Preparing brief...",
+    briefTag: "30-second brief",
+    analogy: "Analogy", rule: "Rule", example: "Example",
+    trTag: "Transfer Check",
+    trLock: "Unlocks once you pass Level 2.",
+    trTitle: "New context, same rule",
+    trOk: "✓ Nailed it — transfer verified!",
+    trBad: "✕ Watch the rule:",
     errShort: "Paste at least 2 sentences (25+ characters).",
-    errLocal: "Live AI needs Vercel deployment (or vercel dev). The 3 examples work offline."
+    errLocal: "Live AI runs on Vercel. The 3 built-in examples work offline too."
   },
   pl: {
-    brandSub: "Rozwiń pominięte kroki",
-    depth: "Głębia",
-    examples: "Przykłady",
-    pasteBtn: "+ Wklej własny tekst",
+    sub: "Rozwiń pominięte kroki w trudnym tekście",
+    steps: "KROKI",
+    paste: "+ Wklej własny tekst",
     drawerKicker: "Analiza AI na żywo",
     drawerTitle: "Wklej dowolny trudny akapit",
-    drawerPlaceholder: "Wklej trudny fragment podręcznika, artykułu, dokumentacji albo odpowiedzi z ChatGPT...",
-    trySamplePrompt: "Wstaw przykład z fizyki kwantowej",
-    samplePromptText: "Komputery kwantowe wykorzystują kubity w stanie superpozycji, co pozwala badać wiele możliwości naraz. Jednak pomiar kubitu natychmiast sprowadza go do jednego zera lub jedynki, dlatego algorytmy kwantowe używają interferencji, aby wzmocnić poprawną odpowiedź przed odczytem.",
+    placeholder: "Wklej trudny fragment podręcznika, artykułu, dokumentacji albo odpowiedzi z ChatGPT...",
+    fillSample: "Wstaw przykład kwantowy",
+    sampleText: "Komputery kwantowe wykorzystują kubity w stanie superpozycji, co pozwala badać wiele możliwości naraz. Jednak pomiar kubitu natychmiast sprowadza go do jednego zera lub jedynki, dlatego algorytmy kwantowe używają interferencji, aby wzmocnić poprawną odpowiedź przed odczytem.",
     close: "Zamknij",
-    scanBtn: "Rozbij na ukryte kroki",
+    scanBtn: "Znajdź ukryte kroki →",
     scanning: "Analizuję tekst...",
-    badgeSample: "Przykład interaktywny",
-    badgeAI: "Mapa AI na żywo",
-    hint: "Kliknij zaznaczone słowo lub lukę",
-    zoomPrompt: "Rozwiń ukryty krok",
-    l1Tag: "Poziom 1 · Pominięty krok",
-    intuitionLabel: "Szybkie sprawdzenie intuicji:",
-    tryAgain: "Nie do końca — zerknij wyżej na Poziom 1 i sprawdź drugą opcję.",
-    l2Tag: "Poziom 2 · Pełny mechanizm",
-    radarKicker: "Mapa blokady",
-    radarTitle: "Co naprawdę Cię zatrzymało",
-    waitingTitle: "Jeszcze nic nie otwarto",
-    waitingDesc: "Kliknij lukę między zdaniami w tekście, aby odsłonić brakujący krok i źródło problemu.",
-    rootLabel: "Brakująca podstawa",
-    flowS1: "Zdanie A z tekstu",
-    flowGap: "Ukryty pomost",
-    flowS2: "Zdanie B z tekstu",
-    flowRoot: "Głębsza zasada",
-    prereqBtn: "Wyjaśnij tę podstawę (30s)",
-    prereqLoading: "Przygotowuję...",
-    prereqTag: "Skrót w 30 sekund",
-    analogy: "Analogia",
-    rule: "Złota zasada",
-    example: "Przykład",
-    transferTag: "Sprawdzenie transferu",
-    transferLockedTitle: "Zablokowane",
-    transferLockedDesc: "Odblokuj Poziom 2 w dowolnej luce, aby sprawdzić tę samą zasadę na nowym przykładzie.",
-    transferReadyTitle: "Zastosuj to w nowej sytuacji",
-    transferOk: "Zrozumienie potwierdzone.",
-    transferBad: "Działa ta sama zasada:",
+    kickerSample: "Interaktywny przykład",
+    kickerAI: "Mapa AI na żywo",
+    gapBtn: "Rozwiń pominięty krok",
+    openTag: "OTWÓRZ",
+    l1: "Poziom 1 · Ukryty krok",
+    check: "Sprawdź intuicję:",
+    wrong: "Nie do końca — przeczytaj krok wyżej i spróbuj drugiej opcji.",
+    l2: "Poziom 2 · Pełne zrozumienie",
+    radar: "Prawdziwa blokada",
+    waitTitle: "Kliknij bordowy pasek w tekście",
+    waitDesc: "Gdy rozwiniesz lukę między zdaniami, tutaj pokażę Ci, której podstawy naprawdę brakuje.",
+    briefBtn: "Wyjaśnij tę podstawę (30s) →",
+    briefLoading: "Przygotowuję...",
+    briefTag: "Skrót w 30 sekund",
+    analogy: "Analogia", rule: "Zasada", example: "Przykład",
+    trTag: "Transfer Check",
+    trLock: "Odblokuje się po zaliczeniu Poziomu 2.",
+    trTitle: "Nowa sytuacja, ta sama zasada",
+    trOk: "✓ Trafione! Umiesz przenieść zasadę.",
+    trBad: "✕ Uważaj na zasadę:",
     errShort: "Wklej przynajmniej 2 zdania (min. 25 znaków).",
-    errLocal: "Tryb AI na żywo działa po wdrożeniu na Vercel. 3 przykłady działają też lokalnie."
+    errLocal: "Live AI działa po wdrożeniu na Vercel. 3 przykłady działają też lokalnie."
   },
   es: {
-    brandSub: "Explora los pasos ocultos",
-    depth: "Nivel",
-    examples: "Ejemplos",
-    pasteBtn: "+ Pegar texto",
+    sub: "Despliega los pasos omitidos en cualquier texto",
+    steps: "PASOS",
+    paste: "+ Pegar texto",
     drawerKicker: "Análisis IA en vivo",
     drawerTitle: "Pega cualquier párrafo difícil",
-    drawerPlaceholder: "Pega un párrafo denso de un libro, documentación o respuesta de IA...",
-    trySamplePrompt: "Probar ejemplo cuántico",
-    samplePromptText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
+    placeholder: "Pega un párrafo denso de un libro, documentación o respuesta de IA...",
+    fillSample: "Probar ejemplo cuántico",
+    sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Cerrar",
-    scanBtn: "Mapear pasos ocultos",
+    scanBtn: "Mapear pasos →",
     scanning: "Analizando...",
-    badgeSample: "Ejemplo interactivo",
-    badgeAI: "Mapa IA en vivo",
-    hint: "Pulsa palabras resaltadas o huecos",
-    zoomPrompt: "Ampliar paso oculto",
-    l1Tag: "Nivel 1 · Paso omitido",
-    intuitionLabel: "Comprobación rápida:",
-    tryAgain: "Casi — relee el Nivel 1 y prueba la otra opción.",
-    l2Tag: "Nivel 2 · Mecanismo completo",
-    radarKicker: "Mapa diagnóstico",
-    radarTitle: "Qué te bloqueó realmente",
-    waitingTitle: "Aún sin abrir",
-    waitingDesc: "Pulsa un hueco entre frases para revelar el paso lógico oculto.",
-    rootLabel: "Base necesaria",
-    flowS1: "Frase A",
-    flowGap: "Puente oculto",
-    flowS2: "Frase B",
-    flowRoot: "Regla base",
-    prereqBtn: "Explicar esta base (30s)",
-    prereqLoading: "Cargando...",
-    prereqTag: "Resumen en 30s",
-    analogy: "Analogía",
-    rule: "Regla clave",
-    example: "Ejemplo",
-    transferTag: "Prueba de transferencia",
-    transferLockedTitle: "Bloqueado",
-    transferLockedDesc: "Desbloquea el Nivel 2 para probar la misma regla en un contexto nuevo.",
-    transferReadyTitle: "Aplícalo en otro caso",
-    transferOk: "Transferencia verificada.",
-    transferBad: "Misma regla:",
+    kickerSample: "Ejemplo interactivo",
+    kickerAI: "Mapa IA en vivo",
+    gapBtn: "Abrir paso omitido",
+    openTag: "ABRIR",
+    l1: "Nivel 1 · Puente oculto",
+    check: "Comprobación rápida:",
+    wrong: "Casi — revisa el Nivel 1 y prueba la otra opción.",
+    l2: "Nivel 2 · Mecanismo completo",
+    radar: "Bloqueo principal",
+    waitTitle: "Pulsa la barra burdeos",
+    waitDesc: "Abre el hueco entre frases para ver qué base te faltaba realmente.",
+    briefBtn: "Explicar esta base (30s) →",
+    briefLoading: "Cargando...",
+    briefTag: "Resumen en 30s",
+    analogy: "Analogía", rule: "Regla", example: "Ejemplo",
+    trTag: "Transfer Check",
+    trLock: "Se desbloquea tras superar el Nivel 2.",
+    trTitle: "Otro contexto, misma regla",
+    trOk: "✓ ¡Acertaste! Transferencia verificada.",
+    trBad: "✕ Ojo con la regla:",
     errShort: "Pega al menos 2 frases (25+ caracteres).",
     errLocal: "La IA en vivo funciona en Vercel. Los 3 ejemplos funcionan sin conexión."
   },
   de: {
-    brandSub: "Verborgene Schritte aufdecken",
-    depth: "Tiefe",
-    examples: "Beispiele",
-    pasteBtn: "+ Text einfügen",
+    sub: "Verborgene Schritte in jedem Text aufdecken",
+    steps: "SCHRITTE",
+    paste: "+ Text einfügen",
     drawerKicker: "Live KI-Analyse",
     drawerTitle: "Schwierigen Absatz einfügen",
-    drawerPlaceholder: "Füge einen komplizierten Absatz aus einem Lehrbuch oder einer KI-Antwort ein...",
-    trySamplePrompt: "Quanten-Beispiel einfügen",
-    samplePromptText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
+    placeholder: "Füge einen komplizierten Absatz aus einem Lehrbuch oder einer KI-Antwort ein...",
+    fillSample: "Quanten-Beispiel testen",
+    sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Schließen",
-    scanBtn: "Lücken finden",
+    scanBtn: "Schritte finden →",
     scanning: "Analysiere...",
-    badgeSample: "Interaktives Beispiel",
-    badgeAI: "Live KI-Karte",
-    hint: "Tippe auf markierte Begriffe oder Lücken",
-    zoomPrompt: "Lücke öffnen",
-    l1Tag: "Stufe 1 · Fehlender Schritt",
-    intuitionLabel: "Kurzer Intuitions-Check:",
-    tryAgain: "Nicht ganz — lies Stufe 1 noch einmal und wähle die andere Option.",
-    l2Tag: "Stufe 2 · Voller Mechanismus",
-    radarKicker: "Diagnosekarte",
-    radarTitle: "Was dich wirklich blockiert",
-    waitingTitle: "Noch nichts geöffnet",
-    waitingDesc: "Tippe auf eine Lücke im Text, um den versteckten Denkschritt zu zeigen.",
-    rootLabel: "Fehlende Grundlage",
-    flowS1: "Satz A",
-    flowGap: "Versteckte Brücke",
-    flowS2: "Satz B",
-    flowRoot: "Grundprinzip",
-    prereqBtn: "Grundlage erklären (30s)",
-    prereqLoading: "Lädt...",
-    prereqTag: "30-Sekunden-Überblick",
-    analogy: "Analogie",
-    rule: "Kernregel",
-    example: "Beispiel",
-    transferTag: "Transfer-Check",
-    transferLockedTitle: "Gesperrt",
-    transferLockedDesc: "Schalte Stufe 2 frei, um dieselbe Regel in einem neuen Kontext zu testen.",
-    transferReadyTitle: "Neu anwenden",
-    transferOk: "Transfer bestätigt.",
-    transferBad: "Gleiche Regel:",
+    kickerSample: "Interaktives Beispiel",
+    kickerAI: "Live KI-Karte",
+    gapBtn: "Übersprungenen Schritt öffnen",
+    openTag: "ÖFFNEN",
+    l1: "Stufe 1 · Fehlende Brücke",
+    check: "Kurzer Check:",
+    wrong: "Nicht ganz — lies Stufe 1 noch einmal und wähle die andere Option.",
+    l2: "Stufe 2 · Voller Mechanismus",
+    radar: "Kernblockade",
+    waitTitle: "Klicke auf die rote Lücke",
+    waitDesc: "Öffne die Lücke im Text, um zu sehen, welche Grundlage wirklich gefehlt hat.",
+    briefBtn: "Grundlage erklären (30s) →",
+    briefLoading: "Lädt...",
+    briefTag: "30-Sekunden-Überblick",
+    analogy: "Analogie", rule: "Regel", example: "Beispiel",
+    trTag: "Transfer Check",
+    trLock: "Wird nach Stufe 2 freigeschaltet.",
+    trTitle: "Neuer Kontext, gleiche Regel",
+    trOk: "✓ Richtig — Transfer bestätigt!",
+    trBad: "✕ Beachte die Regel:",
     errShort: "Bitte mindestens 2 Sätze einfügen (25+ Zeichen).",
     errLocal: "Live-KI läuft auf Vercel. Die 3 Beispiele funktionieren lokal."
   }
@@ -184,843 +144,663 @@ const I18N = {
 const PRESETS = {
   en: [
     {
-      id: "bio", pill: "Biology → Physics",
+      id: "bio", tab: "Biology · Brain Power",
       data: {
-        title: "How Salt Creates Brain Electricity",
+        title: "How salt creates electricity in your brain",
         sentences: [
-          "Neurons burn ATP energy to pump sodium ions out across the cell membrane.",
-          "This creates an electrical voltage across the membrane that powers every signal in your brain."
+          "Neurons burn ATP energy to pump sodium ions outside.",
+          "This creates an electrical voltage that powers every signal in your brain."
         ],
         jargon: {
-          "ATP": "A tiny rechargeable battery inside cells that donates energy to open molecular pumps.",
-          "sodium ions": "Sodium atoms (like in table salt) carrying a positive +1 electric charge."
+          "ATP": "A tiny cellular battery that spends energy to open a molecular pump.",
+          "sodium ions": "Sodium atoms (like table salt) carrying a +1 electric charge."
         },
         gaps: [{
           after_sentence: 0,
-          gap_label: "Why pumping sodium ions creates voltage",
-          level1_bridge: "Every sodium ion carries a positive (+) charge. Pushing lots of (+) ions outside leaves the outside positive and the inside negative (−).",
-          check_question: "If one side of a thin barrier is packed with (+) charges and the other side is (−), what builds up between them?",
-          options: [
-            { text: "Electrical voltage (potential difference)", correct: true },
-            { text: "Friction heat between atoms", correct: false }
-          ],
-          level2_deep: "When a membrane channel opens, those outside (+) ions rush back inside—that rapid burst of moving charge is a neural signal firing.",
-          root_cause: "Physics: Electric Charge (+ / −) & Voltage",
-          root_tip: "Biology wasn't the blocker—the textbook assumed you link separated (+) and (−) charges to voltage."
+          gap_label: "Why pumping sodium ions builds voltage",
+          level1_bridge: "Every sodium ion carries a (+) charge. Pushing many outside leaves (+) outside and (−) inside.",
+          check_question: "When a thin wall separates (+) and (−) charges, what forms between them?",
+          options: [{ text: "Electrical voltage (like a battery)", correct: true }, { text: "Friction heat between atoms", correct: false }],
+          level2_deep: "When a channel opens, (+) ions rush back in—that sudden burst of charge is a nerve impulse!",
+          root_cause: "Physics · Charge (+ / −) & Voltage",
+          root_tip: "Biology wasn't the blocker—the textbook skipped linking separated charges to voltage."
         }],
-        prereq_lesson: {
-          analogy: "Crowding 50 positive magnets on one side of a thin door creates pressure to rush back through. That stored tension is voltage.",
-          core_rule: "Whenever (+) and (−) charges are separated across a barrier, electrical voltage appears.",
-          mini_example: "A 1.5V AA battery pushes electrons to the (−) pole until a wire lets them rush back toward (+)."
-        },
+        prereq_lesson: { analogy: "50 positive magnets behind a door build tension to rush back.", core_rule: "Separated (+) and (−) = voltage.", mini_example: "An AA battery works the same way." },
         transfer_check: {
-          question: "In a thundercloud, ice crystals push (+) charges to the top and (−) charges to the bottom. What happens as this grows extreme?",
-          options: [
-            { text: "Voltage builds until air breaks down as lightning", correct: true },
-            { text: "The charges quietly cancel without any current", correct: false }
-          ],
-          explanation: "Same rule: separated (+) and (−) charges create voltage; lightning is those charges rushing back together."
+          question: "In a storm cloud, (+) gathers at the top and (−) below. What happens at extreme separation?",
+          options: [{ text: "Voltage builds until lightning strikes", correct: true }, { text: "Charges vanish silently", correct: false }],
+          explanation: "Lightning is the exact same sudden rush of separated charges."
         }
       }
     },
     {
-      id: "eco", pill: "Economics",
+      id: "eco", tab: "Economics · Inflation",
       data: {
-        title: "Why Bank Rates Cool Grocery Prices",
+        title: "How bank rates cool grocery prices",
         sentences: [
-          "Today the Central Bank raised interest rates by 1%.",
-          "Within a few months, everyday prices in stores stop rising as fast."
+          "Today the central bank raised interest rates by 1%.",
+          "Within months, everyday store prices stop rising as fast."
         ],
         jargon: {
-          "interest rates": "The price of borrowing money—higher rates make loans and mortgages more expensive."
+          "interest rates": "The price of borrowing money—higher rates raise loan bills and reward saving."
         },
         gaps: [{
           after_sentence: 0,
           gap_label: "How a bank rate slows store prices",
-          level1_bridge: "Higher rates raise monthly loan payments, leaving households with less spare cash to spend while saving becomes more attractive.",
-          check_question: "When shoppers buy noticeably less, yet stores still need to move inventory, what happens to price hikes?",
-          options: [
-            { text: "Price hikes slow down or discounts appear", correct: true },
-            { text: "Stores raise prices even faster", correct: false }
-          ],
-          level2_deep: "Lower consumer demand forces companies to compete for fewer buyers, gradually cooling inflation across the economy.",
-          root_cause: "Economics: Supply, Demand & Cost of Money",
-          root_tip: "Headlines skip the middle chain: higher rates → costlier borrowing → lower spending → slower price growth."
+          level1_bridge: "Higher rates = costlier loans for families and businesses, leaving less cash to spend.",
+          check_question: "When shoppers spend less, yet stores must sell stock, what happens to price hikes?",
+          options: [{ text: "Hikes slow down or discounts appear", correct: true }, { text: "Stores hike prices even faster", correct: false }],
+          level2_deep: "Cooler demand stops companies from easily pushing prices higher.",
+          root_cause: "Economics · Demand & Cost of Money",
+          root_tip: "Headlines skip the entire middle chain of loan costs and spending."
         }],
-        prereq_lesson: {
-          analogy: "If 10 people bid on 5 concert tickets and the entry fee doubles, half leave—so prices stop skyrocketing.",
-          core_rule: "When less money chases the same amount of goods, upward pressure on prices drops.",
-          mini_example: "If mortgages rise by $300/month, families cut back on dining out—forcing restaurants to hold menu prices steady."
-        },
+        prereq_lesson: { analogy: "Double the auction entry fee and half the bidders leave.", core_rule: "Less money chasing the same goods eases prices.", mini_example: "Higher mortgages mean fewer restaurant visits." },
         transfer_check: {
-          question: "If mortgage rates suddenly fell from 7% to 2%, what would likely happen to home prices?",
-          options: [
-            { text: "Cheaper loans bring more buyers, pushing prices up", correct: true },
-            { text: "Home prices drop because loans cost less", correct: false }
-          ],
-          explanation: "More buyers able to borrow means more money chasing the same homes—pushing prices higher."
+          question: "If mortgage rates fell from 7% to 2%, what happens to home prices?",
+          options: [{ text: "More buyers borrow → prices rise", correct: true }, { text: "Prices fall because loans are cheap", correct: false }],
+          explanation: "Cheaper loans inject more money into the same housing supply."
         }
       }
     },
     {
-      id: "ai", pill: "AI & Linguistics",
+      id: "ai", tab: "AI · Letter Counting",
       data: {
-        title: "Why AI Fails to Count Letters",
+        title: "Why AI miscounts 'r' in 'strawberry'",
         sentences: [
-          "Language models read text as sub-word tokens rather than individual characters.",
-          "That is why a powerful AI can write essays yet confidently miscount the 'r's in 'strawberry'."
+          "Language models read text as tokens instead of single letters.",
+          "That is why AI writes essays yet miscounts the 'r's in 'strawberry'."
         ],
         jargon: {
-          "sub-word tokens": "Common chunks of letters glued together (like ['str', 'aw', 'berry']) stored as numeric IDs."
+          "tokens": "Chunks of letters glued together (['str', 'aw', 'berry']) stored as numeric IDs."
         },
         gaps: [{
           after_sentence: 0,
           gap_label: "Why glued chunks blind letter counting",
-          level1_bridge: "Before reaching the model, a tokenizer turns 'strawberry' into ~3 numeric IDs. The model never directly receives 10 separate letters.",
-          check_question: "If you only see ID #19772 for the whole chunk 'berry', can you directly count the 'r's inside it?",
-          options: [
-            { text: "No — you have to guess from memorized patterns", correct: true },
-            { text: "Yes — IDs store every letter count automatically", correct: false }
-          ],
-          level2_deep: "Unless the model explicitly spells the word letter by letter first, it guesses character counts from statistical memory.",
-          root_cause: "CS: Representation & Tokenization Abstraction",
-          root_tip: "The issue isn't intelligence—the input representation hides individual characters behind numeric chunk IDs."
+          level1_bridge: "A tokenizer turns 'strawberry' into 3 numbers: [496, 675, 19772]. AI never sees 10 separate letters!",
+          check_question: "Seeing only ID #19772, can you directly count the 'r's inside it?",
+          options: [{ text: "No — you have to guess from memory", correct: true }, { text: "Yes — IDs store every letter count", correct: false }],
+          level2_deep: "Unless AI spells it out letter-by-letter first, it is guessing statistically.",
+          root_cause: "CS · Tokenization Abstraction",
+          root_tip: "It's not 'dumb AI'—the input format hides individual characters."
         }],
-        prereq_lesson: {
-          analogy: "Like reading a menu where dishes are replaced by barcode numbers: #42 means 'Burger', but staring at '42' hides its spelling.",
-          core_rule: "Compression speeds up processing, but hides fine-grained details underneath.",
-          mini_example: "'playing' splits into ['play', 'ing']—2 tokens instead of 7 separate characters."
-        },
+        prereq_lesson: { analogy: "Barcodes on a menu: #42 means Burger, but hides the spelling.", core_rule: "Compression speeds up work but hides details.", mini_example: "'playing' = ['play', 'ing'] (2 tokens)." },
         transfer_check: {
-          question: "An MP3 strips out ultrasonic frequencies humans can't hear. If a bat-research app checks that MP3 for high squeaks, what happens?",
-          options: [
-            { text: "It fails because those details were stripped upfront", correct: true },
-            { text: "It recovers them since the file is digital", correct: false }
-          ],
-          explanation: "Same abstraction rule: once encoding drops raw details, downstream tools cannot inspect them."
+          question: "An MP3 drops ultrasonic frequencies. What happens when a bat-science app reads that MP3?",
+          options: [{ text: "It fails — details were dropped upfront", correct: true }, { text: "It recovers them cleanly", correct: false }],
+          explanation: "Once encoding strips raw details, downstream tools cannot see them."
         }
       }
     }
   ],
   pl: [
     {
-      id: "bio", pill: "Biologia → Fizyka",
+      id: "bio", tab: "Biologia · Prąd w mózgu",
       data: {
         title: "Jak sól tworzy prąd w mózgu",
         sentences: [
-          "Komórki nerwowe zużywają energię ATP, aby wypompowywać jony sodu na zewnątrz błony komórkowej.",
+          "Komórki nerwowe zużywają energię ATP, aby wypompowywać jony sodu na zewnątrz.",
           "W ten sposób powstaje napięcie elektryczne, które napędza każdy impuls w Twoim mózgu."
         ],
         jargon: {
-          "ATP": "Mała „bateryjka” w komórce, która oddaje energię, żeby otworzyć białkową pompkę.",
-          "jony sodu": "Atomy sodu (jak w soli kuchennej), ale z dodatnim ładunkiem elektrycznym +1."
+          "ATP": "Mała bateryjka w komórce — oddaje energię, żeby otworzyć pompkę w błonie.",
+          "jony sodu": "Atomy sodu (jak w soli), ale z ładunkiem elektrycznym +1."
         },
         gaps: [{
           after_sentence: 0,
           gap_label: "Dlaczego wyrzucanie sodu tworzy napięcie",
-          level1_bridge: "Każdy jon sodu ma ładunek dodatni (+). Wypompowując ich dużo na zewnątrz, sprawiasz, że na zewnątrz jest plus (+), a w środku zostaje minus (−).",
-          check_question: "Gdy po jednej stronie cienkiej błony są same plusy (+), a po drugiej minusy (−), co powstaje między nimi?",
-          options: [
-            { text: "Napięcie elektryczne (jak w baterii)", correct: true },
-            { text: "Ciepło z tarcia atomów", correct: false }
-          ],
-          level2_deep: "Gdy kanał się otworzy, plusy z zewnątrz gwałtownie wracają do środka — ten ruch ładunków to właśnie impuls nerwowy.",
-          root_cause: "Fizyka: Ładunek elektryczny (+ / −) i napięcie",
-          root_tip: "To nie biologia była trudna — podręcznik pominął fakt, że rozdzielenie (+) i (−) tworzy napięcie."
+          level1_bridge: "Każdy jon sodu niesie plus (+). Gdy komórka wypchnie ich dużo na zewnątrz, za ścianką zbiera się (+), a w środku zostaje minus (−).",
+          check_question: "Gdy cienka błona rozdziela plusy (+) od minusów (−), co powstaje między nimi?",
+          options: [{ text: "Napięcie elektryczne (jak w baterii)", correct: true }, { text: "Ciepło z tarcia atomów", correct: false }],
+          level2_deep: "Gdy otworzy się kanał, te plusy z zewnątrz wracają z hukiem do środka — właśnie ten ruch to impuls nerwowy!",
+          root_cause: "Fizyka · Ładunek (+ / −) i napięcie",
+          root_tip: "Nie blokowała Cię biologia — podręcznik pominął, że rozdzielenie plusów i minusów tworzy napięcie."
         }],
-        prereq_lesson: {
-          analogy: "Gdy upchniesz 50 dodatnich magnesów po jednej stronie drzwi, powstaje parcie, żeby wrócić. To właśnie napięcie.",
-          core_rule: "Zawsze gdy rozdzielisz ładunki (+) i (−) barierą, pojawia się napięcie elektryczne.",
-          mini_example: "Zwykła bateria AA działa tak samo: wypycha elektrony na biegun (−), aż przewód pozwoli im wrócić do (+)."
-        },
+        prereq_lesson: { analogy: "50 dodatnich magnesów za drzwiami tworzy napięcie, żeby wrócić.", core_rule: "Rozdzielone (+) i (−) = napięcie.", mini_example: "Zwykła bateria AA działa tak samo." },
         transfer_check: {
-          question: "W chmurze burzowej kryształki lodu rozdzielają (+) na górze i (−) na dole. Co stanie się, gdy różnica urośnie ogromnie?",
-          options: [
-            { text: "Powstanie potężne napięcie i uderzy piorun", correct: true },
-            { text: "Ładunki po cichu znikną bez żadnego prądu", correct: false }
-          ],
-          explanation: "Ta sama zasada co w neuronie: rozdzielenie (+) i (−) tworzy napięcie, a piorun to gwałtowny powrót ładunków."
+          question: "W chmurze burzowej (+) zbiera się u góry, (−) na dole. Co się dzieje przy ogromnej różnicy?",
+          options: [{ text: "Rośnie napięcie i uderza piorun", correct: true }, { text: "Ładunki znikają bez prądu", correct: false }],
+          explanation: "Piorun to ten sam gwałtowny powrót rozdzielonych ładunków."
         }
       }
     },
     {
-      id: "eco", pill: "Ekonomia",
+      id: "eco", tab: "Ekonomia · Inflacja",
       data: {
-        title: "Dlaczego stopy bankowe hamują ceny",
+        title: "Co procent w banku ma do ceny chleba",
         sentences: [
-          "Bank centralny podniósł dziś stopy procentowe o 1%.",
+          "Bank centralny podniósł dziś stopy procentowe o jeden punkt procentowy.",
           "Dzięki temu za kilka miesięcy ceny w sklepach przestaną tak szybko rosnąć."
         ],
         jargon: {
-          "stopy procentowe": "Cena pożyczania pieniędzy — gdy rosną, rosną raty kredytów i zysk z lokat."
+          "stopy procentowe": "Cena pożyczania pieniędzy — gdy rosną, drożeją raty kredytów i zyskują lokaty."
         },
         gaps: [{
           after_sentence: 0,
           gap_label: "Co procent w banku ma do ceny chleba",
-          level1_bridge: "Wyższe stopy oznaczają droższe raty kredytów. Ludzie i firmy mają mniej wolnej gotówki na zakupy i częściej oszczędzają.",
-          check_question: "Gdy klienci kupują mniej, ale sklepy dalej muszą sprzedać towar — co dzieje się z podwyżkami cen?",
-          options: [
-            { text: "Podwyżki hamują lub pojawiają się promocje", correct: true },
-            { text: "Sklepy podnoszą ceny jeszcze szybciej", correct: false }
-          ],
-          level2_deep: "Spadek popytu zmusza firmy do walki o mniejszą liczbę kupujących, co stopniowo schładza inflację.",
-          root_cause: "Ekonomia: Popyt, podaż i koszt pieniądza",
-          root_tip: "Wiadomości pomijają środkowy łańcuch: wyższe stopy → droższe raty → mniej zakupów → wolniejsze podwyżki."
+          level1_bridge: "Droższe kredyty = wyższe raty dla rodzin i firm. Zostaje mniej wolnej gotówki na zakupy.",
+          check_question: "Gdy klientów ubywa, a sklepy muszą sprzedać towar, co robią z podwyżkami cen?",
+          options: [{ text: "Hamują podwyżki albo robią rabaty", correct: true }, { text: "Podnoszą ceny jeszcze szybciej", correct: false }],
+          level2_deep: "Spadek popytu chłodzi rynek i zatrzymuje rozpędzone podwyżki.",
+          root_cause: "Ekonomia · Popyt i koszt pieniądza",
+          root_tip: "Wiadomości skaczą z początku na koniec, wycinając cały mechanizm rat i zakupów."
         }],
-        prereq_lesson: {
-          analogy: "Gdy 10 osób licytuje 5 biletów na koncert, a opłata za wejście wzrośnie dwukrotnie, połowa rezygnuje i ceny przestają szaleć.",
-          core_rule: "Gdy mniej pieniędzy goni tę samą liczbę towarów, presja na wzrost cen spada.",
-          mini_example: "Gdy rata mieszkania rośnie o 600 zł, rodzina rzadziej chodzi do restauracji — a lokale muszą trzymać ceny."
-        },
+        prereq_lesson: { analogy: "Gdy bilet na aukcję drożeje 2×, połowa kupców odpada.", core_rule: "Mniej pieniędzy na te same towary = wolniejsze ceny.", mini_example: "Rata rośnie o 600 zł → mniej wyjść do restauracji." },
         transfer_check: {
-          question: "Gdyby oprocentowanie kredytów nagle spadło z 7% na 2%, co najpewniej stałoby się z cenami mieszkań?",
-          options: [
-            { text: "Tańszy kredyt przyciągnie więcej kupujących i ceny wzrosną", correct: true },
-            { text: "Mieszkania stanieją, bo kredyt jest tańszy", correct: false }
-          ],
-          explanation: "Więcej pieniędzy z tanich kredytów goni tę samą liczbę mieszkań, więc ceny idą w górę."
+          question: "Gdyby raty kredytów nagle spadły z 7% na 2%, co stałoby się z cenami mieszkań?",
+          options: [{ text: "Więcej kupujących → ceny rosną", correct: true }, { text: "Ceny spadają, bo kredyt tańszy", correct: false }],
+          explanation: "Tańszy kredyt wrzuca więcej pieniędzy w ten sam rynek mieszkań."
         }
       }
     },
     {
-      id: "ai", pill: "AI i język",
+      id: "ai", tab: "AI · Czemu myli litery",
       data: {
-        title: "Dlaczego AI źle liczy litery",
+        title: "Czemu AI źle liczy litery w 'strawberry'",
         sentences: [
-          "Modele językowe czytają tekst jako tokeny sylabowe, a nie pojedyncze litery.",
-          "Dlatego potężne AI potrafi pisać eseje, a myli się w liczbie liter 'r' w słowie 'strawberry'."
+          "Modele językowe czytają tekst jako tokeny, a nie pojedyncze litery.",
+          "Dlatego AI potrafi pisać eseje, a myli się w liczbie liter 'r' w słowie 'strawberry'."
         ],
         jargon: {
-          "tokeny sylabowe": "Sklejone kawałki wyrazów (np. ['str', 'aw', 'berry']) zapisane jako zwykłe liczby ID."
+          "tokeny": "Sklejone kawałki wyrazów (np. ['str', 'aw', 'berry']) zapisane jako numery ID."
         },
         gaps: [{
           after_sentence: 0,
           gap_label: "Czemu sklejone kawałki oślepiają model",
-          level1_bridge: "Zanim tekst trafi do AI, tokenizer zamienia 'strawberry' na ~3 numery ID. Model w ogóle nie dostaje 10 osobnych liter.",
-          check_question: "Widząc wyłącznie numer ID #19772 oznaczający całe 'berry', czy da się wprost policzyć litery 'r'?",
-          options: [
-            { text: "Nie — trzeba zgadywać z zapamiętanych wzorców", correct: true },
-            { text: "Tak — ID zawsze zawiera liczbę każdej litery", correct: false }
-          ],
-          level2_deep: "Dopóki AI najpierw nie przeliteruje słowa znak po znaku, po prostu zgaduje wynik na podstawie statystyki.",
-          root_cause: "Informatyka: Reprezentacja danych i tokenizacja",
-          root_tip: "Problem nie leży w „głupocie” AI, tylko w sposobie zapisu wejścia, który ukrywa pojedyncze znaki."
+          level1_bridge: "Tokenizer zamienia 'strawberry' na 3 liczby: [496, 675, 19772]. AI w ogóle nie widzi 10 osobnych liter!",
+          check_question: "Jeśli widzisz sam kod #19772 zamiast liter, czy możesz wprost policzyć w nim litery 'r'?",
+          options: [{ text: "Nie — trzeba zgadywać z pamięci", correct: true }, { text: "Tak — ID zawsze liczy każdą literę", correct: false }],
+          level2_deep: "Dopóki AI nie przeliteruje słowa znak po znaku, po prostu zgaduje wynik statystycznie.",
+          root_cause: "Informatyka · Tokenizacja danych",
+          root_tip: "To nie 'głupie AI' — format danych na wejściu chowa przed modelem pojedyncze litery."
         }],
-        prereq_lesson: {
-          analogy: "Jak czytanie menu, w którym zamiast nazw dań są same kody kreskowe. Wiesz, że #42 to Burger, ale z liczby 42 nie policzysz liter.",
-          core_rule: "Kompresja przyspiesza przetwarzanie, ale chowa drobne szczegóły pod spodem.",
-          mini_example: "Słowo 'programowanie' rozpada się na kilka tokenów zamiast 13 osobnych znaków."
-        },
+        prereq_lesson: { analogy: "Jak menu z kodami kreskowymi zamiast nazw — z kodu nie policzysz liter.", core_rule: "Kompresja przyspiesza, ale ukrywa szczegóły.", mini_example: "'playing' = ['play', 'ing'] (2 tokeny)." },
         transfer_check: {
-          question: "Plik MP3 usuwa ultradźwięki niesłyszalne dla człowieka. Co się stanie, gdy aplikacja do badania nietoperzy sprawdzi taki MP3?",
-          options: [
-            { text: "Nie zadziała, bo zapis usunął te szczegóły na starcie", correct: true },
-            { text: "Odzyska je bez problemu, bo to plik cyfrowy", correct: false }
-          ],
-          explanation: "Ta sama zasada: jeśli format danych wyrzuci detal na wejściu, dalszy program już go nie zobaczy."
+          question: "Plik MP3 usuwa ultradźwięki. Co się stanie, gdy aplikacja dla nietoperzy sprawdzi taki MP3?",
+          options: [{ text: "Nie zadziała — szczegóły zniknęły na starcie", correct: true }, { text: "Odzyska je bez problemu", correct: false }],
+          explanation: "Gdy kodowanie usunie detal na początku, program już go nie zobaczy."
         }
       }
     }
   ],
   es: [
     {
-      id: "bio", pill: "Biología → Física",
+      id: "bio", tab: "Biología · Energía cerebral",
       data: {
         title: "Cómo la sal crea electricidad cerebral",
         sentences: [
-          "Las neuronas usan energía ATP para bombear iones de sodio hacia el exterior de la membrana.",
+          "Las neuronas usan energía ATP para bombear iones de sodio hacia fuera.",
           "Esto genera un voltaje eléctrico que impulsa cada señal de tu cerebro."
         ],
         jargon: {
-          "ATP": "Una mini batería celular que libera energía para abrir bombas moleculares.",
+          "ATP": "Mini batería celular que libera energía para abrir una bomba molecular.",
           "iones de sodio": "Átomos de sodio con carga eléctrica positiva (+1)."
         },
         gaps: [{
           after_sentence: 0,
-          gap_label: "Por qué bombear sodio genera voltaje",
-          level1_bridge: "Cada ion de sodio tiene carga positiva (+). Al expulsarlos fuera, el exterior queda positivo y el interior negativo (−).",
-          check_question: "Si un lado de una barrera tiene (+) y el otro (−), ¿qué se forma entre ambos?",
-          options: [
-            { text: "Voltaje eléctrico (diferencia de potencial)", correct: true },
-            { text: "Calor por fricción molecular", correct: false }
-          ],
-          level2_deep: "Al abrirse un canal, las cargas (+) entran de golpe: ese flujo rápido es el impulso nervioso.",
-          root_cause: "Física: Carga eléctrica (+ / −) y voltaje",
-          root_tip: "El bloqueo no era la biología, sino conectar cargas separadas con voltaje."
+          gap_label: "Por qué bombear sodio crea voltaje",
+          level1_bridge: "Cada ion de sodio tiene carga (+). Expulsarlos deja el exterior positivo (+) y el interior negativo (−).",
+          check_question: "Cuando una barrera separa cargas (+) y (−), ¿qué se forma entre ellas?",
+          options: [{ text: "Voltaje eléctrico (como una batería)", correct: true }, { text: "Calor por fricción atómica", correct: false }],
+          level2_deep: "Al abrirse un canal, las cargas (+) entran de golpe: ese pulso es el impulso nervioso.",
+          root_cause: "Física · Carga (+ / −) y voltaje",
+          root_tip: "El bloqueo no era biología: faltaba conectar cargas separadas con voltaje."
         }],
-        prereq_lesson: {
-          analogy: "Acumular imanes positivos tras una puerta genera presión para volver. Esa tensión es el voltaje.",
-          core_rule: "Separar cargas (+) y (−) tras una barrera siempre produce voltaje.",
-          mini_example: "Una pila AA funciona igual: empuja electrones al polo (−) hasta que un cable los devuelve al (+)."
-        },
+        prereq_lesson: { analogy: "50 imanes positivos tras una puerta generan presión para volver.", core_rule: "Cargas (+) y (−) separadas = voltaje.", mini_example: "Una pila AA funciona igual." },
         transfer_check: {
-          question: "En una nube de tormenta se separan cargas (+) arriba y (−) abajo. ¿Qué ocurre cuando crece demasiado?",
-          options: [
-            { text: "Se acumula voltaje hasta descargar un rayo", correct: true },
-            { text: "Se anulan en silencio sin corriente", correct: false }
-          ],
-          explanation: "La misma regla: cargas separadas crean voltaje y el rayo es su retorno brusco."
+          question: "En una tormenta se separan cargas (+) arriba y (−) abajo. ¿Qué pasa al extremo?",
+          options: [{ text: "Crece el voltaje y cae un rayo", correct: true }, { text: "Desaparecen en silencio", correct: false }],
+          explanation: "Un rayo es exactamente ese retorno brusco de cargas separadas."
         }
       }
     },
     {
-      id: "eco", pill: "Economía",
+      id: "eco", tab: "Economía · Inflación",
       data: {
-        title: "Por qué las tasas frenan los precios",
+        title: "Cómo las tasas frenan los precios",
         sentences: [
           "El banco central subió hoy los tipos de interés un 1%.",
-          "En unos meses, los precios en las tiendas dejan de subir tan rápido."
+          "En unos meses, los precios en tiendas dejan de subir tan rápido."
         ],
         jargon: {
-          "tipos de interés": "El precio de pedir dinero prestado; al subir, encarecen hipotecas y préstamos."
+          "tipos de interés": "El precio de pedir prestado; al subir, encarecen créditos e hipotecas."
         },
         gaps: [{
           after_sentence: 0,
-          gap_label: "Cómo una tasa bancaria afecta al pan",
-          level1_bridge: "Tipos más altos encarecen las cuotas de crédito. Las familias disponen de menos dinero para gastar.",
-          check_question: "Si la gente compra menos pero las tiendas necesitan vender, ¿qué ocurre con los precios?",
-          options: [
-            { text: "Se frenan las subidas o bajan con ofertas", correct: true },
-            { text: "Suben aún más rápido", correct: false }
-          ],
-          level2_deep: "La menor demanda obliga a competir por menos compradores, enfriando la inflación.",
-          root_cause: "Economía: Oferta, demanda y costo del dinero",
-          root_tip: "Las noticias omiten la cadena intermedia: tasas altas → crédito caro → menos gasto → precios más lentos."
+          gap_label: "Cómo una tasa afecta al supermercado",
+          level1_bridge: "Tipos más altos encarecen préstamos, dejando menos dinero disponible para gastar.",
+          check_question: "Cuando se compra menos pero hay que vender inventario, ¿qué ocurre con las subidas?",
+          options: [{ text: "Se frenan o aparecen descuentos", correct: true }, { text: "Suben aún más rápido", correct: false }],
+          level2_deep: "Menor demanda enfría la economía y desacelera la inflación.",
+          root_cause: "Economía · Demanda y costo del dinero",
+          root_tip: "Las noticias saltan toda la cadena intermedia de cuotas y gasto."
         }],
-        prereq_lesson: {
-          analogy: "Si la entrada a una subasta se duplica, menos gente puja y el precio deja de dispararse.",
-          core_rule: "Menos dinero persiguiendo los mismos bienes reduce la presión sobre los precios.",
-          mini_example: "Si una hipoteca sube 300 al mes, las familias salen menos a cenar."
-        },
+        prereq_lesson: { analogy: "Si doblas la entrada a una subasta, la mitad se retira.", core_rule: "Menos dinero tras los mismos bienes frena precios.", mini_example: "Hipotecas altas = menos salidas a cenar." },
         transfer_check: {
-          question: "Si las hipotecas bajaran del 7% al 2%, ¿qué pasaría probablemente con el precio de la vivienda?",
-          options: [
-            { text: "Más compradores podrían pedir crédito y los precios subirían", correct: true },
-            { text: "Bajarían porque el préstamo es barato", correct: false }
-          ],
-          explanation: "Más crédito barato inyecta demanda por las mismas casas, empujando el precio arriba."
+          question: "Si las hipotecas bajaran del 7% al 2%, ¿qué pasaría con las viviendas?",
+          options: [{ text: "Más compradores → suben precios", correct: true }, { text: "Bajan por el crédito barato", correct: false }],
+          explanation: "Crédito barato mete más demanda en la misma oferta de casas."
         }
       }
     },
     {
-      id: "ai", pill: "IA y lingüística",
+      id: "ai", tab: "IA · Contar letras",
       data: {
-        title: "Por qué la IA falla contando letras",
+        title: "Por qué la IA falla contando 'r' en 'strawberry'",
         sentences: [
-          "Los modelos de lenguaje leen el texto como tokens y no como letras sueltas.",
-          "Por eso una IA puede escribir ensayos pero contar mal las 'r' en 'strawberry'."
+          "Los modelos de lenguaje leen texto como tokens en vez de letras sueltas.",
+          "Por eso la IA escribe ensayos pero cuenta mal las 'r' en 'strawberry'."
         ],
         jargon: {
-          "tokens": "Fragmentos de palabras agrupados (ej. ['str', 'aw', 'berry']) guardados como números ID."
+          "tokens": "Bloques de letras unidos (['str', 'aw', 'berry']) guardados como IDs numéricos."
         },
         gaps: [{
           after_sentence: 0,
           gap_label: "Por qué los bloques ocultan las letras",
-          level1_bridge: "El tokenizador convierte 'strawberry' en unos pocos números ID; el modelo nunca recibe 10 letras separadas.",
-          check_question: "Si solo ves el ID #19772 para 'berry', ¿puedes contar directamente cuántas 'r' tiene?",
-          options: [
-            { text: "No — debes adivinar por memoria estadística", correct: true },
-            { text: "Sí — el ID contiene el conteo automático", correct: false }
-          ],
-          level2_deep: "Si no deletrea primero la palabra paso a paso, estima el conteo por patrones memorizados.",
-          root_cause: "Computación: Representación y tokenización",
-          root_tip: "No es falta de inteligencia, sino una representación que oculta los caracteres individuales."
+          level1_bridge: "El tokenizador vuelve 'strawberry' en 3 números: [496, 675, 19772]. Nunca ve 10 letras sueltas.",
+          check_question: "Viendo solo el ID #19772, ¿puedes contar directamente las 'r'?",
+          options: [{ text: "No — debes adivinar de memoria", correct: true }, { text: "Sí — el ID guarda cada conteo", correct: false }],
+          level2_deep: "Si no deletrea primero, solo estima el resultado estadísticamente.",
+          root_cause: "Computación · Tokenización",
+          root_tip: "El formato de entrada oculta los caracteres individuales."
         }],
-        prereq_lesson: {
-          analogy: "Como ver códigos de barras en un menú: sabes qué plato es #42, pero el número oculta sus letras.",
-          core_rule: "Comprimir datos acelera el proceso pero esconde detalles internos.",
-          mini_example: "'playing' se divide en ['play', 'ing']: 2 tokens en lugar de 7 letras."
-        },
+        prereq_lesson: { analogy: "Códigos de barras en un menú: #42 es Burger pero oculta sus letras.", core_rule: "Comprimir acelera pero oculta detalles.", mini_example: "'playing' = ['play', 'ing'] (2 tokens)." },
         transfer_check: {
-          question: "Un MP3 elimina ultrasonidos inaudibles. Si una app estudia murciélagos usando ese MP3, ¿qué pasa?",
-          options: [
-            { text: "Falla porque el formato descartó esos datos al inicio", correct: true },
-            { text: "Los recupera porque es un archivo digital", correct: false }
-          ],
-          explanation: "La misma abstracción: si la codificación borra el detalle, nadie puede analizarlo después."
+          question: "Un MP3 elimina ultrasonidos. ¿Qué pasa si una app de murciélagos analiza ese MP3?",
+          options: [{ text: "Falla — esos datos se borraron", correct: true }, { text: "Los recupera igual", correct: false }],
+          explanation: "Si la codificación quita un detalle al inicio, no se puede ver después."
         }
       }
     }
   ],
   de: [
     {
-      id: "bio", pill: "Biologie → Physik",
+      id: "bio", tab: "Biologie · Gehirnstrom",
       data: {
         title: "Wie Salz Strom im Gehirn erzeugt",
         sentences: [
-          "Neuronen verbrauchen ATP-Energie, um Natriumionen aus der Zellmembran zu pumpen.",
-          "Dadurch entsteht eine elektrische Spannung, die jedes Signal im Gehirn antreibt."
+          "Neuronen nutzen ATP-Energie, um Natriumionen nach außen zu pumpen.",
+          "Dadurch entsteht elektrische Spannung, die jedes Signal im Gehirn antreibt."
         ],
         jargon: {
-          "ATP": "Eine kleine Zellbatterie, die Energie liefert, um molekulare Pumpen anzutreiben.",
+          "ATP": "Eine kleine Zellbatterie, die Energie für molekulare Pumpen liefert.",
           "Natriumionen": "Natriumatome mit positiver elektrischer Ladung (+1)."
         },
         gaps: [{
           after_sentence: 0,
-          gap_label: "Warum Natriumpumpen Spannung erzeugen",
-          level1_bridge: "Jedes Natriumion trägt eine (+)-Ladung. Werden viele nach außen gepumpt, wird außen positiv (+) und innen negativ (−).",
-          check_question: "Wenn eine dünne Membran (+) und (−) trennt, was entsteht dazwischen?",
-          options: [
-            { text: "Elektrische Spannung (Potenzialdifferenz)", correct: true },
-            { text: "Reibungswärme zwischen Molekülen", correct: false }
-          ],
-          level2_deep: "Öffnet sich ein Kanal, strömen die (+)-Ionen zurück hinein — diese Bewegung ist der Nervenimpuls.",
-          root_cause: "Physik: Elektrische Ladung (+ / −) & Spannung",
-          root_tip: "Nicht Biologie war das Problem, sondern die Verbindung von getrennten Ladungen zu Spannung."
+          gap_label: "Warum Natriumpumpen Spannung bauen",
+          level1_bridge: "Jedes Ion trägt (+). Werden viele hinausgepumpt, ist außen (+) und innen (−).",
+          check_question: "Wenn eine Wand (+) und (−) trennt, was entsteht dazwischen?",
+          options: [{ text: "Elektrische Spannung (wie eine Batterie)", correct: true }, { text: "Reibungswärme zwischen Atomen", correct: false }],
+          level2_deep: "Öffnet sich ein Kanal, strömt (+) zurück — das ist der Nervenimpuls.",
+          root_cause: "Physik · Ladung (+ / −) & Spannung",
+          root_tip: "Nicht Biologie war die Hürde, sondern getrennte Ladungen mit Spannung zu verbinden."
         }],
-        prereq_lesson: {
-          analogy: "50 Plus-Magnete hinter einer Tür erzeugen Druck, zurückzuströmen — das entspricht Spannung.",
-          core_rule: "Werden (+) und (−) durch eine Barriere getrennt, entsteht Spannung.",
-          mini_example: "Eine AA-Batterie trennt Elektronen, bis ein Draht sie zurückfließen lässt."
-        },
+        prereq_lesson: { analogy: "50 Plus-Magnete hinter einer Tür erzeugen Druck zurück.", core_rule: "Getrennte (+) und (−) = Spannung.", mini_example: "Eine AA-Batterie funktioniert genauso." },
         transfer_check: {
-          question: "In einer Gewitterwolke sammeln sich (+) oben und (−) unten. Was passiert bei extremer Trennung?",
-          options: [
-            { text: "Es baut sich Spannung auf bis ein Blitz entsteht", correct: true },
-            { text: "Sie löschen sich lautlos ohne Strom aus", correct: false }
-          ],
-          explanation: "Gleiches Prinzip: Ladungstrennung erzeugt Spannung, der Blitz ist der Ausgleich."
+          question: "In einer Gewitterwolke ist oben (+) und unten (−). Was passiert im Extremfall?",
+          options: [{ text: "Spannung steigt bis ein Blitz einschlägt", correct: true }, { text: "Sie verschwinden lautlos", correct: false }],
+          explanation: "Ein Blitz ist derselbe plötzliche Ausgleich getrennter Ladungen."
         }
       }
     },
     {
-      id: "eco", pill: "Wirtschaft",
+      id: "eco", tab: "Wirtschaft · Inflation",
       data: {
-        title: "Warum Zinsen Preise bremsen",
+        title: "Wie Zinsen Preise im Laden bremsen",
         sentences: [
           "Die Zentralbank hat heute die Leitzinsen um 1 % erhöht.",
-          "Innerhalb weniger Monate steigen die Preise in Geschäften langsamer."
+          "In wenigen Monaten steigen Alltagspreise nicht mehr so schnell."
         ],
         jargon: {
-          "Leitzinsen": "Der Preis fürs Geldleihen — höhere Zinsen verteuern Kredite und Hypotheken."
+          "Leitzinsen": "Preis fürs Geldleihen — höhere Zinsen verteuern Kredite."
         },
         gaps: [{
           after_sentence: 0,
-          gap_label: "Wie der Leitzins Brotpreise beeinflusst",
-          level1_bridge: "Höhere Zinsen erhöhen Kreditraten. Haushalte haben weniger freies Geld zum Ausgeben.",
-          check_question: "Wenn Kunden weniger kaufen, Läden aber verkaufen müssen — was passiert mit Preiserhöhungen?",
-          options: [
-            { text: "Preise steigen langsamer oder es gibt Rabatte", correct: true },
-            { text: "Läden erhöhen Preise noch schneller", correct: false }
-          ],
-          level2_deep: "Geringere Nachfrage zwingt Firmen, um weniger Käufer zu konkurrieren — die Inflation kühlt ab.",
-          root_cause: "Wirtschaft: Angebot, Nachfrage & Geldpreis",
-          root_tip: "Schlagzeilen lassen die Kette weg: höhere Zinsen → teure Kredite → weniger Konsum → langsamere Preise."
+          gap_label: "Wie der Leitzins Brotpreise bremst",
+          level1_bridge: "Höhere Zinsen bedeuten teurere Kredite und weniger verfügbares Geld zum Ausgeben.",
+          check_question: "Wenn weniger gekauft wird, Läden aber verkaufen müssen — was passiert mit Preisen?",
+          options: [{ text: "Anstiege bremsen oder es gibt Rabatte", correct: true }, { text: "Sie steigen noch schneller", correct: false }],
+          level2_deep: "Weniger Nachfrage kühlt die Inflation Schritt für Schritt ab.",
+          root_cause: "Wirtschaft · Nachfrage & Geldpreis",
+          root_tip: "Schlagzeilen lassen die ganze Mittelkette aus Krediten und Konsum weg."
         }],
-        prereq_lesson: {
-          analogy: "Verdoppelt sich der Eintritt zu einer Auktion, bieten weniger Leute mit — Preise steigen nicht mehr stark.",
-          core_rule: "Wenn weniger Geld auf dieselbe Warenmenge trifft, sinkt der Preisdruck.",
-          mini_example: "Steigen Hypothekenraten, verzichten Familien eher auf Restaurantbesuche."
-        },
+        prereq_lesson: { analogy: "Verdoppelt sich der Auktionseintritt, gehen die Hälfte der Bieter.", core_rule: "Weniger Geld für gleiche Waren bremst Preise.", mini_example: "Höhere Raten = weniger Restaurantbesuche." },
         transfer_check: {
-          question: "Wenn Bauzinsen plötzlich von 7 % auf 2 % fallen, was passiert meist mit Immobilienpreisen?",
-          options: [
-            { text: "Günstige Kredite bringen mehr Käufer, Preise steigen", correct: true },
-            { text: "Preise fallen, weil Kredite billiger sind", correct: false }
-          ],
-          explanation: "Mehr günstiges Geld trifft auf dasselbe Wohnungsangebot."
+          question: "Fallen Bauzinsen von 7 % auf 2 %, was passiert meist mit Hauspreisen?",
+          options: [{ text: "Mehr Käufer → Preise steigen", correct: true }, { text: "Preise fallen durch billige Kredite", correct: false }],
+          explanation: "Billigere Kredite lenken mehr Geld auf dasselbe Angebot."
         }
       }
     },
     {
-      id: "ai", pill: "KI & Sprache",
+      id: "ai", tab: "KI · Buchstaben zählen",
       data: {
-        title: "Warum KI Buchstaben falsch zählt",
+        title: "Warum KI die 'r' in 'strawberry' verzählt",
         sentences: [
           "Sprachmodelle lesen Text als Tokens statt als einzelne Buchstaben.",
-          "Darum kann eine KI Aufsätze schreiben, aber die 'r' in 'strawberry' falsch zählen."
+          "Darum schreibt KI Aufsätze, verzählt sich aber bei 'r' in 'strawberry'."
         ],
         jargon: {
-          "Tokens": "Zusammengefasste Wortstücke (wie ['str', 'aw', 'berry']), gespeichert als Zahlen-IDs."
+          "Tokens": "Zusammengefasste Buchstabenblöcke (['str', 'aw', 'berry']) als Zahlen-IDs."
         },
         gaps: [{
           after_sentence: 0,
           gap_label: "Warum Blöcke das Zählen erschweren",
-          level1_bridge: "Ein Tokenizer verwandelt 'strawberry' in wenige Zahlen-IDs. Das Modell sieht gar keine 10 einzelnen Zeichen.",
-          check_question: "Wenn du nur ID #19772 für 'berry' siehst, kannst du die 'r' direkt zählen?",
-          options: [
-            { text: "Nein — du musst aus gelernten Mustern schätzen", correct: true },
-            { text: "Ja — jede ID enthält alle Buchstabenzahlen", correct: false }
-          ],
-          level2_deep: "Ohne das Wort erst Buchstabe für Buchstabe auszuschreiben, schätzt die KI nur statistisch.",
-          root_cause: "Informatik: Datenrepräsentation & Tokenisierung",
-          root_tip: "Es liegt nicht an fehlender Intelligenz, sondern daran, dass IDs Einzelzeichen verstecken."
+          level1_bridge: "Ein Tokenizer macht aus 'strawberry' 3 Zahlen: [496, 675, 19772]. Die KI sieht keine 10 Zeichen!",
+          check_question: "Mit nur der ID #19772: kannst du die 'r' direkt zählen?",
+          options: [{ text: "Nein — du musst aus Mustern raten", correct: true }, { text: "Ja — die ID enthält alle Zahlen", correct: false }],
+          level2_deep: "Ohne es erst zu buchstabieren, schätzt das Modell nur statistisch.",
+          root_cause: "Informatik · Tokenisierung",
+          root_tip: "Das Eingabeformat versteckt schlicht die einzelnen Zeichen."
         }],
-        prereq_lesson: {
-          analogy: "Wie Barcodes statt Namen auf der Speisekarte: #42 bedeutet Burger, versteckt aber die Buchstaben.",
-          core_rule: "Kompression macht Verarbeitung schneller, verbirgt aber feine Details.",
-          mini_example: "'playing' wird zu ['play', 'ing'] — 2 Tokens statt 7 Buchstaben."
-        },
+        prereq_lesson: { analogy: "Barcodes auf der Speisekarte: #42 heißt Burger, versteckt aber die Buchstaben.", core_rule: "Kompression beschleunigt, versteckt aber Details.", mini_example: "'playing' = ['play', 'ing'] (2 Tokens)." },
         transfer_check: {
-          question: "Ein MP3 entfernt unhörbaren Ultraschall. Was passiert, wenn eine Fledermaus-App das MP3 prüft?",
-          options: [
-            { text: "Es scheitert, weil die Details vorher entfernt wurden", correct: true },
-            { text: "Es stellt sie wieder her, weil es digital ist", correct: false }
-          ],
-          explanation: "Gleiches Prinzip: Einmal entfernte Rohdaten sind für spätere Analysen weg."
+          question: "Ein MP3 entfernt Ultraschall. Was macht eine Fledermaus-App mit diesem MP3?",
+          options: [{ text: "Sie scheitert — Details fehlen", correct: true }, { text: "Sie stellt sie wieder her", correct: false }],
+          explanation: "Einmal entfernte Daten sind für spätere Analysen weg."
         }
       }
     }
   ]
 };
 
-// Language & Theme
-let lang = localStorage.getItem("gz_lang") || (navigator.language?.startsWith("pl") ? "pl" : navigator.language?.startsWith("es") ? "es" : navigator.language?.startsWith("de") ? "de" : "en");
-const langSelect = document.getElementById("lang-select");
-langSelect.value = lang;
-
-const themeBtn = document.getElementById("theme-toggle");
-const themeIcon = document.getElementById("theme-icon");
-function applyTheme(t) {
-  document.documentElement.setAttribute("data-theme", t);
-  themeIcon.innerHTML = t === "dark"
-    ? `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`
-    : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+function getStageSvg(id, open, unlocked, lang, isCustom) {
+  if (isCustom) {
+    const l0 = lang === "pl" ? "TEKST" : lang === "es" ? "TEXTO" : lang === "de" ? "TEXT" : "TEXT";
+    const l1 = lang === "pl" ? "LUKA" : lang === "es" ? "BRECHA" : lang === "de" ? "LÜCKE" : "GAP";
+    const l2 = lang === "pl" ? "ZASADA" : lang === "es" ? "REGLA" : lang === "de" ? "REGEL" : "RULE";
+    return {
+      svg: `<svg viewBox="0 0 500 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="10" width="484" height="80" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <rect x="34" y="30" width="110" height="40" rx="9" fill="var(--ink)"/>
+        <text x="89" y="55" font-size="12" font-family="IBM Plex Mono" font-weight="600" fill="var(--bg)" text-anchor="middle">01 ${l0}</text>
+        <line x1="144" y1="50" x2="195" y2="50" stroke="${open ? "var(--burg)" : "var(--line)"}" stroke-width="2.5"/>
+        <rect x="195" y="30" width="110" height="40" rx="9" fill="${open ? "var(--burg)" : "var(--card)"}" stroke="var(--burg)" stroke-width="2"/>
+        <text x="250" y="55" font-size="12" font-family="IBM Plex Mono" font-weight="600" fill="${open ? "#fff" : "var(--burg)"}" text-anchor="middle">L1 ${l1}</text>
+        <line x1="305" y1="50" x2="356" y2="50" stroke="${unlocked ? "var(--ok)" : "var(--line)"}" stroke-width="2.5"/>
+        <rect x="356" y="30" width="110" height="40" rx="9" fill="${unlocked ? "var(--ok)" : "var(--card)"}" stroke="${unlocked ? "var(--ok)" : "var(--line)"}" stroke-width="2"/>
+        <text x="411" y="55" font-size="12" font-family="IBM Plex Mono" font-weight="600" fill="${unlocked ? "#fff" : "var(--muted)"}" text-anchor="middle">L2 ${l2}</text>
+      </svg>`,
+      cap: unlocked
+        ? (lang === "pl" ? "Pełny łańcuch rozumowania odblokowany" : "Full reasoning chain unlocked")
+        : (lang === "pl" ? "Kliknij bordowy pasek niżej, żeby odsłonić ukryty krok" : "Open the burgundy gap below to unlock the bridge")
+    };
+  }
+  if (id === "bio") {
+    const rightLabel = lang === "pl" ? "ZEWNĄTRZ (+)" : lang === "es" ? "EXTERIOR (+)" : lang === "de" ? "AUSSEN (+)" : "OUTSIDE (+)";
+    const leftLabel = lang === "pl" ? "ŚRODEK (−)" : lang === "es" ? "INTERIOR (−)" : lang === "de" ? "INNEN (−)" : "INSIDE (−)";
+    const voltText = unlocked ? (lang === "pl" ? "NAPIĘCIE!" : lang === "es" ? "¡VOLTAJE!" : lang === "de" ? "SPANNUNG!" : "VOLTAGE!") : (open ? "+ / −" : "ATP → ?");
+    return {
+      svg: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <rect x="242" y="14" width="16" height="92" rx="4" fill="var(--burg)"/>
+        <text x="115" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? leftLabel : "CELL"}</text>
+        <text x="385" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? rightLabel : "OUT"}</text>
+        <g fill="${open ? "var(--burg-bright)" : "var(--ink)"}">
+          <circle cx="${open ? 320 : 120}" cy="62" r="14"/><text x="${open ? 320 : 120}" y="66" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text>
+          <circle cx="${open ? 368 : 165}" cy="80" r="14"/><text x="${open ? 368 : 165}" y="84" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text>
+          <circle cx="${open ? 415 : 85}" cy="58" r="14"/><text x="${open ? 415 : 85}" y="62" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text>
+        </g>
+        ${open ? `<text x="115" y="75" font-size="22" font-weight="800" fill="var(--burg)" text-anchor="middle">−  −  −</text>` : ""}
+        <rect x="206" y="45" width="88" height="28" rx="7" fill="${unlocked ? "var(--ok)" : "var(--card)"}" stroke="${unlocked ? "var(--ok)" : "var(--ink)"}" stroke-width="1.8"/>
+        <text x="250" y="63" font-size="11" font-family="IBM Plex Mono" font-weight="600" fill="${unlocked ? "#fff" : "var(--ink)"}" text-anchor="middle">${voltText}</text>
+      </svg>`,
+      cap: open ? (lang === "pl" ? "Rozdzielone jony (+) i (−) tworzą różnicę napięć" : "Separated (+) and (−) ions build voltage") : (lang === "pl" ? "Kliknij bordowy pasek niżej, żeby wypompować jony!" : "Click the burgundy bar below to pump the ions!")
+    };
+  }
+  if (id === "eco") {
+    const h1 = open ? 76 : 36;
+    const h2 = open ? 28 : 66;
+    const h3 = unlocked ? 26 : (open ? 48 : 74);
+    return {
+      svg: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <rect x="82" y="${94 - h1}" width="72" height="${h1}" rx="6" fill="var(--burg)"/>
+        <rect x="214" y="${94 - h2}" width="72" height="${h2}" rx="6" fill="var(--ink)"/>
+        <rect x="346" y="${94 - h3}" width="72" height="${h3}" rx="6" fill="${unlocked ? "var(--ok)" : "var(--muted)"}"/>
+        <text x="118" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"STOPY ↑":lang==="es"?"TASAS ↑":lang==="de"?"ZINSEN ↑":"RATES ↑"}</text>
+        <text x="250" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"ZAKUPY":lang==="es"?"GASTO":lang==="de"?"KONSUM":"SPENDING"}</text>
+        <text x="382" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"INFLACJA":lang==="es"?"INFLACIÓN":lang==="de"?"INFLATION":"INFLATION"}</text>
+        <text x="184" y="64" font-size="18" fill="var(--burg)" text-anchor="middle">→</text>
+        <text x="316" y="64" font-size="18" fill="var(--ink)" text-anchor="middle">→</text>
+      </svg>`,
+      cap: unlocked ? (lang === "pl" ? "Wyższe stopy → mniejszy popyt → wolniejsze ceny" : "Higher rates → lower spending → cooler inflation") : (lang === "pl" ? "Otwórz lukę, żeby zobaczyć jak przesuwają się słupki" : "Open the gap to watch the chain move")
+    };
+  }
+  return {
+    svg: `<svg viewBox="0 0 500 116" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="10" width="484" height="96" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+      ${!open ? `
+        <text x="250" y="56" font-size="28" font-family="IBM Plex Mono" font-weight="600" fill="var(--ink)" letter-spacing="6" text-anchor="middle">strawberry</text>
+        <text x="250" y="84" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzisz to słowo TY (10 liter)":"How YOU see it (10 letters)"}</text>
+      ` : `
+        <rect x="46" y="28" width="118" height="44" rx="10" fill="var(--burg)"/>
+        <rect x="178" y="28" width="102" height="44" rx="10" fill="var(--ink)"/>
+        <rect x="294" y="28" width="160" height="44" rx="10" fill="${unlocked ? "var(--ok)" : "var(--burg-bright)"}"/>
+        <text x="105" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"str" #496</text>
+        <text x="229" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="var(--bg)" text-anchor="middle">"aw" #675</text>
+        <text x="374" y="55" font-size="16" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"berry" #19772</text>
+        <text x="250" y="92" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzi to AI (3 sklejone liczby ID!)":"How AI sees it (3 numeric chunk IDs!)"}</text>
+      `}
+    </svg>`,
+    cap: open ? (lang === "pl" ? "AI nie dostaje osobnych liter — dostaje 3 kody" : "AI doesn't get 10 letters — only 3 IDs") : (lang === "pl" ? "Rozwiń lukę, żeby zobaczyć co widzi AI" : "Zoom in to see how AI actually slices this word")
+  };
 }
-const savedTheme = localStorage.getItem("gz_theme");
-applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-themeBtn.onclick = () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  localStorage.setItem("gz_theme", next);
-  applyTheme(next);
-};
 
-// State
-let activePresetId = "bio";
+// DEFAULT STRICTLY ENGLISH (ignores browser language)
+let lang = localStorage.getItem("gz_lang") || "en";
+let theme = localStorage.getItem("gz_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+let curId = "bio";
 let currentData = PRESETS[lang][0].data;
-const state = {
-  openGaps: new Set(),
-  deepGaps: new Set(),
-  wrongTries: {},
-  openJargon: new Set(),
-  prereqLoaded: null,
-  prereqLoading: false,
-  transferChoice: null
-};
+let st = { terms: new Set(), openGaps: new Set(), deepGaps: new Set(), wrong: {}, brief: null, briefLoading: false, tr: null };
 
-const pillsEl = document.getElementById("preset-pills");
+const resetState = () => {
+  st = { terms: new Set(), openGaps: new Set(), deepGaps: new Set(), wrong: {}, brief: null, briefLoading: false, tr: null };
+};
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+function renderSentenceWithJargon(sentence, jargonMap) {
+  const keys = Object.keys(jargonMap || {}).filter(Boolean).sort((a, b) => b.length - a.length);
+  if (!keys.length) return esc(sentence);
+  const re = new RegExp(`(${keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+  return sentence.split(re).map((part, idx) => {
+    if (idx % 2 === 1) {
+      const canonical = keys.find(k => k.toLowerCase() === part.toLowerCase()) || part;
+      return `<button type="button" class="term ${st.terms.has(canonical) ? "open" : ""}" data-t="${esc(canonical)}">${esc(part)}</button>`;
+    }
+    return esc(part);
+  }).join("");
+}
+
 const drawer = document.getElementById("custom-drawer");
 const customText = document.getElementById("custom-text");
 const analyzeBtn = document.getElementById("analyze-btn");
 const analyzeStatus = document.getElementById("analyze-status");
 
-const t = () => I18N[lang] || I18N.en;
-
-function resetState() {
-  state.openGaps.clear();
-  state.deepGaps.clear();
-  state.wrongTries = {};
-  state.openJargon.clear();
-  state.prereqLoaded = null;
-  state.prereqLoading = false;
-  state.transferChoice = null;
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-function renderSentenceWithJargon(sentence, jargonMap) {
-  const keys = Object.keys(jargonMap || {}).filter(Boolean).sort((a, b) => b.length - a.length);
-  if (!keys.length) return escapeHtml(sentence);
-  const re = new RegExp(`(${keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
-  return sentence.split(re).map((part, idx) => {
-    if (idx % 2 === 1) {
-      const canonical = keys.find(k => k.toLowerCase() === part.toLowerCase()) || part;
-      const isOpen = state.openJargon.has(canonical);
-      return `<button type="button" class="jargon-chip ${isOpen ? "open" : ""}" data-jargon="${escapeHtml(canonical)}">${escapeHtml(part)}</button>`;
-    }
-    return escapeHtml(part);
-  }).join("");
-}
-
-function applyStaticLabels() {
-  const s = t();
-  document.getElementById("brand-sub").textContent = s.brandSub;
-  document.getElementById("depth-label").textContent = s.depth;
-  document.getElementById("samples-label").textContent = s.examples;
-  document.getElementById("custom-toggle-btn").textContent = s.pasteBtn;
-  document.getElementById("drawer-kicker").textContent = s.drawerKicker;
-  document.getElementById("drawer-title").textContent = s.drawerTitle;
-  customText.placeholder = s.drawerPlaceholder;
-  document.getElementById("sample-prompt-btn").textContent = s.trySamplePrompt;
-  document.getElementById("cancel-custom-btn").textContent = s.close;
-  if (!analyzeBtn.disabled) analyzeBtn.textContent = s.scanBtn;
-  document.getElementById("doc-hint").textContent = s.hint;
-  document.getElementById("radar-kicker").textContent = s.radarKicker;
-  document.getElementById("radar-title").textContent = s.radarTitle;
-  document.documentElement.lang = lang;
-}
-
-function renderPills() {
-  const list = PRESETS[lang] || PRESETS.en;
-  pillsEl.innerHTML = list.map(p =>
-    `<button class="sample-pill ${activePresetId === p.id ? "active" : ""}" data-id="${p.id}">${escapeHtml(p.pill)}</button>`
-  ).join("");
-  pillsEl.querySelectorAll(".sample-pill").forEach(btn => {
-    btn.onclick = () => {
-      const found = list.find(x => x.id === btn.dataset.id);
-      if (!found) return;
-      activePresetId = found.id;
-      currentData = found.data;
-      resetState();
-      drawer.classList.add("hidden");
-      render();
-    };
-  });
-}
-
 function render() {
-  applyStaticLabels();
-  renderPills();
+  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.lang = lang;
+  document.getElementById("theme-btn").textContent = theme === "dark" ? "☀" : "☾";
 
-  const depth = 1.0 + state.openGaps.size * 0.5 + state.deepGaps.size * 1.0 + (state.prereqLoaded ? 0.5 : 0);
-  document.getElementById("zoom-meter").textContent = `${depth.toFixed(1)}x`;
+  const t = UI[lang] || UI.en;
+  const list = PRESETS[lang] || PRESETS.en;
+  const isCustom = curId === "custom";
+  const cur = isCustom ? currentData : (list.find(x => x.id === curId) || list[0]).data;
+  currentData = cur;
 
-  const s = t();
-  document.getElementById("doc-badge").textContent = activePresetId === "custom" ? s.badgeAI : s.badgeSample;
-  document.getElementById("doc-title").textContent = currentData.title || "";
+  const anyOpen = st.openGaps.size > 0;
+  const anyDeep = st.deepGaps.size > 0;
+  const tc = cur.transfer_check;
+  const trPassed = st.tr !== null && tc?.options?.[st.tr]?.correct;
+  const doneSteps = (anyOpen ? 1 : 0) + (anyDeep ? 1 : 0) + (trPassed ? 1 : 0);
 
-  const stream = document.getElementById("doc-stream");
+  document.getElementById("brand-sub").textContent = t.sub;
+  document.getElementById("progress-lbl").textContent = t.steps;
+  document.getElementById("progress-val").textContent = `${doneSteps} / 3`;
+  document.getElementById("paste-btn").textContent = t.paste;
+  document.getElementById("drawer-kicker").textContent = t.drawerKicker;
+  document.getElementById("drawer-title").textContent = t.drawerTitle;
+  customText.placeholder = t.placeholder;
+  document.getElementById("sample-fill-btn").textContent = t.fillSample;
+  document.getElementById("cancel-custom-btn").textContent = t.close;
+  if (!analyzeBtn.disabled) analyzeBtn.textContent = t.scanBtn;
+
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  document.getElementById("tabs").innerHTML = list.map(x => `<button class="tab ${!isCustom && x.id===curId ? "active" : ""}" data-id="${x.id}">${esc(x.tab)}</button>`).join("");
+
+  const stage = getStageSvg(curId, anyOpen, anyDeep, lang, isCustom);
   const gapsByAfter = new Map();
-  (currentData.gaps || []).forEach((g, idx) => {
-    const pos = Math.min(Math.max(0, g.after_sentence || 0), (currentData.sentences || []).length - 1);
+  (cur.gaps || []).forEach((g, idx) => {
+    const pos = Math.min(Math.max(0, g.after_sentence || 0), (cur.sentences || []).length - 1);
     if (!gapsByAfter.has(pos)) gapsByAfter.set(pos, []);
     gapsByAfter.get(pos).push({ ...g, idx });
   });
 
-  let html = "";
-  (currentData.sentences || []).forEach((sent, sIdx) => {
-    html += `
-      <div class="sentence-row">
-        <span class="s-idx">0${sIdx + 1}</span>
-        <div>${renderSentenceWithJargon(sent, currentData.jargon)}</div>
-      </div>`;
-
-    Object.entries(currentData.jargon || {}).forEach(([term, def]) => {
-      if (state.openJargon.has(term) && sent.toLowerCase().includes(term.toLowerCase())) {
-        html += `<div class="jargon-note"><strong>${escapeHtml(term)}:</strong> ${escapeHtml(def)}</div>`;
+  let streamHtml = "";
+  (cur.sentences || []).forEach((sent, sIdx) => {
+    streamHtml += `<div class="sentence"><span class="s-num">0${sIdx + 1}</span>${renderSentenceWithJargon(sent, cur.jargon)}</div>`;
+    Object.entries(cur.jargon || {}).forEach(([k, v]) => {
+      if (st.terms.has(k) && sent.toLowerCase().includes(k.toLowerCase())) {
+        streamHtml += `<div class="gloss"><strong>${esc(k)}:</strong> ${esc(v)}</div>`;
       }
     });
-
     (gapsByAfter.get(sIdx) || []).forEach(g => {
-      if (!state.openGaps.has(g.idx)) {
-        html += `
-          <button class="gap-trigger" data-open-gap="${g.idx}">
-            <span>+ ${escapeHtml(s.zoomPrompt)}: ${escapeHtml(g.gap_label)}</span>
-            <span class="gap-pill">1.5x</span>
-          </button>`;
+      if (!st.openGaps.has(g.idx)) {
+        streamHtml += `<button class="gap-btn" data-open-gap="${g.idx}"><span>⊕ ${esc(g.gap_label || t.gapBtn)}</span><span class="zoom-tag">${esc(t.openTag)}</span></button>`;
       } else {
-        const isDeep = state.deepGaps.has(g.idx);
-        const wrongIdx = state.wrongTries[g.idx];
-        html += `
-          <div class="zoom-card">
-            <span class="kicker">${escapeHtml(s.l1Tag)}</span>
-            <div>${escapeHtml(g.level1_bridge)}</div>
-            <div class="check-area">
-              <strong>${escapeHtml(s.intuitionLabel)}</strong> ${escapeHtml(g.check_question)}
-              <div class="opt-grid">
-                ${(g.options || []).map((o, oIdx) => {
-                  let cls = "opt-btn";
-                  if (isDeep && o.correct) cls += " right";
-                  else if (wrongIdx === oIdx) cls += " wrong";
-                  return `<button class="${cls}" data-gap="${g.idx}" data-opt="${oIdx}" ${isDeep ? "disabled" : ""}>${escapeHtml(o.text)}</button>`;
-                }).join("")}
+        const isDeep = st.deepGaps.has(g.idx);
+        const wIdx = st.wrong[g.idx];
+        streamHtml += `
+          <div class="zoom-box">
+            <span class="kicker">${esc(t.l1)}</span>
+            <p>${esc(g.level1_bridge)}</p>
+            <div class="check">
+              <strong>${esc(t.check)}</strong> ${esc(g.check_question)}
+              <div class="opt-row">
+                ${(g.options || []).map((o, i) => `<button class="opt ${isDeep && o.correct ? "right" : (wIdx===i ? "wrong" : "")}" data-gap="${g.idx}" data-opt="${i}" ${isDeep ? "disabled" : ""}>${esc(o.text)}</button>`).join("")}
               </div>
-              ${!isDeep && wrongIdx !== undefined ? `<div class="inline-msg">${escapeHtml(s.tryAgain)}</div>` : ""}
+              ${!isDeep && wIdx !== undefined ? `<div class="msg">${esc(t.wrong)}</div>` : ""}
             </div>
-            ${isDeep ? `
-              <div class="zoom-deep">
-                <span class="kicker">${escapeHtml(s.l2Tag)}</span>
-                <div>${escapeHtml(g.level2_deep)}</div>
-              </div>` : ""}
+            ${isDeep ? `<div class="deep-box"><span class="kicker ok">${esc(t.l2)}</span><p>${esc(g.level2_deep)}</p></div>` : ""}
           </div>`;
       }
     });
   });
 
-  stream.innerHTML = html;
+  document.getElementById("main-card").innerHTML = `
+    <div class="tag-row"><span class="kicker">${esc(isCustom ? t.kickerAI : t.kickerSample)}</span></div>
+    <h1>${esc(cur.title)}</h1>
+    <div class="stage">${stage.svg}<div class="stage-caption">${esc(stage.cap)}</div></div>
+    ${streamHtml}
+  `;
 
-  stream.querySelectorAll(".jargon-chip").forEach(btn => {
-    btn.onclick = () => {
-      const term = btn.dataset.jargon;
-      state.openJargon.has(term) ? state.openJargon.delete(term) : state.openJargon.add(term);
-      render();
-    };
-  });
-
-  stream.querySelectorAll("[data-open-gap]").forEach(btn => {
-    btn.onclick = () => { state.openGaps.add(Number(btn.dataset.openGap)); render(); };
-  });
-
-  stream.querySelectorAll("[data-gap][data-opt]").forEach(btn => {
-    btn.onclick = () => {
-      const gIdx = Number(btn.dataset.gap);
-      const oIdx = Number(btn.dataset.opt);
-      if (currentData.gaps[gIdx].options[oIdx]?.correct) {
-        state.deepGaps.add(gIdx);
-        delete state.wrongTries[gIdx];
-      } else {
-        state.wrongTries[gIdx] = oIdx;
-      }
-      render();
-    };
-  });
-
-  renderSidebar();
-}
-
-function renderSidebar() {
-  const s = t();
-  const mapPanel = document.getElementById("map-panel");
-  const prereqBox = document.getElementById("prereq-box");
-  const transferBox = document.getElementById("transfer-box");
-
-  const opened = Array.from(state.openGaps);
-  const unlocked = state.deepGaps.size > 0;
-
-  const flowHtml = `
-    <div class="mini-flow">
-      <div class="flow-node"><span>01</span><strong>${escapeHtml(s.flowS1)}</strong></div>
-      <div class="flow-arrow">↓</div>
-      <div class="flow-node ${opened.length ? (unlocked ? "done" : "active") : ""}"><span>L1</span><strong>${escapeHtml(s.flowGap)}</strong></div>
-      <div class="flow-arrow">↓</div>
-      <div class="flow-node ${unlocked ? "done" : ""}"><span>L2</span><strong>${escapeHtml(s.flowRoot)}</strong></div>
-    </div>`;
-
-  if (!opened.length) {
-    mapPanel.innerHTML = `${flowHtml}<div class="diag-box"><strong>${escapeHtml(s.waitingTitle)}</strong><p>${escapeHtml(s.waitingDesc)}</p></div>`;
-    prereqBox.innerHTML = "";
-  } else {
-    const gap = currentData.gaps[opened[0]];
-    mapPanel.innerHTML = `
-      ${flowHtml}
-      <div class="diag-box ${unlocked ? "solved" : "found"}">
-        <span class="kicker" style="color:${unlocked ? "var(--success)" : "var(--accent)"}">${escapeHtml(s.rootLabel)}</span>
-        <strong>${escapeHtml(gap.root_cause)}</strong>
-        <p>${escapeHtml(gap.root_tip)}</p>
+  const primaryGap = anyOpen ? cur.gaps[Array.from(st.openGaps)[0]] : null;
+  document.getElementById("side").innerHTML = `
+    <div class="side-card">
+      <div class="progress-dots">
+        <div class="pdot ${anyOpen ? (anyDeep ? "done" : "active") : ""}"></div>
+        <div class="pdot ${anyDeep ? "done" : ""}"></div>
+        <div class="pdot ${trPassed ? "done" : ""}"></div>
       </div>
-      ${!state.prereqLoaded ? `
-        <button id="load-prereq-btn" class="btn secondary full" ${state.prereqLoading ? "disabled" : ""}>
-          ${state.prereqLoading ? escapeHtml(s.prereqLoading) : escapeHtml(s.prereqBtn)}
-        </button>` : ""}`;
+      <span class="kicker ${anyDeep ? "ok" : (anyOpen ? "" : "ink")}">${esc(t.radar)}</span>
+      <h3>${esc(primaryGap ? primaryGap.root_cause : t.waitTitle)}</h3>
+      <p class="side-muted">${esc(primaryGap ? primaryGap.root_tip : t.waitDesc)}</p>
+      ${primaryGap && !st.brief ? `<button class="burg-outline-btn" id="open-brief" ${st.briefLoading ? "disabled" : ""}>${esc(st.briefLoading ? t.briefLoading : t.briefBtn)}</button>` : ""}
+      ${st.brief ? `<div class="brief-box"><span class="kicker">${esc(t.briefTag)}</span><p><strong>${esc(t.analogy)}:</strong> ${esc(st.brief.analogy)}</p><p><strong>${esc(t.rule)}:</strong> ${esc(st.brief.core_rule || st.brief.rule)}</p><p><strong>${esc(t.example)}:</strong> ${esc(st.brief.mini_example || st.brief.example)}</p></div>` : ""}
+    </div>
 
-    const pBtn = document.getElementById("load-prereq-btn");
-    if (pBtn) pBtn.onclick = () => loadPrereq(gap.root_cause);
+    <div class="side-card ${anyDeep && tc ? "" : "locked"}">
+      <span class="kicker">${esc(t.trTag)}</span>
+      ${!(anyDeep && tc) ? `<p class="side-muted" style="margin:6px 0 0">${esc(t.trLock)}</p>` : `
+        <h3>${esc(t.trTitle)}</h3>
+        <p class="side-muted">${esc(tc.question)}</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${tc.options.map((o, i) => `<button class="opt ${st.tr!==null ? (o.correct ? "right" : (st.tr===i ? "wrong" : "")) : ""}" data-tr="${i}" ${st.tr!==null ? "disabled" : ""}>${esc(o.text)}</button>`).join("")}
+        </div>
+        ${st.tr!==null ? `<div class="msg ${trPassed ? "ok" : ""}">${esc(trPassed ? t.trOk : t.trBad)} ${esc(tc.explanation)}</div>` : ""}
+      `}
+    </div>
+  `;
 
-    if (state.prereqLoaded) {
-      const pr = state.prereqLoaded;
-      prereqBox.innerHTML = `
-        <div class="prereq-card">
-          <span class="kicker">${escapeHtml(s.prereqTag)}</span>
-          <p><strong>${escapeHtml(s.analogy)}:</strong> ${escapeHtml(pr.analogy)}</p>
-          <p><strong>${escapeHtml(s.rule)}:</strong> ${escapeHtml(pr.core_rule)}</p>
-          <p><strong>${escapeHtml(s.example)}:</strong> ${escapeHtml(pr.mini_example)}</p>
-        </div>`;
-    } else {
-      prereqBox.innerHTML = "";
-    }
-  }
-
-  const tc = currentData.transfer_check;
-  const ready = unlocked && tc;
-  transferBox.className = `surface side-card transfer-card ${ready ? "ready" : ""}`;
-  if (!ready) {
-    transferBox.innerHTML = `
-      <span class="kicker">${escapeHtml(s.transferTag)}</span>
-      <h3 class="side-title">${escapeHtml(s.transferLockedTitle)}</h3>
-      <p class="muted small" style="margin:0">${escapeHtml(s.transferLockedDesc)}</p>`;
-  } else {
-    const chosen = state.transferChoice;
-    const isRight = chosen !== null && tc.options[chosen]?.correct;
-    transferBox.innerHTML = `
-      <span class="kicker">${escapeHtml(s.transferTag)}</span>
-      <h3 class="side-title">${escapeHtml(s.transferReadyTitle)}</h3>
-      <p style="margin:0 0 8px; font-size:0.89rem; color:var(--text-secondary)">${escapeHtml(tc.question)}</p>
-      <div class="opt-stack">
-        ${tc.options.map((o, idx) => {
-          let cls = "opt-btn";
-          if (chosen !== null) {
-            if (o.correct) cls += " right";
-            else if (chosen === idx) cls += " wrong";
-          }
-          return `<button class="${cls}" data-tr="${idx}" ${chosen !== null ? "disabled" : ""}>${escapeHtml(o.text)}</button>`;
-        }).join("")}
-      </div>
-      ${chosen !== null ? `<div class="inline-msg ${isRight ? "ok" : ""}">${escapeHtml(isRight ? s.transferOk : s.transferBad)} ${escapeHtml(tc.explanation)}</div>` : ""}`;
-
-    transferBox.querySelectorAll("[data-tr]").forEach(btn => {
-      btn.onclick = () => { state.transferChoice = Number(btn.dataset.tr); renderSidebar(); };
-    });
-  }
+  document.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { curId = b.dataset.id; resetState(); drawer.classList.add("hidden"); render(); });
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { const k = b.dataset.t; st.terms.has(k) ? st.terms.delete(k) : st.terms.add(k); render(); });
+  document.querySelectorAll("[data-open-gap]").forEach(b => b.onclick = () => { st.openGaps.add(Number(b.dataset.openGap)); render(); });
+  document.querySelectorAll("[data-gap][data-opt]").forEach(b => b.onclick = () => {
+    const gIdx = Number(b.dataset.gap), oIdx = Number(b.dataset.opt);
+    if (cur.gaps[gIdx].options[oIdx]?.correct) { st.deepGaps.add(gIdx); delete st.wrong[gIdx]; }
+    else st.wrong[gIdx] = oIdx;
+    render();
+  });
+  const bb = document.getElementById("open-brief");
+  if (bb && primaryGap) bb.onclick = () => loadPrereq(primaryGap.root_cause);
+  document.querySelectorAll("[data-tr]").forEach(b => b.onclick = () => { st.tr = Number(b.dataset.tr); render(); });
 }
 
 async function loadPrereq(rootCause) {
-  if (activePresetId !== "custom" && currentData.prereq_lesson) {
-    state.prereqLoaded = currentData.prereq_lesson;
+  if (curId !== "custom" && currentData.prereq_lesson) {
+    st.brief = currentData.prereq_lesson;
     render();
     return;
   }
-  state.prereqLoading = true;
-  renderSidebar();
+  st.briefLoading = true;
+  render();
   try {
     const res = await fetch("/api/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        mode: "prereq",
-        lang,
-        rootCause,
-        context: (currentData.sentences || []).join(" ")
-      })
+      body: JSON.stringify({ mode: "prereq", lang, rootCause, context: (currentData.sentences || []).join(" ") })
     });
     const json = await res.json();
-    if (json.ok && json.data) state.prereqLoaded = json.data;
-    else alert(json.error || "Request failed.");
+    if (json.ok && json.data) st.brief = json.data;
+    else alert(json.error || "Could not load brief.");
   } catch {
-    alert(t().errLocal);
+    alert((UI[lang] || UI.en).errLocal);
   } finally {
-    state.prereqLoading = false;
+    st.briefLoading = false;
     render();
   }
 }
 
-langSelect.onchange = () => {
-  lang = langSelect.value;
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
+  lang = b.dataset.lang;
   localStorage.setItem("gz_lang", lang);
-  if (activePresetId !== "custom") {
-    const list = PRESETS[lang] || PRESETS.en;
-    const match = list.find(p => p.id === activePresetId) || list[0];
-    currentData = match.data;
-    resetState();
-  }
+  if (curId !== "custom") resetState();
+  render();
+});
+
+document.getElementById("theme-btn").onclick = () => {
+  theme = theme === "dark" ? "light" : "dark";
+  localStorage.setItem("gz_theme", theme);
   render();
 };
 
-document.getElementById("custom-toggle-btn").onclick = () => drawer.classList.toggle("hidden");
+document.getElementById("paste-btn").onclick = () => drawer.classList.toggle("hidden");
 document.getElementById("cancel-custom-btn").onclick = () => drawer.classList.add("hidden");
-document.getElementById("sample-prompt-btn").onclick = () => { customText.value = t().samplePromptText; analyzeStatus.textContent = ""; };
+document.getElementById("sample-fill-btn").onclick = () => {
+  customText.value = (UI[lang] || UI.en).sampleText;
+  analyzeStatus.textContent = "";
+};
 
 analyzeBtn.onclick = async () => {
-  const s = t();
+  const t = UI[lang] || UI.en;
   const text = customText.value.trim();
   analyzeStatus.textContent = "";
   if (text.length < 25) {
-    analyzeStatus.textContent = s.errShort;
+    analyzeStatus.textContent = t.errShort;
     return;
   }
   analyzeBtn.disabled = true;
-  analyzeBtn.textContent = s.scanning;
+  analyzeBtn.textContent = t.scanning;
   try {
     const res = await fetch("/api/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ mode: "analyze", lang, text })
     });
-    if (res.status === 404) throw new Error(s.errLocal);
+    if (res.status === 404) throw new Error(t.errLocal);
     const json = await res.json();
     if (!json.ok) throw new Error(json.error || "Analysis failed.");
-    activePresetId = "custom";
+    curId = "custom";
     currentData = json.data;
     resetState();
     drawer.classList.add("hidden");
@@ -1029,7 +809,7 @@ analyzeBtn.onclick = async () => {
     analyzeStatus.textContent = err.message;
   } finally {
     analyzeBtn.disabled = false;
-    analyzeBtn.textContent = s.scanBtn;
+    analyzeBtn.textContent = t.scanBtn;
   }
 };
 

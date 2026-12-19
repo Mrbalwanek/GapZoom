@@ -47,7 +47,7 @@ Return ONLY valid JSON matching this exact structure:
 }
 
 Rules:
-- Split into 2 to 5 sentences max. Keep "sentences" text and "jargon" KEYS in the original language of the input so inline highlighting matches verbatim.
+- Split into 2 to 5 sentences max. Keep "sentences" text and "jargon" KEYS verbatim in the original language of the input so inline highlighting matches.
 - Write ALL other fields (title, jargon VALUES, gap_label, level1_bridge, check_question, options, level2_deep, root_cause, root_tip, transfer_check) strictly in TARGET_LANG.
 - Create 1 to 3 gaps between the most confusing transitions (after_sentence is 0-based index).
 - Keep options array length = 2, exactly one option true.

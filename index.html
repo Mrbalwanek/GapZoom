@@ -3,81 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GapZoom — Google Maps for Dense Knowledge</title>
+  <title>GapZoom — Zoom Into Confusing Text</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="logo-mark">GZ</div>
-      <div>
-        <div class="logo-text">GapZoom</div>
-        <div class="logo-sub">Click between sentences to zoom into skipped reasoning</div>
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-text">GapZoom</span>
+          <span id="brand-sub" class="logo-sub">Zoom into skipped steps</span>
+        </div>
       </div>
-    </div>
-    <div class="top-actions">
-      <div class="zoom-pill" title="Current conceptual zoom depth">
-        <span class="zoom-dot"></span>
-        <span>DEPTH</span>
-        <strong id="zoom-meter">1.0x</strong>
+
+      <div class="top-controls">
+        <div class="depth-chip">
+          <span id="depth-label">Depth</span>
+          <strong id="zoom-meter">1.0x</strong>
+        </div>
+
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="pl">PL</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+        </select>
+
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle Light / Dark">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
       </div>
-      <button id="theme-toggle" class="tool-btn" aria-label="Toggle Light or Dark mode" title="Toggle theme">◐</button>
     </div>
   </header>
 
-  <main class="shell">
-    <!-- TOP BAR: PRESETS + CUSTOM AI INPUT -->
-    <section class="control-strip">
-      <div class="control-left">
-        <span class="micro-label">SAMPLES</span>
+  <main class="container">
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <span id="samples-label" class="micro-label">Examples</span>
         <div id="preset-pills" class="pill-group"></div>
       </div>
-      <button id="custom-toggle-btn" class="action-btn">+ Paste Any Text (Live AI)</button>
-    </section>
+      <button id="custom-toggle-btn" class="btn primary">+ Paste any text</button>
+    </div>
 
-    <!-- COLLAPSIBLE CUSTOM TEXT DRAWER -->
-    <section id="custom-drawer" class="drawer hidden">
+    <!-- CUSTOM AI INPUT DRAWER -->
+    <section id="custom-drawer" class="surface drawer hidden">
       <div class="drawer-head">
         <div>
-          <span class="micro-label">LIVE GEMINI DECOMPOSER</span>
-          <h2>Paste any confusing textbook paragraph, docs, or AI answer</h2>
+          <span id="drawer-kicker" class="kicker">Live AI Analysis</span>
+          <h2 id="drawer-title">Paste any confusing paragraph</h2>
         </div>
-        <button id="cancel-custom-btn" class="ghost-btn">Close ✕</button>
+        <button id="cancel-custom-btn" class="btn ghost small">Close</button>
       </div>
-      <textarea id="custom-text" rows="5" placeholder="Example: Neural networks update weights via backpropagation using the chain rule, which minimizes the loss gradient across layers..."></textarea>
+      <textarea id="custom-text" rows="4"></textarea>
       <div class="drawer-foot">
-        <span id="analyze-status" class="status-msg"></span>
-        <button id="analyze-btn" class="action-btn solid">Scan & Map Reasoning Gaps →</button>
+        <div class="drawer-foot-left">
+          <button id="sample-prompt-btn" class="link-btn" type="button"></button>
+          <span id="analyze-status" class="status-msg"></span>
+        </div>
+        <button id="analyze-btn" class="btn primary"></button>
       </div>
     </section>
 
-    <!-- MAIN CARTOGRAPHY DESK -->
-    <div class="desk-grid">
-      <!-- LEFT: ZOOMABLE DOCUMENT -->
-      <section class="panel doc-panel">
-        <div class="panel-head">
-          <div>
-            <span id="doc-badge" class="tag">TOPIC</span>
-            <h1 id="doc-title">Loading...</h1>
-          </div>
-          <span class="hint-chip">Tap dashed words or orange gap bars</span>
+    <!-- MAIN READING WORKSPACE -->
+    <div class="workspace">
+      <article class="surface reader-card">
+        <div class="reader-meta">
+          <span id="doc-badge" class="badge">Sample</span>
+          <span id="doc-hint" class="muted small"></span>
         </div>
-
+        <h1 id="doc-title" class="doc-title"></h1>
         <div id="doc-stream" class="doc-stream"></div>
-      </section>
+      </article>
 
-      <!-- RIGHT: ROOT-CAUSE RADAR & TRANSFER CHECK -->
       <aside class="sidebar">
-        <section class="panel map-panel">
-          <div class="panel-head tight">
-            <span class="micro-label">DIAGNOSTIC RADAR</span>
-            <h3>What Actually Blocked You</h3>
-          </div>
-          <div id="map-panel" class="map-body"></div>
+        <section class="surface side-card">
+          <span id="radar-kicker" class="kicker">Diagnostic Map</span>
+          <h3 id="radar-title" class="side-title"></h3>
+          <div id="map-panel"></div>
           <div id="prereq-box"></div>
         </section>
 
-        <section id="transfer-box" class="panel transfer-panel"></section>
+        <section id="transfer-box" class="surface side-card transfer-card"></section>
       </aside>
     </div>
   </main>

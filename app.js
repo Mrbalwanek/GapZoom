@@ -870,7 +870,7 @@ function render() {
     document.getElementById("recent-pills").innerHTML = profile.history.slice(0, 3).map((h, i) => {
       const done = profile.completedDocs.includes(h.id);
       const isActive = isCustom && currentCustomId === h.id;
-      return `<button class="tab recent-tab ${isActive ? "active" : ""}" data-recent="${i}" title="${esc(h.title)}">${esc(h.title)}${done ? '<span class="tab-check">✓</span>' : ""}</button>`;
+      return `<button class="tab recent-tab ${isActive ? "active" : ""}" data-recent="${i}" title="${esc(h.title)}"><span class="tab-label">${esc(h.title)}</span>${done ? '<span class="tab-check">✓</span>' : ""}</button>`;
     }).join("");
     document.querySelectorAll("[data-recent]").forEach(b => b.onclick = () => openHistoryItem(profile.history[Number(b.dataset.recent)]));
   } else {
@@ -908,7 +908,7 @@ function render() {
             <div class="simplify-row">
               ${!simpText
                 ? `<button type="button" class="link-btn" data-simplify="${g.idx}" ${simpLoading ? "disabled" : ""}>${esc(simpLoading ? t.simplifyLoading : t.simplifyBtn)}</button>`
-                : `<div class="simplify-box"><span class="kicker ink">${esc(t.simplifyTag)}</span>${esc(simpText)}</div>`}
+                : `<div class="simplify-box"><span class="kicker ink">${esc(t.simplifyTag)}</span><p style="margin:0;">${esc(simpText)}</p></div>`}
             </div>
             <div class="check">
               <strong>${esc(t.check)}</strong> ${esc(g.check_question)}

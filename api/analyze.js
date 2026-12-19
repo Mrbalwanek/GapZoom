@@ -111,20 +111,27 @@ module.exports = async (req, res) => {
     }
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-    const apiRes = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: userPrompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.25
-        }
-      })
+    const payload = JSON.stringify({
+      contents: [{ parts: [{ text: userPrompt }] }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        temperature: 0.25
+      }
     });
+
+    let apiRes;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      apiRes = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: payload
+      });
+      if ((apiRes.status === 503 || apiRes.status === 429) && attempt === 0) {
+        await new Promise((r) => setTimeout(r, 900));
+        continue;
+      }
+      break;
+    }
 
     if (!apiRes.ok) {
       const errText = await apiRes.text();

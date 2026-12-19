@@ -49,7 +49,7 @@ Return ONLY valid JSON matching this exact structure:
 }
 
 Rules:
-- Split into 2 to 5 key sentences max (verbatim from input). Keep "sentences" text and "jargon" KEYS verbatim in the original language of the input so inline highlighting matches.
+- Split into 2 to 6 key sentences max (verbatim from input; if input is longer, choose the most important sequential reasoning chain). Keep "sentences" text and "jargon" KEYS verbatim in the original language of the input so inline highlighting matches.
 - Create 1 to 3 gaps between the most confusing transitions (after_sentence is 0-based index).
 - Provide exactly 3 options per question (1 true, 2 realistic misconceptions).
 - Keep jargon keys to 2-4 exact words/phrases present inside the sentences.
@@ -62,6 +62,14 @@ Return ONLY valid JSON:
   "analogy": "2 crisp sentences using an everyday physical analogy.",
   "core_rule": "1 short golden rule to remember.",
   "mini_example": "1 concrete numerical or real-life example."
+}
+`;
+
+const SIMPLIFY_PROMPT = `
+A student still doesn't understand an explanation. Rewrite it as if explaining to a curious 12-year-old using ONE super concrete, everyday analogy and zero academic jargon.
+Return ONLY valid JSON:
+{
+  "simple_text": "2-3 super short, crystal-clear sentences."
 }
 `;
 
@@ -83,16 +91,21 @@ module.exports = async (req, res) => {
     let userPrompt = "";
     if (mode === "prereq") {
       const rootCause = String(body.rootCause || "").slice(0, 200);
-      const context = String(body.context || "").slice(0, 600);
+      const context = String(body.context || "").slice(0, 700);
       if (!rootCause) return res.status(400).json({ ok: false, error: "Missing rootCause." });
       userPrompt = `${PREREQ_PROMPT}\n\nMissing prerequisite: ${rootCause}\nContext: ${context}\n\nCRITICAL LANGUAGE RULE: Write ALL JSON values strictly in ${targetLang}. Do NOT reply in English unless the requested language is English.`;
+    } else if (mode === "simplify") {
+      const bridge = String(body.text || "").slice(0, 600);
+      const context = String(body.context || "").slice(0, 700);
+      if (!bridge) return res.status(400).json({ ok: false, error: "Missing text." });
+      userPrompt = `${SIMPLIFY_PROMPT}\n\nExplanation to simplify: ${bridge}\nContext: ${context}\n\nCRITICAL LANGUAGE RULE: Write "simple_text" strictly in ${targetLang}. Do NOT reply in English unless the requested language is English.`;
     } else {
       const text = String(body.text || "").trim();
       if (text.length < 25) {
         return res.status(400).json({ ok: false, error: "Paste at least 25 characters (2+ sentences work best)." });
       }
-      if (text.length > 2400) {
-        return res.status(400).json({ ok: false, error: "Text is too long (max 2400 characters)." });
+      if (text.length > 5000) {
+        return res.status(400).json({ ok: false, error: "Text is too long (max 5000 characters)." });
       }
       userPrompt = `${ANALYZE_SCHEMA_PROMPT}\n\nINPUT TEXT:\n"""\n${text}\n"""\n\nCRITICAL LANGUAGE RULE: Write "title", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in ${targetLang}. Keep ONLY "sentences" and "jargon" KEYS copied verbatim from INPUT TEXT. Do NOT output English explanations unless the target language is English.`;
     }

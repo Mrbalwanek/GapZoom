@@ -1,6 +1,6 @@
-const MAX_CHARS = 2400;
-const MAX_TXT_BYTES = 200 * 1024;
-const MAX_PDF_BYTES = 2 * 1024 * 1024;
+const MAX_CHARS = 5000;
+const MAX_TXT_BYTES = 300 * 1024;
+const MAX_PDF_BYTES = 3 * 1024 * 1024;
 const PROFILE_KEY = "gz_profile_v1";
 
 const LEVELS = [
@@ -15,29 +15,36 @@ const UI = {
   en: {
     sub: "Unfold skipped steps in any dense text",
     steps: "STEPS",
+    recent: "RECENT",
     paste: "+ Paste or upload",
     drawerKicker: "Live AI Analyzer",
     drawerTitle: "Paste text or attach notes",
     dropLabel: "Click or drop a file here (.txt, .md, .pdf)",
-    dropSub: "Max 2 MB PDF / 200 KB text · processed privately in your browser",
+    dropSub: "Max 3 MB PDF / 300 KB text · processed locally in your browser",
     pdfReading: "Reading PDF...",
+    pdfPickLabel: "PDF PAGE:",
+    pdfAllBtn: "Start (auto)",
     fileErrType: "Only .txt, .md, and .pdf files are supported.",
-    fileErrSize: "File exceeds limit (max 2 MB for PDF, 200 KB for text).",
-    fileTrimmed: "Extracted first 2400 characters (edit freely below).",
+    fileErrSize: "File exceeds limit (max 3 MB PDF, 300 KB text).",
+    fileTrimmed: "Extracted first 5000 characters (pick a specific page above or edit below).",
     placeholder: "Or paste a dense textbook paragraph, docs, or AI explanation (any language)...",
     fillSample: "Try Quantum example",
     sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Close",
     scanBtn: "Map hidden steps →",
     scanning: "Mapping gaps...",
+    scanSteps: ["Splitting sentences", "Finding reasoning gaps", "Building transfer check"],
     kickerSample: "Interactive example",
     kickerAI: "Live AI map",
     remapBtn: "↻ Regenerate in EN",
     gapBtn: "Unfold skipped step",
     openTag: "OPEN",
     l1: "Level 1 · Hidden bridge",
+    simplifyBtn: "Still confused? Explain like I'm 12",
+    simplifyLoading: "Simplifying...",
+    simplifyTag: "Plain-language version",
     check: "Quick intuition check:",
-    wrong: "Not quite — reread Level 1. Retry gives reduced recovery XP (+10 XP).",
+    wrong: "Not quite — reread Level 1 (or simplify it). Retry gives +10 XP recovery.",
     l2: "Level 2 · Full mechanism",
     radar: "Root blocker",
     waitTitle: "Click the burgundy gap bar",
@@ -52,7 +59,7 @@ const UI = {
     trOk: "✓ Nailed it — transfer verified!",
     trBad: "✕ Watch the rule:",
     errShort: "Paste at least 2 sentences (25+ characters).",
-    errLong: "Please trim your text to max 2400 characters before mapping.",
+    errLong: "Please trim your text to max 5000 characters before mapping.",
     errLocal: "Live AI runs on Vercel. The 3 built-in examples work offline too.",
     profKicker: "Local Profile · Saved on this device",
     profStreak: "Streak", profAcc: "1st-Try Acc", profMaps: "Saved Maps",
@@ -60,36 +67,44 @@ const UI = {
     profEmptyBlockers: "Open a gap to track which prerequisites block you most.",
     profEmptyHist: "Analyze a custom text or PDF to save it here.",
     profExport: "Export .json", profImport: "Import .json", profReset: "Reset",
-    profResetConfirm: "Reset all local XP, accuracy, streak, blockers, and saved history?",
+    profResetConfirm: "Reset all local XP, progress, streak, blockers, and saved history?",
     toastTerm: "Term decoded", toastGap: "Gap unfolded", toastInt: "First-try intuition",
-    toastRec: "Recovery unlock", toastBrief: "Prerequisite brief", toastTr: "Transfer verified", toastLvl: "Level up!"
+    toastRec: "Recovery unlock", toastSimple: "Simplified analogy", toastBrief: "Prerequisite brief",
+    toastTr: "Transfer verified", toastLvl: "Level up!"
   },
   pl: {
     sub: "Rozwiń pominięte kroki w trudnym tekście",
     steps: "KROKI",
+    recent: "OSTATNIE",
     paste: "+ Wklej lub dodaj plik",
     drawerKicker: "Analiza AI na żywo",
     drawerTitle: "Wklej tekst lub załącz notatki",
     dropLabel: "Kliknij lub upuść plik (.txt, .md, .pdf)",
-    dropSub: "Maks. 2 MB PDF / 200 KB tekst · przetwarzane lokalnie w przeglądarce",
+    dropSub: "Maks. 3 MB PDF / 300 KB tekst · przetwarzane lokalnie w przeglądarce",
     pdfReading: "Odczytuję PDF...",
+    pdfPickLabel: "STRONA PDF:",
+    pdfAllBtn: "Początek",
     fileErrType: "Obsługiwane są tylko pliki .txt, .md oraz .pdf.",
-    fileErrSize: "Plik przekracza limit (maks. 2 MB PDF, 200 KB tekst).",
-    fileTrimmed: "Wyciągnięto pierwsze 2400 znaków (możesz przyciąć niżej).",
+    fileErrSize: "Plik przekracza limit (maks. 3 MB PDF, 300 KB tekst).",
+    fileTrimmed: "Wyciągnięto pierwsze 5000 znaków (wybierz stronę wyżej lub przytnij tekst).",
     placeholder: "Albo wklej trudny fragment podręcznika, artykułu lub odpowiedzi z ChatGPT...",
     fillSample: "Wstaw przykład kwantowy",
     sampleText: "Komputery kwantowe wykorzystują kubity w stanie superpozycji, co pozwala badać wiele możliwości naraz. Jednak pomiar kubitu natychmiast sprowadza go do jednego zera lub jedynki, dlatego algorytmy kwantowe używają interferencji, aby wzmocnić poprawną odpowiedź przed odczytem.",
     close: "Zamknij",
     scanBtn: "Znajdź ukryte kroki →",
     scanning: "Analizuję tekst...",
+    scanSteps: ["Dzielenie zdań", "Szukanie luk logicznych", "Tworzenie Transfer Checka"],
     kickerSample: "Interaktywny przykład",
     kickerAI: "Mapa AI na żywo",
     remapBtn: "↻ Wygeneruj po polsku",
     gapBtn: "Rozwiń pominięty krok",
     openTag: "OTWÓRZ",
     l1: "Poziom 1 · Ukryty krok",
+    simplifyBtn: "Nadal nie kumam? Wyjaśnij jak 12-latkowi",
+    simplifyLoading: "Upraszczam...",
+    simplifyTag: "Najprostsza analogia",
     check: "Sprawdź intuicję:",
-    wrong: "Pudło — przeczytaj krok wyżej. Poprawka daje już tylko +10 XP zamiast +35 XP.",
+    wrong: "Pudło — przeczytaj krok wyżej (lub uprość). Poprawka daje +10 XP zamiast +35 XP.",
     l2: "Poziom 2 · Pełne zrozumienie",
     radar: "Prawdziwa blokada",
     waitTitle: "Kliknij bordowy pasek w tekście",
@@ -104,7 +119,7 @@ const UI = {
     trOk: "✓ Trafione! Umiesz przenieść zasadę.",
     trBad: "✕ Uważaj na zasadę:",
     errShort: "Wklej przynajmniej 2 zdania (min. 25 znaków).",
-    errLong: "Przytnij tekst do maksymalnie 2400 znaków.",
+    errLong: "Przytnij tekst do maksymalnie 5000 znaków.",
     errLocal: "Live AI działa po wdrożeniu na Vercel. 3 przykłady działają też lokalnie.",
     profKicker: "Profil lokalny · Zapisany na urządzeniu",
     profStreak: "Passa", profAcc: "1. próba", profMaps: "Mapy AI",
@@ -112,36 +127,44 @@ const UI = {
     profEmptyBlockers: "Otwórz lukę w tekście, żeby śledzić powtarzające się blokady.",
     profEmptyHist: "Zanalizuj własny tekst lub PDF, żeby zapisać go tutaj.",
     profExport: "Eksport .json", profImport: "Import .json", profReset: "Wyczyść",
-    profResetConfirm: "Wyczyścić całe lokalne XP, celność, passę, braki i historię?",
+    profResetConfirm: "Wyczyścić całe lokalne XP, postęp, celność, passę i historię?",
     toastTerm: "Pojęcie rozszyfrowane", toastGap: "Luka rozwinięta", toastInt: "Trafione za 1. razem",
-    toastRec: "Odblokowane po poprawce", toastBrief: "Skrót podstawy", toastTr: "Transfer zaliczony", toastLvl: "Awans poziomu!"
+    toastRec: "Odblokowane po poprawce", toastSimple: "Prostsze wyjaśnienie", toastBrief: "Skrót podstawy",
+    toastTr: "Transfer zaliczony", toastLvl: "Awans poziomu!"
   },
   es: {
     sub: "Despliega los pasos omitidos en cualquier texto",
     steps: "PASOS",
+    recent: "RECIENTES",
     paste: "+ Pegar o subir archivo",
     drawerKicker: "Análisis IA en vivo",
     drawerTitle: "Pega texto o adjunta apuntes",
     dropLabel: "Pulsa o suelta un archivo (.txt, .md, .pdf)",
-    dropSub: "Máx. 2 MB PDF / 200 KB texto · procesado en tu navegador",
+    dropSub: "Máx. 3 MB PDF / 300 KB texto · procesado en tu navegador",
     pdfReading: "Leyendo PDF...",
+    pdfPickLabel: "PÁGINA PDF:",
+    pdfAllBtn: "Inicio",
     fileErrType: "Solo se admiten archivos .txt, .md y .pdf.",
-    fileErrSize: "El archivo supera el límite (2 MB PDF, 200 KB texto).",
-    fileTrimmed: "Se extrajeron los primeros 2400 caracteres.",
+    fileErrSize: "El archivo supera el límite (3 MB PDF, 300 KB texto).",
+    fileTrimmed: "Se extrajeron los primeros 5000 caracteres.",
     placeholder: "O pega un párrafo denso de un libro o respuesta de IA...",
     fillSample: "Probar ejemplo cuántico",
     sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Cerrar",
     scanBtn: "Mapear pasos →",
     scanning: "Analizando...",
+    scanSteps: ["Separando frases", "Buscando saltos lógicos", "Creando prueba final"],
     kickerSample: "Ejemplo interactivo",
     kickerAI: "Mapa IA en vivo",
     remapBtn: "↻ Regenerar en ES",
     gapBtn: "Abrir paso omitido",
     openTag: "ABRIR",
     l1: "Nivel 1 · Puente oculto",
+    simplifyBtn: "¿Aún confuso? Explícamelo muy simple",
+    simplifyLoading: "Simplificando...",
+    simplifyTag: "Versión simple",
     check: "Comprobación rápida:",
-    wrong: "Fallo — relee el Nivel 1. El reintento otorga solo +10 XP.",
+    wrong: "Fallo — relee Nivel 1 o simplifica. Reintento otorga +10 XP.",
     l2: "Nivel 2 · Mecanismo completo",
     radar: "Bloqueo principal",
     waitTitle: "Pulsa la barra burdeos",
@@ -156,7 +179,7 @@ const UI = {
     trOk: "✓ ¡Acertaste! Transferencia verificada.",
     trBad: "✕ Ojo con la regla:",
     errShort: "Pega al menos 2 frases (25+ caracteres).",
-    errLong: "Recorta el texto a máximo 2400 caracteres.",
+    errLong: "Recorta el texto a máximo 5000 caracteres.",
     errLocal: "La IA en vivo funciona en Vercel. Los 3 ejemplos funcionan sin conexión.",
     profKicker: "Perfil local · Guardado en este dispositivo",
     profStreak: "Racha", profAcc: "1er intento", profMaps: "Mapas AI",
@@ -166,34 +189,42 @@ const UI = {
     profExport: "Exportar .json", profImport: "Importar .json", profReset: "Reiniciar",
     profResetConfirm: "¿Borrar todo el XP, racha e historial de este dispositivo?",
     toastTerm: "Término aclarado", toastGap: "Hueco abierto", toastInt: "Acierto al 1er intento",
-    toastRec: "Recuperado", toastBrief: "Resumen leído", toastTr: "Transferencia lograda", toastLvl: "¡Subiste de nivel!"
+    toastRec: "Recuperado", toastSimple: "Analogía simple", toastBrief: "Resumen leído",
+    toastTr: "Transferencia lograda", toastLvl: "¡Subiste de nivel!"
   },
   de: {
     sub: "Verborgene Schritte in jedem Text aufdecken",
     steps: "SCHRITTE",
+    recent: "ZULETZT",
     paste: "+ Text oder Datei",
     drawerKicker: "Live KI-Analyse",
     drawerTitle: "Text einfügen oder Datei anhängen",
     dropLabel: "Datei wählen oder hier ablegen (.txt, .md, .pdf)",
-    dropSub: "Max. 2 MB PDF / 200 KB Text · lokal im Browser verarbeitet",
+    dropSub: "Max. 3 MB PDF / 300 KB Text · lokal im Browser verarbeitet",
     pdfReading: "Lese PDF...",
+    pdfPickLabel: "PDF-SEITE:",
+    pdfAllBtn: "Anfang",
     fileErrType: "Nur .txt, .md und .pdf werden unterstützt.",
-    fileErrSize: "Datei zu groß (max. 2 MB PDF, 200 KB Text).",
-    fileTrimmed: "Erste 2400 Zeichen extrahiert.",
+    fileErrSize: "Datei zu groß (max. 3 MB PDF, 300 KB Text).",
+    fileTrimmed: "Erste 5000 Zeichen extrahiert.",
     placeholder: "Oder einen komplizierten Absatz einfügen...",
     fillSample: "Quanten-Beispiel testen",
     sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Schließen",
     scanBtn: "Schritte finden →",
     scanning: "Analysiere...",
+    scanSteps: ["Sätze trennen", "Lücken erkennen", "Transfer-Check bauen"],
     kickerSample: "Interaktives Beispiel",
     kickerAI: "Live KI-Karte",
     remapBtn: "↻ Auf DE neu erstellen",
     gapBtn: "Übersprungenen Schritt öffnen",
     openTag: "ÖFFNEN",
     l1: "Stufe 1 · Fehlende Brücke",
+    simplifyBtn: "Noch unklar? Ganz einfach erklären",
+    simplifyLoading: "Vereinfache...",
+    simplifyTag: "Einfache Erklärung",
     check: "Kurzer Check:",
-    wrong: "Falsch — lies Stufe 1. Zweiter Versuch bringt nur +10 XP.",
+    wrong: "Falsch — lies Stufe 1. Zweiter Versuch gibt +10 XP.",
     l2: "Stufe 2 · Voller Mechanismus",
     radar: "Kernblockade",
     waitTitle: "Klicke auf die rote Lücke",
@@ -208,7 +239,7 @@ const UI = {
     trOk: "✓ Richtig — Transfer bestätigt!",
     trBad: "✕ Beachte die Regel:",
     errShort: "Bitte mindestens 2 Sätze einfügen (25+ Zeichen).",
-    errLong: "Bitte Text auf maximal 2400 Zeichen kürzen.",
+    errLong: "Bitte Text auf maximal 5000 Zeichen kürzen.",
     errLocal: "Live-KI läuft auf Vercel. Die 3 Beispiele funktionieren lokal.",
     profKicker: "Lokales Profil · Auf diesem Gerät",
     profStreak: "Serie", profAcc: "1. Versuch", profMaps: "KI-Karten",
@@ -218,7 +249,8 @@ const UI = {
     profExport: "Export .json", profImport: "Import .json", profReset: "Zurücksetzen",
     profResetConfirm: "Alle lokalen XP, Serien und Verläufe auf diesem Gerät löschen?",
     toastTerm: "Begriff geklärt", toastGap: "Lücke geöffnet", toastInt: "1. Versuch richtig",
-    toastRec: "Wiederholt gelöst", toastBrief: "Kurzüberblick", toastTr: "Transfer bestätigt", toastLvl: "Level aufgestiegen!"
+    toastRec: "Wiederholt gelöst", toastSimple: "Einfache Analogie", toastBrief: "Kurzüberblick",
+    toastTr: "Transfer bestätigt", toastLvl: "Level aufgestiegen!"
   }
 };
 
@@ -230,7 +262,7 @@ const PRESETS = {
         title: "How salt creates electricity in your brain",
         sentences: ["Neurons burn ATP energy to pump sodium ions outside.", "This creates an electrical voltage that powers every signal in your brain."],
         jargon: { "ATP": "A tiny cellular battery that spends energy to open a molecular pump.", "sodium ions": "Sodium atoms (like table salt) carrying a +1 electric charge." },
-        gaps: [{ after_sentence: 0, gap_label: "Why pumping sodium ions builds voltage", level1_bridge: "Every sodium ion carries a (+) charge. Pushing many outside leaves (+) outside and (−) inside.", check_question: "When a thin wall separates (+) and (−) charges, what forms between them?", options: [{ text: "Electrical voltage (like a battery)", correct: true }, { text: "Friction heat between atoms", correct: false }, { text: "Neutral chemical equilibrium", correct: false }], level2_deep: "When a channel opens, (+) ions rush back in—that sudden burst of charge is a nerve impulse!", root_cause: "Physics · Charge (+ / −) & Voltage", root_tip: "Biology wasn't the blocker—the textbook skipped linking separated charges to voltage." }],
+        gaps: [{ after_sentence: 0, gap_label: "Why pumping sodium ions builds voltage", level1_bridge: "Every sodium ion carries a (+) charge. Pushing many outside leaves (+) outside and (−) inside.", simple_text: "Imagine your room has 10 (+) magnets and you toss 8 of them into the hallway. Now the hallway is super positive and your room feels negative—they want to rush back together! That urge to rush back is electricity.", check_question: "When a thin wall separates (+) and (−) charges, what forms between them?", options: [{ text: "Electrical voltage (like a battery)", correct: true }, { text: "Friction heat between atoms", correct: false }, { text: "Neutral chemical equilibrium", correct: false }], level2_deep: "When a channel opens, (+) ions rush back in—that sudden burst of charge is a nerve impulse!", root_cause: "Physics · Charge (+ / −) & Voltage", root_tip: "Biology wasn't the blocker—the textbook skipped linking separated charges to voltage." }],
         prereq_lesson: { analogy: "50 positive magnets behind a door build tension to rush back.", core_rule: "Separated (+) and (−) = voltage.", mini_example: "An AA battery works the same way." },
         transfer_check: { question: "In a storm cloud, (+) gathers at the top and (−) below. What happens at extreme separation?", options: [{ text: "Voltage builds until lightning strikes", correct: true }, { text: "Charges vanish silently", correct: false }, { text: "Ice crystals freeze completely solid", correct: false }], explanation: "Lightning is the exact same sudden rush of separated charges." }
       }
@@ -241,7 +273,7 @@ const PRESETS = {
         title: "How bank rates cool grocery prices",
         sentences: ["Today the central bank raised interest rates by 1%.", "Within months, everyday store prices stop rising as fast."],
         jargon: { "interest rates": "The price of borrowing money—higher rates raise loan bills and reward saving." },
-        gaps: [{ after_sentence: 0, gap_label: "How a bank rate slows store prices", level1_bridge: "Higher rates = costlier loans for families and businesses, leaving less cash to spend.", check_question: "When shoppers spend less, yet stores must sell stock, what happens to price hikes?", options: [{ text: "Hikes slow down or discounts appear", correct: true }, { text: "Stores hike prices even faster", correct: false }, { text: "Wages automatically double overnight", correct: false }], level2_deep: "Cooler demand stops companies from easily pushing prices higher.", root_cause: "Economics · Demand & Cost of Money", root_tip: "Headlines skip the entire middle chain of loan costs and spending." }],
+        gaps: [{ after_sentence: 0, gap_label: "How a bank rate slows store prices", level1_bridge: "Higher rates = costlier loans for families and businesses, leaving less cash to spend.", simple_text: "Think of a school bake sale where only 5 kids have allowance left instead of 20. If you still want to sell your cookies, you can't keep doubling the price—you slow down or give deals.", check_question: "When shoppers spend less, yet stores must sell stock, what happens to price hikes?", options: [{ text: "Hikes slow down or discounts appear", correct: true }, { text: "Stores hike prices even faster", correct: false }, { text: "Wages automatically double overnight", correct: false }], level2_deep: "Cooler demand stops companies from easily pushing prices higher.", root_cause: "Economics · Demand & Cost of Money", root_tip: "Headlines skip the entire middle chain of loan costs and spending." }],
         prereq_lesson: { analogy: "Double the auction entry fee and half the bidders leave.", core_rule: "Less money chasing the same goods eases prices.", mini_example: "Higher mortgages mean fewer restaurant visits." },
         transfer_check: { question: "If mortgage rates fell from 7% to 2%, what happens to home prices?", options: [{ text: "More buyers borrow → prices rise", correct: true }, { text: "Prices fall because loans are cheap", correct: false }, { text: "Home supply doubles immediately", correct: false }], explanation: "Cheaper loans inject more money into the same housing supply." }
       }
@@ -252,7 +284,7 @@ const PRESETS = {
         title: "Why AI miscounts 'r' in 'strawberry'",
         sentences: ["Language models read text as tokens instead of single letters.", "That is why AI writes essays yet miscounts the 'r's in 'strawberry'."],
         jargon: { "tokens": "Chunks of letters glued together (['str', 'aw', 'berry']) stored as numeric IDs." },
-        gaps: [{ after_sentence: 0, gap_label: "Why glued chunks blind letter counting", level1_bridge: "A tokenizer turns 'strawberry' into 3 numbers: [496, 675, 19772]. AI never sees 10 separate letters!", check_question: "Seeing only ID #19772, can you directly count the 'r's inside it?", options: [{ text: "No — you have to guess from memory", correct: true }, { text: "Yes — IDs store every letter count", correct: false }, { text: "Yes — numbers convert automatically to ASCII", correct: false }], level2_deep: "Unless AI spells it out letter-by-letter first, it is guessing statistically.", root_cause: "CS · Tokenization Abstraction", root_tip: "It's not 'dumb AI'—the input format hides individual characters." }],
+        gaps: [{ after_sentence: 0, gap_label: "Why glued chunks blind letter counting", level1_bridge: "A tokenizer turns 'strawberry' into 3 numbers: [496, 675, 19772]. AI never sees 10 separate letters!", simple_text: "Imagine your teacher swaps every word for a locker number. If someone writes 'Locker #19772' on the board, you know it means berry—but staring at '19772' doesn't let you count the 'r's!", check_question: "Seeing only ID #19772, can you directly count the 'r's inside it?", options: [{ text: "No — you have to guess from memory", correct: true }, { text: "Yes — IDs store every letter count", correct: false }, { text: "Yes — numbers convert automatically to ASCII", correct: false }], level2_deep: "Unless AI spells it out letter-by-letter first, it is guessing statistically.", root_cause: "CS · Tokenization Abstraction", root_tip: "It's not 'dumb AI'—the input format hides individual characters." }],
         prereq_lesson: { analogy: "Barcodes on a menu: #42 means Burger, but hides the spelling.", core_rule: "Compression speeds up work but hides details.", mini_example: "'playing' = ['play', 'ing'] (2 tokens)." },
         transfer_check: { question: "An MP3 drops ultrasonic frequencies. What happens when a bat-science app reads that MP3?", options: [{ text: "It fails — details were dropped upfront", correct: true }, { text: "It recovers them cleanly", correct: false }, { text: "It boosts volume to recreate them", correct: false }], explanation: "Once encoding strips raw details, downstream tools cannot see them." }
       }
@@ -265,7 +297,7 @@ const PRESETS = {
         title: "Jak sól tworzy prąd w mózgu",
         sentences: ["Komórki nerwowe zużywają energię ATP, aby wypompowywać jony sodu na zewnątrz.", "W ten sposób powstaje napięcie elektryczne, które napędza każdy impuls w Twoim mózgu."],
         jargon: { "ATP": "Mała bateryjka w komórce — oddaje energię, żeby otworzyć pompkę w błonie.", "jony sodu": "Atomy sodu (jak w soli), ale z ładunkiem elektrycznym +1." },
-        gaps: [{ after_sentence: 0, gap_label: "Dlaczego wyrzucanie sodu tworzy napięcie", level1_bridge: "Każdy jon sodu niesie plus (+). Gdy komórka wypchnie ich dużo na zewnątrz, za ścianką zbiera się (+), a w środku zostaje minus (−).", check_question: "Gdy cienka błona rozdziela plusy (+) od minusów (−), co powstaje między nimi?", options: [{ text: "Napięcie elektryczne (jak w baterii)", correct: true }, { text: "Ciepło z tarcia atomów", correct: false }, { text: "Obojętna równowaga chemiczna", correct: false }], level2_deep: "Gdy otworzy się kanał, te plusy z zewnątrz wracają z hukiem do środka — właśnie ten ruch to impuls nerwowy!", root_cause: "Fizyka · Ładunek (+ / −) i napięcie", root_tip: "Nie blokowała Cię biologia — podręcznik pominął, że rozdzielenie plusów i minusów tworzy napięcie." }],
+        gaps: [{ after_sentence: 0, gap_label: "Dlaczego wyrzucanie sodu tworzy napięcie", level1_bridge: "Każdy jon sodu niesie plus (+). Gdy komórka wypchnie ich dużo na zewnątrz, za ścianką zbiera się (+), a w środku zostaje minus (−).", simple_text: "Wyobraź sobie, że masz w pokoju 10 magnesów (+) i wyrzucasz 8 z nich na korytarz. Na korytarzu jest teraz bardzo na plus, a w pokoju na minus — wszystko aż rwie się, żeby wrócić! To parcie to właśnie prąd.", check_question: "Gdy cienka błona rozdziela plusy (+) od minusów (−), co powstaje między nimi?", options: [{ text: "Napięcie elektryczne (jak w baterii)", correct: true }, { text: "Ciepło z tarcia atomów", correct: false }, { text: "Obojętna równowaga chemiczna", correct: false }], level2_deep: "Gdy otworzy się kanał, te plusy z zewnątrz wracają z hukiem do środka — właśnie ten ruch to impuls nerwowy!", root_cause: "Fizyka · Ładunek (+ / −) i napięcie", root_tip: "Nie blokowała Cię biologia — podręcznik pominął, że rozdzielenie plusów i minusów tworzy napięcie." }],
         prereq_lesson: { analogy: "50 dodatnich magnesów za drzwiami tworzy napięcie, żeby wrócić.", core_rule: "Rozdzielone (+) i (−) = napięcie.", mini_example: "Zwykła bateria AA działa tak samo." },
         transfer_check: { question: "W chmurze burzowej (+) zbiera się u góry, (−) na dole. Co się dzieje przy ogromnej różnicy?", options: [{ text: "Rośnie napięcie i uderza piorun", correct: true }, { text: "Ładunki znikają bez prądu", correct: false }, { text: "Kryształki lodu natychmiast topnieją", correct: false }], explanation: "Piorun to ten sam gwałtowny powrót rozdzielonych ładunków." }
       }
@@ -276,7 +308,7 @@ const PRESETS = {
         title: "Co procent w banku ma do ceny chleba",
         sentences: ["Bank centralny podniósł dziś stopy procentowe o jeden punkt procentowy.", "Dzięki temu za kilka miesięcy ceny w sklepach przestaną tak szybko rosnąć."],
         jargon: { "stopy procentowe": "Cena pożyczania pieniędzy — gdy rosną, drożeją raty kredytów i zyskują lokaty." },
-        gaps: [{ after_sentence: 0, gap_label: "Co procent w banku ma do ceny chleba", level1_bridge: "Droższe kredyty = wyższe raty dla rodzin i firm. Zostaje mniej wolnej gotówki na zakupy.", check_question: "Gdy klientów ubywa, a sklepy muszą sprzedać towar, co robią z podwyżkami cen?", options: [{ text: "Hamują podwyżki albo robią rabaty", correct: true }, { text: "Podnoszą ceny jeszcze szybciej", correct: false }, { text: "Pensje automatycznie rosną z dnia na dzień", correct: false }], level2_deep: "Spadek popytu chłodzi rynek i zatrzymuje rozpędzone podwyżki.", root_cause: "Ekonomia · Popyt i koszt pieniądza", root_tip: "Wiadomości skaczą z początku na koniec, wycinając cały mechanizm rat i zakupów." }],
+        gaps: [{ after_sentence: 0, gap_label: "Co procent w banku ma do ceny chleba", level1_bridge: "Droższe kredyty = wyższe raty dla rodzin i firm. Zostaje mniej wolnej gotówki na zakupy.", simple_text: "Jak na szkolnym kiermaszu: gdy pieniądze ma już tylko 5 uczniów zamiast 20, to żeby sprzedać ciastka, nie możesz ciągle podnosić ceny — musisz zwolnić albo dać rabat.", check_question: "Gdy klientów ubywa, a sklepy muszą sprzedać towar, co robią z podwyżkami cen?", options: [{ text: "Hamują podwyżki albo robią rabaty", correct: true }, { text: "Podnoszą ceny jeszcze szybciej", correct: false }, { text: "Pensje automatycznie rosną z dnia na dzień", correct: false }], level2_deep: "Spadek popytu chłodzi rynek i zatrzymuje rozpędzone podwyżki.", root_cause: "Ekonomia · Popyt i koszt pieniądza", root_tip: "Wiadomości skaczą z początku na koniec, wycinając cały mechanizm rat i zakupów." }],
         prereq_lesson: { analogy: "Gdy bilet na aukcję drożeje 2×, połowa kupców odpada.", core_rule: "Mniej pieniędzy na te same towary = wolniejsze ceny.", mini_example: "Rata rośnie o 600 zł → mniej wyjść do restauracji." },
         transfer_check: { question: "Gdyby raty kredytów nagle spadły z 7% na 2%, co stałoby się z cenami mieszkań?", options: [{ text: "Więcej kupujących → ceny rosną", correct: true }, { text: "Ceny spadają, bo kredyt tańszy", correct: false }, { text: "Liczba mieszkań natychmiast się podwaja", correct: false }], explanation: "Tańszy kredyt wrzuca więcej pieniędzy w ten sam rynek mieszkań." }
       }
@@ -287,7 +319,7 @@ const PRESETS = {
         title: "Czemu AI źle liczy litery w 'strawberry'",
         sentences: ["Modele językowe czytają tekst jako tokeny, a nie pojedyncze litery.", "Dlatego AI potrafi pisać eseje, a myli się w liczbie liter 'r' w słowie 'strawberry'."],
         jargon: { "tokeny": "Sklejone kawałki wyrazów (np. ['str', 'aw', 'berry']) zapisane jako numery ID." },
-        gaps: [{ after_sentence: 0, gap_label: "Czemu sklejone kawałki oślepiają model", level1_bridge: "Tokenizer zamienia 'strawberry' na 3 liczby: [496, 675, 19772]. AI w ogóle nie widzi 10 osobnych liter!", check_question: "Jeśli widzisz sam kod #19772 zamiast liter, czy możesz wprost policzyć w nim litery 'r'?", options: [{ text: "Nie — trzeba zgadywać z pamięci", correct: true }, { text: "Tak — ID zawsze liczy każdą literę", correct: false }, { text: "Tak — numery automatycznie zmieniają się w litery", correct: false }], level2_deep: "Dopóki AI nie przeliteruje słowa znak po znaku, po prostu zgaduje wynik statystycznie.", root_cause: "Informatyka · Tokenizacja danych", root_tip: "To nie 'głupie AI' — format danych na wejściu chowa przed modelem pojedyncze litery." }],
+        gaps: [{ after_sentence: 0, gap_label: "Czemu sklejone kawałki oślepiają model", level1_bridge: "Tokenizer zamienia 'strawberry' na 3 liczby: [496, 675, 19772]. AI w ogóle nie widzi 10 osobnych liter!", simple_text: "Wyobraź sobie, że nauczyciel zamienia każde słowo na numer szafki. Jak widzisz na tablicy 'Szafka #19772', wiesz że to berry — ale z samego numeru nie policzysz liter 'r'!", check_question: "Jeśli widzisz sam kod #19772 zamiast liter, czy możesz wprost policzyć w nim litery 'r'?", options: [{ text: "Nie — trzeba zgadywać z pamięci", correct: true }, { text: "Tak — ID zawsze liczy każdą literę", correct: false }, { text: "Tak — numery automatycznie zmieniają się w litery", correct: false }], level2_deep: "Dopóki AI nie przeliteruje słowa znak po znaku, po prostu zgaduje wynik statystycznie.", root_cause: "Informatyka · Tokenizacja danych", root_tip: "To nie 'głupie AI' — format danych na wejściu chowa przed modelem pojedyncze litery." }],
         prereq_lesson: { analogy: "Jak menu z kodami kreskowymi zamiast nazw — z kodu nie policzysz liter.", core_rule: "Kompresja przyspiesza, ale ukrywa szczegóły.", mini_example: "'playing' = ['play', 'ing'] (2 tokeny)." },
         transfer_check: { question: "Plik MP3 usuwa ultradźwięki. Co się stanie, gdy aplikacja dla nietoperzy sprawdzi taki MP3?", options: [{ text: "Nie zadziała — szczegóły zniknęły na starcie", correct: true }, { text: "Odzyska je bez problemu", correct: false }, { text: "Podgłośni plik i je odtworzy", correct: false }], explanation: "Gdy kodowanie usunie detal na początku, program już go nie zobaczy." }
       }
@@ -300,7 +332,7 @@ const PRESETS = {
         title: "Cómo la sal crea electricidad cerebral",
         sentences: ["Las neuronas usan energía ATP para bombear iones de sodio hacia fuera.", "Esto genera un voltaje eléctrico que impulsa cada señal de tu cerebro."],
         jargon: { "ATP": "Mini batería celular que libera energía para abrir una bomba molecular.", "iones de sodio": "Átomos de sodio con carga eléctrica positiva (+1)." },
-        gaps: [{ after_sentence: 0, gap_label: "Por qué bombear sodio crea voltaje", level1_bridge: "Cada ion de sodio tiene carga (+). Expulsarlos deja el exterior positivo (+) y el interior negativo (−).", check_question: "Cuando una barrera separa cargas (+) y (−), ¿qué se forma entre ellas?", options: [{ text: "Voltaje eléctrico (como una batería)", correct: true }, { text: "Calor por fricción atómica", correct: false }, { text: "Equilibrio químico neutro", correct: false }], level2_deep: "Al abrirse un canal, las cargas (+) entran de golpe: ese pulso es el impulso nervioso.", root_cause: "Física · Carga (+ / −) y voltaje", root_tip: "El bloqueo no era biología: faltaba conectar cargas separadas con voltaje." }],
+        gaps: [{ after_sentence: 0, gap_label: "Por qué bombear sodio crea voltaje", level1_bridge: "Cada ion de sodio tiene carga (+). Expulsarlos deja el exterior positivo (+) y el interior negativo (−).", simple_text: "Imagina sacar 8 imanes (+) de tu cuarto al pasillo: ahora el pasillo es positivo y el cuarto negativo. Esa fuerza para volver juntos es el voltaje.", check_question: "Cuando una barrera separa cargas (+) y (−), ¿qué se forma entre ellas?", options: [{ text: "Voltaje eléctrico (como una batería)", correct: true }, { text: "Calor por fricción atómica", correct: false }, { text: "Equilibrio químico neutro", correct: false }], level2_deep: "Al abrirse un canal, las cargas (+) entran de golpe: ese pulso es el impulso nervioso.", root_cause: "Física · Carga (+ / −) y voltaje", root_tip: "El bloqueo no era biología: faltaba conectar cargas separadas con voltaje." }],
         prereq_lesson: { analogy: "50 imanes positivos tras una puerta generan presión para volver.", core_rule: "Cargas (+) y (−) separadas = voltaje.", mini_example: "Una pila AA funciona igual." },
         transfer_check: { question: "En una tormenta se separan cargas (+) arriba y (−) abajo. ¿Qué pasa al extremo?", options: [{ text: "Crece el voltaje y cae un rayo", correct: true }, { text: "Desaparecen en silencio", correct: false }, { text: "El aire se congela al instante", correct: false }], explanation: "Un rayo es exactamente ese retorno brusco de cargas separadas." }
       }
@@ -311,7 +343,7 @@ const PRESETS = {
         title: "Cómo las tasas frenan los precios",
         sentences: ["El banco central subió hoy los tipos de interés un 1%.", "En unos meses, los precios en tiendas dejan de subir tan rápido."],
         jargon: { "tipos de interés": "El precio de pedir prestado; al subir, encarecen créditos e hipotecas." },
-        gaps: [{ after_sentence: 0, gap_label: "Cómo una tasa afecta al supermercado", level1_bridge: "Tipos más altos encarecen préstamos, dejando menos dinero disponible para gastar.", check_question: "Cuando se compra menos pero hay que vender inventario, ¿qué ocurre con las subidas?", options: [{ text: "Se frenan o aparecen descuentos", correct: true }, { text: "Suben aún más rápido", correct: false }, { text: "Los salarios se duplican solos", correct: false }], level2_deep: "Menor demanda enfría la economía y desacelera la inflación.", root_cause: "Economía · Demanda y costo del dinero", root_tip: "Las noticias saltan toda la cadena intermedia de cuotas y gasto." }],
+        gaps: [{ after_sentence: 0, gap_label: "Cómo una tasa afecta al supermercado", level1_bridge: "Tipos más altos encarecen préstamos, dejando menos dinero disponible para gastar.", simple_text: "En una venta escolar, si solo 5 chicos tienen dinero en vez de 20, ya no puedes subir el precio de las galletas sin parar.", check_question: "Cuando se compra menos pero hay que vender inventario, ¿qué ocurre con las subidas?", options: [{ text: "Se frenan o aparecen descuentos", correct: true }, { text: "Suben aún más rápido", correct: false }, { text: "Los salarios se duplican solos", correct: false }], level2_deep: "Menor demanda enfría la economía y desacelera la inflación.", root_cause: "Economía · Demanda y costo del dinero", root_tip: "Las noticias saltan toda la cadena intermedia de cuotas y gasto." }],
         prereq_lesson: { analogy: "Si doblas la entrada a una subasta, la mitad se retira.", core_rule: "Menos dinero tras los mismos bienes frena precios.", mini_example: "Hipotecas altas = menos salidas a cenar." },
         transfer_check: { question: "Si las hipotecas bajaran del 7% al 2%, ¿qué pasaría con las viviendas?", options: [{ text: "Más compradores → suben precios", correct: true }, { text: "Bajan por el crédito barato", correct: false }, { text: "Se duplican las casas al instante", correct: false }], explanation: "Crédito barato mete más demanda en la misma oferta de casas." }
       }
@@ -322,7 +354,7 @@ const PRESETS = {
         title: "Por qué la IA falla contando 'r' en 'strawberry'",
         sentences: ["Los modelos de lenguaje leen texto como tokens en vez de letras sueltas.", "Por eso la IA escribe ensayos pero cuenta mal las 'r' en 'strawberry'."],
         jargon: { "tokens": "Bloques de letras unidos (['str', 'aw', 'berry']) guardados como IDs numéricos." },
-        gaps: [{ after_sentence: 0, gap_label: "Por qué los bloques ocultan las letras", level1_bridge: "El tokenizador vuelve 'strawberry' en 3 números: [496, 675, 19772]. Nunca ve 10 letras sueltas.", check_question: "Viendo solo el ID #19772, ¿puedes contar directamente las 'r'?", options: [{ text: "No — debes adivinar de memoria", correct: true }, { text: "Sí — el ID guarda cada conteo", correct: false }, { text: "Sí — pasa a ASCII automáticamente", correct: false }], level2_deep: "Si no deletrea primero, solo estima el resultado estadísticamente.", root_cause: "Computación · Tokenización", root_tip: "El formato de entrada oculta los caracteres individuales." }],
+        gaps: [{ after_sentence: 0, gap_label: "Por qué los bloques ocultan las letras", level1_bridge: "El tokenizador vuelve 'strawberry' en 3 números: [496, 675, 19772]. Nunca ve 10 letras sueltas.", simple_text: "Como cambiar cada palabra por el número de un casillero: viendo '#19772' sabes qué significa, pero no puedes contar sus 'r'.", check_question: "Viendo solo el ID #19772, ¿puedes contar directamente las 'r'?", options: [{ text: "No — debes adivinar de memoria", correct: true }, { text: "Sí — el ID guarda cada conteo", correct: false }, { text: "Sí — pasa a ASCII automáticamente", correct: false }], level2_deep: "Si no deletrea primero, solo estima el resultado estadísticamente.", root_cause: "Computación · Tokenización", root_tip: "El formato de entrada oculta los caracteres individuales." }],
         prereq_lesson: { analogy: "Códigos de barras en un menú: #42 es Burger pero oculta sus letras.", core_rule: "Comprimir acelera pero oculta detalles.", mini_example: "'playing' = ['play', 'ing'] (2 tokens)." },
         transfer_check: { question: "Un MP3 elimina ultrasonidos. ¿Qué pasa si una app de murciélagos analiza ese MP3?", options: [{ text: "Falla — esos datos se borraron", correct: true }, { text: "Los recupera igual", correct: false }, { text: "Los reconstruye subiendo el volumen", correct: false }], explanation: "Si la codificación quita un detalle al inicio, no se puede ver después." }
       }
@@ -335,7 +367,7 @@ const PRESETS = {
         title: "Wie Salz Strom im Gehirn erzeugt",
         sentences: ["Neuronen nutzen ATP-Energie, um Natriumionen nach außen zu pumpen.", "Dadurch entsteht elektrische Spannung, die jedes Signal im Gehirn antreibt."],
         jargon: { "ATP": "Eine kleine Zellbatterie, die Energie für molekulare Pumpen liefert.", "Natriumionen": "Natriumatome mit positiver elektrischer Ladung (+1)." },
-        gaps: [{ after_sentence: 0, gap_label: "Warum Natriumpumpen Spannung bauen", level1_bridge: "Jedes Ion trägt (+). Werden viele hinausgepumpt, ist außen (+) und innen (−).", check_question: "Wenn eine Wand (+) und (−) trennt, was entsteht dazwischen?", options: [{ text: "Elektrische Spannung (wie eine Batterie)", correct: true }, { text: "Reibungswärme zwischen Atomen", correct: false }, { text: "Chemisches Gleichgewicht", correct: false }], level2_deep: "Öffnet sich ein Kanal, strömt (+) zurück — das ist der Nervenimpuls.", root_cause: "Physik · Ladung (+ / −) & Spannung", root_tip: "Nicht Biologie war die Hürde, sondern getrennte Ladungen mit Spannung zu verbinden." }],
+        gaps: [{ after_sentence: 0, gap_label: "Warum Natriumpumpen Spannung bauen", level1_bridge: "Jedes Ion trägt (+). Werden viele hinausgepumpt, ist außen (+) und innen (−).", simple_text: "Wirf 8 von 10 Plus-Magneten in den Flur: draußen ist es positiv, drinnen negativ — dieser Zug zurück ist Spannung.", check_question: "Wenn eine Wand (+) und (−) trennt, was entsteht dazwischen?", options: [{ text: "Elektrische Spannung (wie eine Batterie)", correct: true }, { text: "Reibungswärme zwischen Atomen", correct: false }, { text: "Chemisches Gleichgewicht", correct: false }], level2_deep: "Öffnet sich ein Kanal, strömt (+) zurück — das ist der Nervenimpuls.", root_cause: "Physik · Ladung (+ / −) & Spannung", root_tip: "Nicht Biologie war die Hürde, sondern getrennte Ladungen mit Spannung zu verbinden." }],
         prereq_lesson: { analogy: "50 Plus-Magnete hinter einer Tür erzeugen Druck zurück.", core_rule: "Getrennte (+) und (−) = Spannung.", mini_example: "Eine AA-Batterie funktioniert genauso." },
         transfer_check: { question: "In einer Gewitterwolke ist oben (+) und unten (−). Was passiert im Extremfall?", options: [{ text: "Spannung steigt bis ein Blitz einschlägt", correct: true }, { text: "Sie verschwinden lautlos", correct: false }, { text: "Alles friert sofort ein", correct: false }], explanation: "Ein Blitz ist derselbe plötzliche Ausgleich getrennter Ladungen." }
       }
@@ -346,7 +378,7 @@ const PRESETS = {
         title: "Wie Zinsen Preise im Laden bremsen",
         sentences: ["Die Zentralbank hat heute die Leitzinsen um 1 % erhöht.", "In wenigen Monaten steigen Alltagspreise nicht mehr so schnell."],
         jargon: { "Leitzinsen": "Preis fürs Geldleihen — höhere Zinsen verteuern Kredite." },
-        gaps: [{ after_sentence: 0, gap_label: "Wie der Leitzins Brotpreise bremst", level1_bridge: "Höhere Zinsen bedeuten teurere Kredite und weniger verfügbares Geld zum Ausgeben.", check_question: "Wenn weniger gekauft wird, Läden aber verkaufen müssen — was passiert mit Preisen?", options: [{ text: "Anstiege bremsen oder es gibt Rabatte", correct: true }, { text: "Sie steigen noch schneller", correct: false }, { text: "Löhne verdoppeln sich über Nacht", correct: false }], level2_deep: "Weniger Nachfrage kühlt die Inflation Schritt für Schritt ab.", root_cause: "Wirtschaft · Nachfrage & Geldpreis", root_tip: "Schlagzeilen lassen die ganze Mittelkette aus Krediten und Konsum weg." }],
+        gaps: [{ after_sentence: 0, gap_label: "Wie der Leitzins Brotpreise bremst", level1_bridge: "Höhere Zinsen bedeuten teurere Kredite und weniger verfügbares Geld zum Ausgeben.", simple_text: "Wie beim Schulfest: haben nur noch 5 statt 20 Kids Taschengeld, kannst du Kuchenpreise nicht weiter erhöhen.", check_question: "Wenn weniger gekauft wird, Läden aber verkaufen müssen — was passiert mit Preisen?", options: [{ text: "Anstiege bremsen oder es gibt Rabatte", correct: true }, { text: "Sie steigen noch schneller", correct: false }, { text: "Löhne verdoppeln sich über Nacht", correct: false }], level2_deep: "Weniger Nachfrage kühlt die Inflation Schritt für Schritt ab.", root_cause: "Wirtschaft · Nachfrage & Geldpreis", root_tip: "Schlagzeilen lassen die ganze Mittelkette aus Krediten und Konsum weg." }],
         prereq_lesson: { analogy: "Verdoppelt sich der Auktionseintritt, gehen die Hälfte der Bieter.", core_rule: "Weniger Geld für gleiche Waren bremst Preise.", mini_example: "Höhere Raten = weniger Restaurantbesuche." },
         transfer_check: { question: "Fallen Bauzinsen von 7 % auf 2 %, was passiert meist mit Hauspreisen?", options: [{ text: "Mehr Käufer → Preise steigen", correct: true }, { text: "Preise fallen durch billige Kredite", correct: false }, { text: "Das Angebot verdoppelt sich sofort", correct: false }], explanation: "Billigere Kredite lenken mehr Geld auf dasselbe Angebot." }
       }
@@ -357,7 +389,7 @@ const PRESETS = {
         title: "Warum KI die 'r' in 'strawberry' verzählt",
         sentences: ["Sprachmodelle lesen Text als Tokens statt als einzelne Buchstaben.", "Darum schreibt KI Aufsätze, verzählt sich aber bei 'r' in 'strawberry'."],
         jargon: { "Tokens": "Zusammengefasste Buchstabenblöcke (['str', 'aw', 'berry']) als Zahlen-IDs." },
-        gaps: [{ after_sentence: 0, gap_label: "Warum Blöcke das Zählen erschweren", level1_bridge: "Ein Tokenizer macht aus 'strawberry' 3 Zahlen: [496, 675, 19772]. Die KI sieht keine 10 Zeichen!", check_question: "Mit nur der ID #19772: kannst du die 'r' direkt zählen?", options: [{ text: "Nein — du musst aus Mustern raten", correct: true }, { text: "Ja — die ID enthält alle Zahlen", correct: false }, { text: "Ja — IDs wandeln sich in ASCII um", correct: false }], level2_deep: "Ohne es erst zu buchstabieren, schätzt das Modell nur statistisch.", root_cause: "Informatik · Tokenisierung", root_tip: "Das Eingabeformat versteckt schlicht die einzelnen Zeichen." }],
+        gaps: [{ after_sentence: 0, gap_label: "Warum Blöcke das Zählen erschweren", level1_bridge: "Ein Tokenizer macht aus 'strawberry' 3 Zahlen: [496, 675, 19772]. Die KI sieht keine 10 Zeichen!", simple_text: "Wie Schließfachnummern statt Wörtern: mit '#19772' weißt du was gemeint ist, aber nicht wie viele 'r' darin stecken.", check_question: "Mit nur der ID #19772: kannst du die 'r' direkt zählen?", options: [{ text: "Nein — du musst aus Mustern raten", correct: true }, { text: "Ja — die ID enthält alle Zahlen", correct: false }, { text: "Ja — IDs wandeln sich in ASCII um", correct: false }], level2_deep: "Ohne es erst zu buchstabieren, schätzt das Modell nur statistisch.", root_cause: "Informatik · Tokenisierung", root_tip: "Das Eingabeformat versteckt schlicht die einzelnen Zeichen." }],
         prereq_lesson: { analogy: "Barcodes auf der Speisekarte: #42 heißt Burger, versteckt aber die Buchstaben.", core_rule: "Kompression beschleunigt, versteckt aber Details.", mini_example: "'playing' = ['play', 'ing'] (2 Tokens)." },
         transfer_check: { question: "Ein MP3 entfernt Ultraschall. Was macht eine Fledermaus-App mit diesem MP3?", options: [{ text: "Sie scheitert — Details fehlen", correct: true }, { text: "Sie stellt sie wieder her", correct: false }, { text: "Sie erhöht einfach die Lautstärke", correct: false }], explanation: "Einmal entfernte Daten sind für spätere Analysen weg." }
       }
@@ -365,7 +397,6 @@ const PRESETS = {
   ]
 };
 
-// Shuffle helper so correct option isn't always first!
 function shuffleArray(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -385,24 +416,66 @@ function shuffleDataOptions(d) {
   return copy;
 }
 
-// ---------------- LOCAL PROFILE & XP ---------------- //
+// ---------------- LOCAL PROFILE & PERSISTED DOC STATES ---------------- //
 function todayStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 function defaultProfile() {
-  return { xp: 0, streak: 0, lastDay: "", firstTryRight: 0, firstTryTotal: 0, earnedKeys: [], blockers: {}, history: [] };
+  return { xp: 0, streak: 0, lastDay: "", firstTryRight: 0, firstTryTotal: 0, earnedKeys: [], completedDocs: [], docStates: {}, blockers: {}, history: [] };
 }
 function loadProfile() {
   try {
     const raw = localStorage.getItem(PROFILE_KEY);
     if (!raw) return defaultProfile();
     const p = JSON.parse(raw);
-    return { ...defaultProfile(), ...p, earnedKeys: Array.isArray(p.earnedKeys) ? p.earnedKeys : [], blockers: p.blockers || {}, history: Array.isArray(p.history) ? p.history : [] };
+    return {
+      ...defaultProfile(), ...p,
+      earnedKeys: Array.isArray(p.earnedKeys) ? p.earnedKeys : [],
+      completedDocs: Array.isArray(p.completedDocs) ? p.completedDocs : [],
+      docStates: p.docStates || {},
+      blockers: p.blockers || {},
+      history: Array.isArray(p.history) ? p.history : []
+    };
   } catch { return defaultProfile(); }
 }
 let profile = loadProfile();
 function saveProfile() { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch {} }
+
+function emptyDocState() {
+  return { terms: new Set(), openGaps: new Set(), deepGaps: new Set(), wrongSet: {}, missedGap: {}, simplified: {}, simpLoading: {}, brief: null, briefLoading: false, tr: null };
+}
+function persistDocState(key, sObj) {
+  profile.docStates[key] = {
+    terms: Array.from(sObj.terms),
+    openGaps: Array.from(sObj.openGaps),
+    deepGaps: Array.from(sObj.deepGaps),
+    wrongSet: sObj.wrongSet,
+    missedGap: sObj.missedGap,
+    simplified: sObj.simplified,
+    brief: sObj.brief,
+    tr: sObj.tr
+  };
+  const keys = Object.keys(profile.docStates);
+  if (keys.length > 14) delete profile.docStates[keys[0]];
+  saveProfile();
+}
+function restoreDocState(key) {
+  const saved = profile.docStates[key];
+  if (!saved) return emptyDocState();
+  return {
+    terms: new Set(saved.terms || []),
+    openGaps: new Set(saved.openGaps || []),
+    deepGaps: new Set(saved.deepGaps || []),
+    wrongSet: saved.wrongSet || {},
+    missedGap: saved.missedGap || {},
+    simplified: saved.simplified || {},
+    simpLoading: {},
+    brief: saved.brief || null,
+    briefLoading: false,
+    tr: saved.tr !== undefined ? saved.tr : null
+  };
+}
 
 function getLevelInfo(xp) {
   let lvl = 1;
@@ -459,6 +532,13 @@ function recordBlocker(key, rootCause) {
   saveProfile();
 }
 
+function markCompleted(key) {
+  if (!profile.completedDocs.includes(key)) {
+    profile.completedDocs.push(key);
+    saveProfile();
+  }
+}
+
 function saveHistory(id, title, data, sourceText) {
   profile.history = profile.history.filter(h => h.id !== id);
   profile.history.unshift({ id, title: title || "Custom map", date: todayStr(), lang, data, sourceText: sourceText || "" });
@@ -466,8 +546,11 @@ function saveHistory(id, title, data, sourceText) {
   saveProfile();
 }
 
-// ---------------- PDF EXTRACTION ---------------- //
+// ---------------- PDF PAGE PICKER ---------------- //
 let pdfJsPromise = null;
+let loadedPdf = null;
+let activePdfPage = "auto";
+
 function loadPdfJs() {
   if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
   if (pdfJsPromise) return pdfJsPromise;
@@ -484,19 +567,46 @@ function loadPdfJs() {
   return pdfJsPromise;
 }
 
-async function extractPdfText(file) {
-  const lib = await loadPdfJs();
-  const buf = await file.arrayBuffer();
-  const pdf = await lib.getDocument({ data: buf }).promise;
+async function readPdfPageText(pdfDoc, pageSelection) {
   let text = "";
-  const pages = Math.min(pdf.numPages, 6);
-  for (let i = 1; i <= pages; i++) {
-    const page = await pdf.getPage(i);
+  if (pageSelection === "auto") {
+    const pages = Math.min(pdfDoc.numPages, 8);
+    for (let i = 1; i <= pages; i++) {
+      const page = await pdfDoc.getPage(i);
+      const content = await page.getTextContent();
+      text += content.items.map(it => it.str).join(" ") + " ";
+      if (text.length >= MAX_CHARS) break;
+    }
+  } else {
+    const page = await pdfDoc.getPage(Number(pageSelection));
     const content = await page.getTextContent();
-    text += content.items.map(it => it.str).join(" ") + " ";
-    if (text.length >= MAX_CHARS) break;
+    text = content.items.map(it => it.str).join(" ");
   }
   return text.replace(/\s+/g, " ").trim();
+}
+
+function renderPdfPicker() {
+  const box = document.getElementById("pdf-pages");
+  if (!loadedPdf) { box.classList.add("hidden"); return; }
+  const t = UI[lang] || UI.en;
+  const maxBtns = Math.min(loadedPdf.numPages, 12);
+  let html = `<span class="micro-lbl">${esc(t.pdfPickLabel)}</span>`;
+  html += `<button type="button" class="pdf-page-btn ${activePdfPage === "auto" ? "active" : ""}" data-pdfp="auto">${esc(t.pdfAllBtn)}</button>`;
+  for (let i = 1; i <= maxBtns; i++) {
+    html += `<button type="button" class="pdf-page-btn ${String(activePdfPage) === String(i) ? "active" : ""}" data-pdfp="${i}">P${i}</button>`;
+  }
+  box.innerHTML = html;
+  box.classList.remove("hidden");
+  box.querySelectorAll("[data-pdfp]").forEach(btn => btn.onclick = async () => {
+    activePdfPage = btn.dataset.pdfp;
+    renderPdfPicker();
+    analyzeStatus.textContent = t.pdfReading;
+    const raw = await readPdfPageText(loadedPdf, activePdfPage);
+    const trimmed = raw.length > MAX_CHARS;
+    customText.value = trimmed ? raw.slice(0, MAX_CHARS) : raw;
+    updateCharCount();
+    analyzeStatus.textContent = trimmed ? t.fileTrimmed : "";
+  });
 }
 
 // ---------------- SVG DIAGRAMS ---------------- //
@@ -586,12 +696,9 @@ let curId = "bio";
 let currentCustomId = "";
 let currentSourceText = "";
 let profileTab = "blockers";
-let currentData = shuffleDataOptions(PRESETS[lang][0].data);
-let st = { terms: new Set(), openGaps: new Set(), deepGaps: new Set(), wrongSet: {}, missedGap: {}, brief: null, briefLoading: false, tr: null };
+let currentData = shuffleDataOptions({ ...PRESETS[lang][0].data, _presetKey: `${lang}:bio` });
+let st = restoreDocState("bio");
 
-const resetState = () => {
-  st = { terms: new Set(), openGaps: new Set(), deepGaps: new Set(), wrongSet: {}, missedGap: {}, brief: null, briefLoading: false, tr: null };
-};
 const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const docKey = () => (curId === "custom" ? currentCustomId || "custom" : curId);
 
@@ -604,6 +711,7 @@ const charCountEl = document.getElementById("char-count");
 const dropzone = document.getElementById("dropzone");
 const fileInput = document.getElementById("file-input");
 const fileChip = document.getElementById("file-chip");
+const scanStepper = document.getElementById("scan-stepper");
 
 function updateCharCount() {
   const len = customText.value.length;
@@ -624,6 +732,18 @@ function renderSentenceWithJargon(sentence, jargonMap) {
   }).join("");
 }
 
+function openHistoryItem(item) {
+  if (!item) return;
+  curId = "custom";
+  currentCustomId = item.id;
+  currentSourceText = item.sourceText || (item.data.sentences || []).join(" ");
+  currentData = shuffleDataOptions({ ...item.data, _lang: item.lang || item.data._lang || "en" });
+  st = restoreDocState(item.id);
+  profileOverlay.classList.add("hidden");
+  drawer.classList.add("hidden");
+  render();
+}
+
 function renderProfile() {
   const t = UI[lang] || UI.en;
   const info = getLevelInfo(profile.xp);
@@ -632,7 +752,7 @@ function renderProfile() {
   document.getElementById("profile-kicker").textContent = t.profKicker;
 
   const acc = profile.firstTryTotal > 0 ? Math.round((profile.firstTryRight / profile.firstTryTotal) * 100) + "%" : "—";
-  const nextText = info.nextMin ? `${info.xp ?? profile.xp} / ${info.nextMin} XP` : `${profile.xp} XP (MAX)`;
+  const nextText = info.nextMin ? `${profile.xp} / ${info.nextMin} XP` : `${profile.xp} XP (MAX)`;
   const blockers = Object.entries(profile.blockers).sort((a, b) => b[1] - a[1]);
 
   document.getElementById("profile-body").innerHTML = `
@@ -659,7 +779,7 @@ function renderProfile() {
             ? blockers.map(([name, cnt]) => `<div class="hist-item"><span>${esc(name)}</span><span class="count-tag">×${cnt}</span></div>`).join("")
             : `<p class="side-muted" style="margin:6px 0">${esc(t.profEmptyBlockers)}</p>`)
         : (profile.history.length
-            ? profile.history.map((h, i) => `<div class="hist-item"><button class="hist-btn" data-hist="${i}">${esc(h.title)}</button><span class="char-count">${esc(h.date)}</span></div>`).join("")
+            ? profile.history.map((h, i) => `<div class="hist-item"><button class="hist-btn" data-hist="${i}">${esc(h.title)} ${profile.completedDocs.includes(h.id) ? '<span class="tab-check">✓</span>' : ""}</button><span class="char-count">${esc(h.date)}</span></div>`).join("")
             : `<p class="side-muted" style="margin:6px 0">${esc(t.profEmptyHist)}</p>`)}
     </div>
     <div class="profile-actions">
@@ -670,17 +790,7 @@ function renderProfile() {
   `;
 
   document.querySelectorAll("[data-ptab]").forEach(b => b.onclick = () => { profileTab = b.dataset.ptab; renderProfile(); });
-  document.querySelectorAll("[data-hist]").forEach(b => b.onclick = () => {
-    const item = profile.history[Number(b.dataset.hist)];
-    if (!item) return;
-    curId = "custom";
-    currentCustomId = item.id;
-    currentSourceText = item.sourceText || (item.data.sentences || []).join(" ");
-    currentData = shuffleDataOptions({ ...item.data, _lang: item.lang || item.data._lang || "en" });
-    resetState();
-    profileOverlay.classList.add("hidden");
-    render();
-  });
+  document.querySelectorAll("[data-hist]").forEach(b => b.onclick = () => openHistoryItem(profile.history[Number(b.dataset.hist)]));
 
   document.getElementById("export-prof-btn").onclick = () => {
     const blob = new Blob([JSON.stringify(profile, null, 2)], { type: "application/json" });
@@ -696,12 +806,12 @@ function renderProfile() {
       const parsed = JSON.parse(await f.text());
       if (typeof parsed.xp !== "number") throw new Error("Invalid profile JSON.");
       profile = { ...defaultProfile(), ...parsed };
-      saveProfile(); renderProfile(); showToast("Profile imported ✓");
+      saveProfile(); render(); showToast("Profile imported ✓");
     } catch (err) { alert(err.message); }
   };
   document.getElementById("reset-prof-btn").onclick = () => {
     if (!confirm(t.profResetConfirm)) return;
-    profile = defaultProfile(); saveProfile(); renderProfile();
+    profile = defaultProfile(); saveProfile(); st = emptyDocState(); render();
   };
 }
 
@@ -726,6 +836,7 @@ function render() {
   const tc = cur.transfer_check;
   const trPassed = st.tr !== null && tc?.options?.[st.tr]?.correct;
   const doneSteps = (anyOpen ? 1 : 0) + (anyDeep ? 1 : 0) + (trPassed ? 1 : 0);
+  if (doneSteps === 3) markCompleted(docKey());
 
   document.getElementById("brand-sub").textContent = t.sub;
   document.getElementById("progress-lbl").textContent = t.steps;
@@ -740,10 +851,31 @@ function render() {
   document.getElementById("cancel-custom-btn").textContent = t.close;
   if (!analyzeBtn.disabled) analyzeBtn.textContent = t.scanBtn;
   updateCharCount();
+  renderPdfPicker();
   renderProfile();
 
   document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
-  document.getElementById("tabs").innerHTML = list.map(x => `<button class="tab ${!isCustom && x.id===curId ? "active" : ""}" data-id="${x.id}">${esc(x.tab)}</button>`).join("");
+
+  // Built-in demo tabs with green checkmarks when completed
+  document.getElementById("tabs").innerHTML = list.map(x => {
+    const done = profile.completedDocs.includes(x.id);
+    return `<button class="tab ${!isCustom && x.id===curId ? "active" : ""}" data-id="${x.id}">${esc(x.tab)}${done ? '<span class="tab-check">✓</span>' : ""}</button>`;
+  }).join("");
+
+  // Recent custom AI maps strip (up to 3)
+  const recentWrap = document.getElementById("recent-wrap");
+  if (profile.history.length > 0) {
+    recentWrap.classList.remove("hidden");
+    document.getElementById("recent-label").textContent = t.recent;
+    document.getElementById("recent-pills").innerHTML = profile.history.slice(0, 3).map((h, i) => {
+      const done = profile.completedDocs.includes(h.id);
+      const isActive = isCustom && currentCustomId === h.id;
+      return `<button class="tab recent-tab ${isActive ? "active" : ""}" data-recent="${i}" title="${esc(h.title)}">${esc(h.title)}${done ? '<span class="tab-check">✓</span>' : ""}</button>`;
+    }).join("");
+    document.querySelectorAll("[data-recent]").forEach(b => b.onclick = () => openHistoryItem(profile.history[Number(b.dataset.recent)]));
+  } else {
+    recentWrap.classList.add("hidden");
+  }
 
   const stage = getStageSvg(curId, anyOpen, anyDeep, lang, isCustom);
   const gapsByAfter = new Map();
@@ -767,10 +899,17 @@ function render() {
       } else {
         const isDeep = st.deepGaps.has(g.idx);
         const wrongs = st.wrongSet[g.idx] || [];
+        const simpText = st.simplified[g.idx];
+        const simpLoading = !!st.simpLoading[g.idx];
         streamHtml += `
           <div class="zoom-box">
             <span class="kicker">${esc(t.l1)}</span>
             <p>${esc(g.level1_bridge)}</p>
+            <div class="simplify-row">
+              ${!simpText
+                ? `<button type="button" class="link-btn" data-simplify="${g.idx}" ${simpLoading ? "disabled" : ""}>${esc(simpLoading ? t.simplifyLoading : t.simplifyBtn)}</button>`
+                : `<div class="simplify-box"><span class="kicker ink">${esc(t.simplifyTag)}</span>${esc(simpText)}</div>`}
+            </div>
             <div class="check">
               <strong>${esc(t.check)}</strong> ${esc(g.check_question)}
               <div class="opt-stack">
@@ -830,13 +969,18 @@ function render() {
     </div>
   `;
 
+  // Bindings
   document.querySelectorAll("[data-id]").forEach(b => b.onclick = () => {
-    curId = b.dataset.id; resetState(); drawer.classList.add("hidden"); render();
+    curId = b.dataset.id;
+    st = restoreDocState(curId);
+    drawer.classList.add("hidden");
+    render();
   });
   document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
     const k = b.dataset.t;
     if (st.terms.has(k)) st.terms.delete(k);
     else { st.terms.add(k); awardXp(`term:${docKey()}:${k}`, 10, "toastTerm"); }
+    persistDocState(docKey(), st);
     render();
   });
   document.querySelectorAll("[data-open-gap]").forEach(b => b.onclick = () => {
@@ -844,8 +988,10 @@ function render() {
     st.openGaps.add(idx);
     awardXp(`gap:${docKey()}:${idx}`, 20, "toastGap");
     recordBlocker(`${docKey()}:${idx}`, cur.gaps[idx]?.root_cause);
+    persistDocState(docKey(), st);
     render();
   });
+  document.querySelectorAll("[data-simplify]").forEach(b => b.onclick = () => loadSimplified(Number(b.dataset.simplify)));
   document.querySelectorAll("[data-gap][data-opt]").forEach(b => b.onclick = () => {
     const gIdx = Number(b.dataset.gap), oIdx = Number(b.dataset.opt);
     const key = `int:${docKey()}:${gIdx}`;
@@ -861,6 +1007,7 @@ function render() {
       if (!st.wrongSet[gIdx].includes(oIdx)) st.wrongSet[gIdx].push(oIdx);
       recordFirstTry(key, false);
     }
+    persistDocState(docKey(), st);
     render();
   });
   const bb = document.getElementById("open-brief");
@@ -871,14 +1018,44 @@ function render() {
     const isRight = !!tc?.options?.[chosen]?.correct;
     recordFirstTry(`tr:${docKey()}`, isRight);
     if (isRight) awardXp(`tr:${docKey()}`, 60, "toastTr");
+    persistDocState(docKey(), st);
     render();
   });
+}
+
+async function loadSimplified(gIdx) {
+  const gap = currentData.gaps[gIdx];
+  if (!gap) return;
+  if (curId !== "custom" && gap.simple_text) {
+    st.simplified[gIdx] = gap.simple_text;
+    awardXp(`simp:${docKey()}:${gIdx}`, 10, "toastSimple");
+    persistDocState(docKey(), st);
+    render();
+    return;
+  }
+  st.simpLoading[gIdx] = true;
+  render();
+  try {
+    const res = await fetch("/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode: "simplify", lang, text: gap.level1_bridge, context: (currentData.sentences || []).join(" ") })
+    });
+    const json = await res.json();
+    if (json.ok && json.data?.simple_text) {
+      st.simplified[gIdx] = json.data.simple_text;
+      awardXp(`simp:${docKey()}:${gIdx}`, 10, "toastSimple");
+      persistDocState(docKey(), st);
+    } else alert(json.error || "Could not simplify right now.");
+  } catch { alert((UI[lang] || UI.en).errLocal); }
+  finally { st.simpLoading[gIdx] = false; render(); }
 }
 
 async function loadPrereq(rootCause) {
   if (curId !== "custom" && currentData.prereq_lesson) {
     st.brief = currentData.prereq_lesson;
     awardXp(`brief:${docKey()}`, 25, "toastBrief");
+    persistDocState(docKey(), st);
     render();
     return;
   }
@@ -893,9 +1070,20 @@ async function loadPrereq(rootCause) {
     if (json.ok && json.data) {
       st.brief = json.data;
       awardXp(`brief:${docKey()}`, 25, "toastBrief");
+      persistDocState(docKey(), st);
     } else alert(json.error || "Could not load brief.");
   } catch { alert((UI[lang] || UI.en).errLocal); }
   finally { st.briefLoading = false; render(); }
+}
+
+function renderScanStepper(activeIdx) {
+  const steps = (UI[lang] || UI.en).scanSteps;
+  scanStepper.classList.remove("hidden");
+  scanStepper.innerHTML = steps.map((label, i) => {
+    const cls = i < activeIdx ? "done" : (i === activeIdx ? "active" : "");
+    const icon = i < activeIdx ? "✓" : (i === activeIdx ? `<span class="spin-dot"></span>` : `${i + 1}.`);
+    return `<div class="scan-step ${cls}">${icon} ${esc(label)}</div>`;
+  }).join("");
 }
 
 async function runAnalyze(text, reuseId) {
@@ -904,8 +1092,15 @@ async function runAnalyze(text, reuseId) {
   if (text.length < 25) { analyzeStatus.textContent = t.errShort; return; }
   if (text.length > MAX_CHARS) { analyzeStatus.textContent = t.errLong; return; }
 
+  drawer.classList.remove("hidden");
   analyzeBtn.disabled = true;
   analyzeBtn.textContent = t.scanning;
+  let stepIdx = 0;
+  renderScanStepper(stepIdx);
+  const stepTimer = setInterval(() => {
+    if (stepIdx < 2) { stepIdx++; renderScanStepper(stepIdx); }
+  }, 850);
+
   try {
     const res = await fetch("/api/analyze", {
       method: "POST",
@@ -915,16 +1110,24 @@ async function runAnalyze(text, reuseId) {
     if (res.status === 404) throw new Error(t.errLocal);
     const json = await res.json();
     if (!json.ok) throw new Error(json.error || "Analysis failed.");
+
+    clearInterval(stepTimer);
+    renderScanStepper(3);
+    await new Promise(r => setTimeout(r, 260));
+
     curId = "custom";
     currentCustomId = reuseId || `ai-${Date.now()}`;
     currentSourceText = text;
     currentData = shuffleDataOptions({ ...json.data, _lang: lang });
     saveHistory(currentCustomId, currentData.title, currentData, text);
-    resetState();
+    st = emptyDocState();
+    persistDocState(currentCustomId, st);
     drawer.classList.add("hidden");
+    scanStepper.classList.add("hidden");
     render();
   } catch (err) {
-    drawer.classList.remove("hidden");
+    clearInterval(stepTimer);
+    scanStepper.classList.add("hidden");
     analyzeStatus.textContent = err.message;
   } finally {
     analyzeBtn.disabled = false;
@@ -936,7 +1139,10 @@ async function handleFile(file) {
   const t = UI[lang] || UI.en;
   analyzeStatus.textContent = "";
   fileChip.classList.add("hidden");
+  loadedPdf = null;
+  renderPdfPicker();
   if (!file) return;
+
   const lower = file.name.toLowerCase();
   const isPdf = lower.endsWith(".pdf") || file.type === "application/pdf";
   const isTxt = lower.endsWith(".txt") || lower.endsWith(".md") || file.type.startsWith("text/");
@@ -944,7 +1150,17 @@ async function handleFile(file) {
   if ((isPdf && file.size > MAX_PDF_BYTES) || (isTxt && file.size > MAX_TXT_BYTES)) { analyzeStatus.textContent = t.fileErrSize; return; }
 
   try {
-    let text = isPdf ? (analyzeStatus.textContent = t.pdfReading, await extractPdfText(file)) : (await file.text()).trim();
+    let text = "";
+    if (isPdf) {
+      analyzeStatus.textContent = t.pdfReading;
+      const lib = await loadPdfJs();
+      loadedPdf = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+      activePdfPage = "auto";
+      renderPdfPicker();
+      text = await readPdfPageText(loadedPdf, "auto");
+    } else {
+      text = (await file.text()).trim();
+    }
     const trimmed = text.length > MAX_CHARS;
     customText.value = trimmed ? text.slice(0, MAX_CHARS) : text;
     updateCharCount();
@@ -963,7 +1179,7 @@ customText.oninput = updateCharCount;
 
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
   lang = b.dataset.lang; localStorage.setItem("gz_lang", lang);
-  if (curId !== "custom") resetState();
+  if (curId !== "custom") st = restoreDocState(curId);
   render();
 });
 
@@ -985,6 +1201,8 @@ document.getElementById("paste-btn").onclick = () => drawer.classList.toggle("hi
 document.getElementById("cancel-custom-btn").onclick = () => drawer.classList.add("hidden");
 document.getElementById("sample-fill-btn").onclick = () => {
   customText.value = (UI[lang] || UI.en).sampleText;
+  loadedPdf = null;
+  renderPdfPicker();
   fileChip.classList.add("hidden");
   analyzeStatus.textContent = "";
   updateCharCount();

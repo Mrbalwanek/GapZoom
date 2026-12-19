@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GapZoom — Google Maps for Dense Knowledge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">GZ</div>
+      <div>
+        <div class="logo-text">GapZoom</div>
+        <div class="logo-sub">Click between sentences to zoom into skipped reasoning</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="zoom-pill" title="Current conceptual zoom depth">
+        <span class="zoom-dot"></span>
+        <span>DEPTH</span>
+        <strong id="zoom-meter">1.0x</strong>
+      </div>
+      <button id="theme-toggle" class="tool-btn" aria-label="Toggle Light or Dark mode" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- TOP BAR: PRESETS + CUSTOM AI INPUT -->
+    <section class="control-strip">
+      <div class="control-left">
+        <span class="micro-label">SAMPLES</span>
+        <div id="preset-pills" class="pill-group"></div>
+      </div>
+      <button id="custom-toggle-btn" class="action-btn">+ Paste Any Text (Live AI)</button>
+    </section>
+
+    <!-- COLLAPSIBLE CUSTOM TEXT DRAWER -->
+    <section id="custom-drawer" class="drawer hidden">
+      <div class="drawer-head">
+        <div>
+          <span class="micro-label">LIVE GEMINI DECOMPOSER</span>
+          <h2>Paste any confusing textbook paragraph, docs, or AI answer</h2>
+        </div>
+        <button id="cancel-custom-btn" class="ghost-btn">Close ✕</button>
+      </div>
+      <textarea id="custom-text" rows="5" placeholder="Example: Neural networks update weights via backpropagation using the chain rule, which minimizes the loss gradient across layers..."></textarea>
+      <div class="drawer-foot">
+        <span id="analyze-status" class="status-msg"></span>
+        <button id="analyze-btn" class="action-btn solid">Scan & Map Reasoning Gaps →</button>
+      </div>
+    </section>
+
+    <!-- MAIN CARTOGRAPHY DESK -->
+    <div class="desk-grid">
+      <!-- LEFT: ZOOMABLE DOCUMENT -->
+      <section class="panel doc-panel">
+        <div class="panel-head">
+          <div>
+            <span id="doc-badge" class="tag">TOPIC</span>
+            <h1 id="doc-title">Loading...</h1>
+          </div>
+          <span class="hint-chip">Tap dashed words or orange gap bars</span>
+        </div>
+
+        <div id="doc-stream" class="doc-stream"></div>
+      </section>
+
+      <!-- RIGHT: ROOT-CAUSE RADAR & TRANSFER CHECK -->
+      <aside class="sidebar">
+        <section class="panel map-panel">
+          <div class="panel-head tight">
+            <span class="micro-label">DIAGNOSTIC RADAR</span>
+            <h3>What Actually Blocked You</h3>
+          </div>
+          <div id="map-panel" class="map-body"></div>
+          <div id="prereq-box"></div>
+        </section>
+
+        <section id="transfer-box" class="panel transfer-panel"></section>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

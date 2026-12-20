@@ -15,7 +15,7 @@
       <div class="brand-mark" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
           <rect x="2" y="4" width="20" height="3.2" rx="1.6" fill="currentColor" opacity="0.92"/>
-          <rect x="2" y="16.8" width="20" height="3.2" rx="1.6" fill="currentColor" opacity="0.92"/>
+          <rect x="2" y="16.8" width="20" height="3.2" rx="1.6" fill="var(--teal)" opacity="0.95"/>
           <path d="M12 9.2V14.8M9.2 12H14.8" stroke="var(--burg)" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
       </div>
@@ -25,17 +25,17 @@
       </div>
     </div>
 
-    <div class="controls">
-      <div id="progress-chip" class="progress-chip" title="1. Open gap · 2. Intuition check · 3. Transfer check">
-        <span id="progress-lbl">STEPS</span>
-        <strong id="progress-val">0 / 3</strong>
-      </div>
+    <nav class="main-nav" aria-label="Workspace views">
+      <button class="nav-pill active" data-nav="read" id="nav-read">Read & Zoom</button>
+      <button class="nav-pill" data-nav="graph" id="nav-graph">Knowledge Graph</button>
+      <button class="nav-pill" data-nav="progress" id="nav-progress">Progress</button>
+    </nav>
 
-      <button id="profile-btn" class="profile-chip" type="button" title="Local profile, XP & badges">
+    <div class="controls">
+      <button id="profile-btn" class="profile-chip" type="button" title="Open Progress Dashboard">
         <span id="profile-lvl">LVL 1</span>
         <strong id="profile-xp">0 XP</strong>
       </button>
-
       <div class="lang-group" role="group" aria-label="Language">
         <button class="top-btn" data-lang="en">EN</button>
         <button class="top-btn" data-lang="pl">PL</button>
@@ -46,72 +46,98 @@
     </div>
   </header>
 
-  <div class="strip">
-    <div class="strip-top">
-      <div id="tabs" class="tabs"></div>
-      <button id="paste-btn" class="cta-paste"></button>
+  <!-- VIEW 1: READ & ZOOM -->
+  <div id="view-read">
+    <div class="strip">
+      <div class="strip-top">
+        <div id="tabs" class="tabs"></div>
+        <button id="paste-btn" class="cta-paste"></button>
+      </div>
+      <div id="recent-wrap" class="recent-wrap hidden">
+        <span id="recent-label" class="micro-lbl">RECENT</span>
+        <div id="recent-pills" class="tabs"></div>
+      </div>
     </div>
-    <div id="recent-wrap" class="recent-wrap hidden">
-      <span id="recent-label" class="micro-lbl">RECENT</span>
-      <div id="recent-pills" class="tabs"></div>
-    </div>
+
+    <section id="custom-drawer" class="drawer-wrap hidden">
+      <div class="drawer-card">
+        <div class="drawer-head">
+          <div>
+            <span id="drawer-kicker" class="kicker teal"></span>
+            <h2 id="drawer-title"></h2>
+          </div>
+          <button id="cancel-custom-btn" class="top-btn"></button>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <input id="file-input" type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" hidden />
+          <div class="dropzone-inner">
+            <span class="drop-icon">📎</span>
+            <div>
+              <strong id="dropzone-label"></strong>
+              <div id="dropzone-sub" class="drop-sub"></div>
+            </div>
+          </div>
+          <span id="file-chip" class="file-chip hidden"></span>
+        </div>
+
+        <div id="pdf-pages" class="pdf-pages hidden"></div>
+
+        <textarea id="custom-text" rows="5"></textarea>
+        <div id="scan-stepper" class="scan-stepper hidden"></div>
+
+        <div class="drawer-foot">
+          <div class="drawer-left">
+            <button id="sample-fill-btn" class="link-btn" type="button"></button>
+            <span id="char-count" class="char-count">0 / 5000</span>
+            <span id="analyze-status" class="msg" style="margin:0;"></span>
+          </div>
+          <button id="analyze-btn" class="btn-burg"></button>
+        </div>
+      </div>
+    </section>
+
+    <main class="wrap">
+      <section id="main-card" class="main-card"></section>
+      <aside id="side" class="side"></aside>
+    </main>
   </div>
 
-  <!-- COLLAPSIBLE LIVE AI + FILE UPLOAD INPUT -->
-  <section id="custom-drawer" class="drawer-wrap hidden">
-    <div class="drawer-card">
-      <div class="drawer-head">
-        <div>
-          <span id="drawer-kicker" class="kicker"></span>
-          <h2 id="drawer-title"></h2>
-        </div>
-        <button id="cancel-custom-btn" class="top-btn"></button>
+  <!-- VIEW 2: INTERACTIVE KNOWLEDGE GRAPH -->
+  <section id="view-graph" class="graph-page hidden">
+    <div class="graph-toolbar">
+      <div class="graph-filters">
+        <button class="filter-pill active" data-gfilter="all" id="gf-all">All</button>
+        <button class="filter-pill" data-gfilter="topics" id="gf-topics">Topics</button>
+        <button class="filter-pill" data-gfilter="prereqs" id="gf-prereqs">Prerequisites</button>
+        <button class="filter-pill" data-gfilter="mastered" id="gf-mastered">Mastered</button>
       </div>
-
-      <div id="dropzone" class="dropzone" tabindex="0">
-        <input id="file-input" type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" hidden />
-        <div class="dropzone-inner">
-          <span class="drop-icon">📎</span>
-          <div>
-            <strong id="dropzone-label"></strong>
-            <div id="dropzone-sub" class="drop-sub"></div>
-          </div>
-        </div>
-        <span id="file-chip" class="file-chip hidden"></span>
+      <div class="graph-tools">
+        <input id="graph-search" class="text-input search-input" type="text" placeholder="Search nodes..." />
+        <button id="graph-zoom-in" class="top-btn" title="Zoom in">+</button>
+        <button id="graph-zoom-out" class="top-btn" title="Zoom out">−</button>
+        <button id="graph-reset-btn" class="top-btn" title="Reset view">⟲</button>
       </div>
+    </div>
 
-      <div id="pdf-pages" class="pdf-pages hidden"></div>
-
-      <textarea id="custom-text" rows="5"></textarea>
-
-      <div id="scan-stepper" class="scan-stepper hidden"></div>
-
-      <div class="drawer-foot">
-        <div class="drawer-left">
-          <button id="sample-fill-btn" class="link-btn" type="button"></button>
-          <span id="char-count" class="char-count">0 / 5000</span>
-          <span id="analyze-status" class="msg" style="margin:0;"></span>
+    <div class="graph-layout">
+      <div class="graph-stage">
+        <div id="graph-canvas-wrap" class="graph-canvas-wrap"></div>
+        <div class="graph-legend">
+          <span><i class="dot domain"></i> <em id="lg-domain">Domain</em></span>
+          <span><i class="dot prereq"></i> <em id="lg-prereq">Shared Prerequisite</em></span>
+          <span><i class="dot open"></i> <em id="lg-open">Topic (In Progress)</em></span>
+          <span><i class="dot done"></i> <em id="lg-done">Mastered (3/3)</em></span>
         </div>
-        <button id="analyze-btn" class="btn-burg"></button>
       </div>
+      <aside id="graph-inspector" class="side-card graph-inspector"></aside>
     </div>
   </section>
 
-  <main class="wrap">
-    <section id="main-card" class="main-card"></section>
-    <aside id="side" class="side"></aside>
-  </main>
-
-  <!-- PROFILE MODAL OVERLAY -->
-  <div id="profile-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-head">
-        <span id="profile-kicker" class="kicker"></span>
-        <button id="close-profile-btn" class="top-btn">✕</button>
-      </div>
-      <div id="profile-body"></div>
-    </div>
-  </div>
+  <!-- VIEW 3: FULL PROGRESS DASHBOARD -->
+  <section id="view-progress" class="dash-page hidden">
+    <div id="progress-dashboard"></div>
+  </section>
 
   <div id="xp-toast" class="xp-toast hidden" aria-live="polite"></div>
 

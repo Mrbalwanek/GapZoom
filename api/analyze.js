@@ -7,16 +7,24 @@ const ALLOWED_LANGS = {
   de: "German"
 };
 
-const ANALYZE_SCHEMA_PROMPT = `
+function getTargetsForLength(len) {
+  if (len >= 2200) return { minS: 6, maxS: 8, minG: 3, maxG: 4, minJ: 4, maxJ: 6, nodes: 5 };
+  if (len >= 800)  return { minS: 4, maxS: 6, minG: 2, maxG: 3, minJ: 3, maxJ: 5, nodes: 4 };
+  return { minS: 2, maxS: 4, minG: 1, maxG: 2, minJ: 2, maxJ: 4, nodes: 4 };
+}
+
+function buildAnalyzePrompt(targets, targetLang) {
+  return `
 You are an expert educator building an inline "Zoomable Explanation" for a student who gets stuck between sentences.
-Break the input text into sequential sentences and expose the hidden mental bridges and prerequisites.
+Break the input text into sequential key sentences and expose the hidden mental bridges, jargon, causal flow nodes, and missing prerequisites.
 
 Return ONLY valid JSON matching this exact structure:
 {
   "title": "Short 2-5 word topic label",
+  "flow_nodes": ["Step 1", "Step 2", "Step 3", "Step 4"],
   "sentences": [
-    "Sentence 1 kept verbatim from input.",
-    "Sentence 2 kept verbatim from input."
+    "Sentence 1 copied verbatim character-for-character from INPUT TEXT.",
+    "Sentence 2 copied verbatim character-for-character from INPUT TEXT."
   ],
   "jargon": {
     "exact_word_or_phrase_from_sentences": "1-sentence everyday analogy without academic jargon"
@@ -48,12 +56,16 @@ Return ONLY valid JSON matching this exact structure:
   }
 }
 
-Rules:
-- Split into 2 to 6 key sentences max (verbatim from input; if input is longer, choose the most important sequential reasoning chain). Keep "sentences" text and "jargon" KEYS verbatim in the original language of the input so inline highlighting matches.
-- Create 1 to 3 gaps between the most confusing transitions (after_sentence is 0-based index).
+STRICT QUANTITY & ACCURACY RULES:
+- Select ${targets.minS} to ${targets.maxS} key sequential sentences spanning the ENTIRE input passage (beginning, middle, end).
+- Copy every string in "sentences" EXACTLY character-for-character from INPUT TEXT. Do NOT translate, paraphrase, fix, or invent words (never merge languages!).
+- Create ${targets.minG} to ${targets.maxG} DISTINCT gaps spread across different sentence transitions ("after_sentence" is 0-based index, max value = sentences.length - 1).
+- Extract ${targets.minJ} to ${targets.maxJ} exact terms/phrases present inside "sentences" for "jargon".
+- Provide ${targets.nodes - 1} to ${targets.nodes} short 1-2 word labels in "flow_nodes" representing the causal chain of this specific text.
 - Provide exactly 3 options per question (1 true, 2 realistic misconceptions).
-- Keep jargon keys to 2-4 exact words/phrases present inside the sentences.
+- Write "title", "flow_nodes", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in ${targetLang}. Do NOT reply in English unless target language is English.
 `;
+}
 
 const PREREQ_PROMPT = `
 Explain the missing prerequisite concept to a student in plain, intuitive everyday language.
@@ -66,12 +78,38 @@ Return ONLY valid JSON:
 `;
 
 const SIMPLIFY_PROMPT = `
-A student still doesn't understand an explanation. Rewrite it as if explaining to a curious 12-year-old using ONE super concrete, everyday analogy and zero academic jargon.
+A student still doesn't understand an explanation. Rewrite it as if explaining to a curious 10-year-old using ONE super concrete, everyday analogy and zero academic jargon.
 Return ONLY valid JSON:
 {
   "simple_text": "2-3 super short, crystal-clear sentences."
 }
 `;
+
+const FOLLOWUP_PROMPT = `
+A student read the explanation and still has one specific question. Answer ONLY that question concisely in plain, warm, crystal-clear language (2-4 sentences + 1 quick concrete example).
+Return ONLY valid JSON:
+{
+  "answer": "Clear direct answer with a concrete everyday example."
+}
+`;
+
+async function callGeminiWithRetry(url, apiKey, bodyObj) {
+  const payload = JSON.stringify(bodyObj);
+  let apiRes;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    apiRes = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: payload
+    });
+    if ((apiRes.status === 503 || apiRes.status === 429) && attempt === 0) {
+      await new Promise((r) => setTimeout(r, 900));
+      continue;
+    }
+    break;
+  }
+  return apiRes;
+}
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
@@ -91,14 +129,19 @@ module.exports = async (req, res) => {
     let userPrompt = "";
     if (mode === "prereq") {
       const rootCause = String(body.rootCause || "").slice(0, 200);
-      const context = String(body.context || "").slice(0, 700);
+      const context = String(body.context || "").slice(0, 800);
       if (!rootCause) return res.status(400).json({ ok: false, error: "Missing rootCause." });
-      userPrompt = `${PREREQ_PROMPT}\n\nMissing prerequisite: ${rootCause}\nContext: ${context}\n\nCRITICAL LANGUAGE RULE: Write ALL JSON values strictly in ${targetLang}. Do NOT reply in English unless the requested language is English.`;
+      userPrompt = `${PREREQ_PROMPT}\n\nMissing prerequisite: ${rootCause}\nContext: ${context}\n\nCRITICAL: Write ALL JSON values strictly in ${targetLang}.`;
     } else if (mode === "simplify") {
-      const bridge = String(body.text || "").slice(0, 600);
-      const context = String(body.context || "").slice(0, 700);
+      const bridge = String(body.text || "").slice(0, 700);
+      const context = String(body.context || "").slice(0, 800);
       if (!bridge) return res.status(400).json({ ok: false, error: "Missing text." });
-      userPrompt = `${SIMPLIFY_PROMPT}\n\nExplanation to simplify: ${bridge}\nContext: ${context}\n\nCRITICAL LANGUAGE RULE: Write "simple_text" strictly in ${targetLang}. Do NOT reply in English unless the requested language is English.`;
+      userPrompt = `${SIMPLIFY_PROMPT}\n\nExplanation to simplify: ${bridge}\nContext: ${context}\n\nCRITICAL: Write "simple_text" strictly in ${targetLang}.`;
+    } else if (mode === "followup") {
+      const question = String(body.question || "").trim().slice(0, 400);
+      const context = String(body.context || "").slice(0, 1200);
+      if (question.length < 3) return res.status(400).json({ ok: false, error: "Please type a short question." });
+      userPrompt = `${FOLLOWUP_PROMPT}\n\nLesson context: ${context}\n\nStudent's follow-up question: ${question}\n\nCRITICAL: Write "answer" strictly in ${targetLang}.`;
     } else {
       const text = String(body.text || "").trim();
       if (text.length < 25) {
@@ -107,31 +150,18 @@ module.exports = async (req, res) => {
       if (text.length > 5000) {
         return res.status(400).json({ ok: false, error: "Text is too long (max 5000 characters)." });
       }
-      userPrompt = `${ANALYZE_SCHEMA_PROMPT}\n\nINPUT TEXT:\n"""\n${text}\n"""\n\nCRITICAL LANGUAGE RULE: Write "title", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in ${targetLang}. Keep ONLY "sentences" and "jargon" KEYS copied verbatim from INPUT TEXT. Do NOT output English explanations unless the target language is English.`;
+      const targets = getTargetsForLength(text.length);
+      userPrompt = `${buildAnalyzePrompt(targets, targetLang)}\n\nINPUT TEXT (${text.length} chars):\n"""\n${text}\n"""\n\nREMINDER: Copy "sentences" EXACTLY verbatim from INPUT TEXT without typos or language mixing. Write all explanations and questions strictly in ${targetLang}.`;
     }
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-    const payload = JSON.stringify({
+    const apiRes = await callGeminiWithRetry(url, apiKey, {
       contents: [{ parts: [{ text: userPrompt }] }],
       generationConfig: {
         responseMimeType: "application/json",
-        temperature: 0.25
+        temperature: 0.15
       }
     });
-
-    let apiRes;
-    for (let attempt = 0; attempt < 2; attempt++) {
-      apiRes = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-        body: payload
-      });
-      if ((apiRes.status === 503 || apiRes.status === 429) && attempt === 0) {
-        await new Promise((r) => setTimeout(r, 900));
-        continue;
-      }
-      break;
-    }
 
     if (!apiRes.ok) {
       const errText = await apiRes.text();

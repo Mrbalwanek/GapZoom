@@ -724,38 +724,33 @@ function renderPdfPicker() {
 // ---------------- DYNAMIC & PRESET SVG DIAGRAMS ---------------- //
 function getStageSvg(id, openCount, deepCount, totalGaps, lang, isCustom, curData) {
   if (isCustom) {
+    const fallbackNodes = {
+      en: ["Text", "Gap", "Mechanism", "Rule"],
+      pl: ["Tekst", "Luka", "Mechanizm", "Zasada"],
+      es: ["Texto", "Brecha", "Mecanismo", "Regla"],
+      de: ["Text", "Lücke", "Mechanismus", "Regel"]
+    };
     const rawNodes = Array.isArray(curData.flow_nodes) && curData.flow_nodes.length >= 2
       ? curData.flow_nodes.slice(0, 5)
-      : ["Text", "Gap", "Mechanism", "Rule"];
+      : (fallbackNodes[lang] || fallbackNodes.en);
     const n = rawNodes.length;
-    const gap = 16;
-    const pad = 18;
-    const boxW = (500 - pad * 2 - (n - 1) * gap) / n;
-    const maxChars = n >= 5 ? 10 : 13;
     const progressRatio = totalGaps > 0 ? (deepCount / totalGaps) : 0;
     const litUpTo = deepCount > 0 ? Math.max(1, Math.round(progressRatio * n)) : (openCount > 0 ? 1 : 0);
 
-    let nodesSvg = "";
-    rawNodes.forEach((lbl, i) => {
-      const x = pad + i * (boxW + gap);
-      const shortLbl = lbl.length > maxChars ? lbl.slice(0, maxChars - 1) + "…" : lbl;
+    const html = `<div class="flow-chain">${rawNodes.map((lbl, i) => {
       const isDone = i < litUpTo && deepCount > 0;
       const isAct = i === litUpTo && openCount > 0 && !isDone;
-      const fill = isDone ? "var(--ok)" : (isAct ? "var(--burg)" : "var(--card)");
-      const stroke = isDone ? "var(--ok)" : (isAct ? "var(--burg)" : "var(--line)");
-      const tColor = (isDone || isAct) ? "#fff" : "var(--ink)";
-      nodesSvg += `<rect x="${x.toFixed(1)}" y="30" width="${boxW.toFixed(1)}" height="42" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="1.8"><title>${esc(lbl)}</title></rect>`;
-      nodesSvg += `<text x="${(x + boxW / 2).toFixed(1)}" y="55" font-size="${n >= 5 ? 10 : 11}" font-family="IBM Plex Mono" font-weight="600" fill="${tColor}" text-anchor="middle">${esc(shortLbl)}</text>`;
-      if (i < n - 1) {
-        const ax = x + boxW;
-        nodesSvg += `<line x1="${ax.toFixed(1)}" y1="51" x2="${(ax + gap).toFixed(1)}" y2="51" stroke="${i < litUpTo ? "var(--burg)" : "var(--line)"}" stroke-width="2.2"/>`;
-      }
-    });
+      const cls = isDone ? "done" : (isAct ? "active" : "");
+      const gapTarget = totalGaps > 0 ? Math.min(totalGaps - 1, Math.floor((i / n) * totalGaps)) : 0;
+      const arrow = i < n - 1 ? `<span class="flow-sep">→</span>` : "";
+      return `<button type="button" class="flow-card ${cls}" data-flow-jump="${gapTarget}" title="${esc(lbl)}"><span class="flow-num">0${i + 1}</span><span>${esc(lbl)}</span></button>${arrow}`;
+    }).join("")}</div>`;
+
     return {
-      svg: `<svg viewBox="0 0 500 102" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="10" width="488" height="82" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>${nodesSvg}</svg>`,
+      svg: html,
       cap: deepCount === totalGaps && totalGaps > 0
-        ? (lang === "pl" ? "Cały łańcuch przyczynowy odblokowany!" : "Full causal chain unlocked!")
-        : (lang === "pl" ? `Odkryte luki zapalają kolejne ogniwa (${deepCount}/${totalGaps})` : `Unlocking gaps lights up the causal chain (${deepCount}/${totalGaps})`)
+        ? (lang === "pl" ? "Cały łańcuch przyczynowy odblokowany!" : lang === "es" ? "¡Cadena causal desbloqueada!" : lang === "de" ? "Gesamte Kausalkette freigeschaltet!" : "Full causal chain unlocked!")
+        : (lang === "pl" ? `Kliknij ogniwo lub bordowy pasek (${deepCount}/${totalGaps})` : lang === "es" ? `Pulsa un paso o una barra (${deepCount}/${totalGaps})` : lang === "de" ? `Schritt oder Lücke anklicken (${deepCount}/${totalGaps})` : `Click any step or gap bar (${deepCount}/${totalGaps})`)
     };
   }
   const open = openCount > 0, unlocked = deepCount > 0;
@@ -1202,13 +1197,15 @@ function render() {
     else { st.terms.add(k); awardXp(`term:${docKey()}:${k}`, 10, "toastTerm"); }
     persistDocState(docKey(), st); render();
   });
-  document.querySelectorAll("[data-open-gap]").forEach(b => b.onclick = () => {
-    const idx = Number(b.dataset.openGap);
-    st.openGaps.add(idx);
-    awardXp(`gap:${docKey()}:${idx}`, 20, "toastGap");
+  document.querySelectorAll("[data-flow-jump]").forEach(b => b.onclick = () => {
+    const gIdx = Number(b.dataset.flowJump);
+    st.openGaps.add(gIdx);
+    awardXp(`gap:${docKey()}:${gIdx}`, 20, "toastGap");
     unlockBadge("first_gap");
-    recordBlocker(`${docKey()}:${idx}`, cur.gaps[idx]?.root_cause);
+    recordBlocker(`${docKey()}:${gIdx}`, cur.gaps[gIdx]?.root_cause);
     persistDocState(docKey(), st); render();
+    const target = document.querySelector(`.zoom-box, [data-open-gap="${gIdx}"]`);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
   });
   document.querySelectorAll("[data-simplify]").forEach(b => b.onclick = () => loadSimplified(Number(b.dataset.simplify)));
   document.querySelectorAll("[data-gap][data-opt]").forEach(b => b.onclick = () => {

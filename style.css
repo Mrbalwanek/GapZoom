@@ -454,3 +454,54 @@ h1 { font-family: var(--display); font-size: 2.05rem; font-weight: 600; letter-s
   from { opacity: 0; transform: translateY(-5px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* RESPONSIVE CAUSAL CHAIN (FOR CUSTOM AI MAPS) */
+.flow-chain {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.flow-card {
+  flex: 1 1 110px;
+  min-width: 105px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.28;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s;
+}
+.flow-card:hover { border-color: var(--burg); transform: translateY(-1px); }
+.flow-card.active { background: var(--burg); border-color: var(--burg); color: #fff; }
+.flow-card.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.flow-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  opacity: 0.65;
+  letter-spacing: 0.06em;
+}
+.flow-sep {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+  user-select: none;
+}
+@media (max-width: 600px) {
+  .flow-sep { display: none; }
+  .flow-card { flex: 1 1 calc(50% - 6px); }
+}

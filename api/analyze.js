@@ -61,7 +61,7 @@ STRICT QUANTITY & ACCURACY RULES:
 - Copy every string in "sentences" EXACTLY character-for-character from INPUT TEXT. Do NOT translate, paraphrase, fix, or invent words (never merge languages!).
 - Create ${targets.minG} to ${targets.maxG} DISTINCT gaps spread across different sentence transitions ("after_sentence" is 0-based index, max value = sentences.length - 1).
 - Extract ${targets.minJ} to ${targets.maxJ} exact terms/phrases present inside "sentences" for "jargon".
-- Provide ${targets.nodes - 1} to ${targets.nodes} short 1-2 word labels in "flow_nodes" representing the causal chain of this specific text.
+- Provide ${targets.nodes - 1} to ${targets.nodes} short labels (1-2 concise words, max 22 characters each) in "flow_nodes" representing the causal chain of this specific text.
 - Provide exactly 3 options per question (1 true, 2 realistic misconceptions).
 - Write "title", "flow_nodes", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in ${targetLang}. Do NOT reply in English unless target language is English.
 `;

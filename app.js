@@ -89,7 +89,8 @@ const UI = {
     profResetConfirm: "Reset all local XP, badges, progress, streak, and history?",
     toastTerm: "Term decoded", toastGap: "Gap unfolded", toastInt: "First-try intuition",
     toastRec: "Recovery unlock", toastSimple: "Simplified analogy", toastBrief: "Prerequisite brief",
-    toastTr: "Transfer verified", toastLvl: "Level up!", toastBadge: "Badge unlocked:"
+    toastTr: "Transfer verified", toastLvl: "Level up!", toastBadge: "Badge unlocked:",
+    pdfScanned: "This PDF has no selectable text (looks like a scanned image). Please paste text instead."
   },
   pl: {
     sub: "Rozwiń pominięte kroki w trudnym tekście",
@@ -159,7 +160,8 @@ const UI = {
     profResetConfirm: "Wyczyścić całe lokalne XP, odznaki, postęp, celność i historię?",
     toastTerm: "Pojęcie rozszyfrowane", toastGap: "Luka rozwinięta", toastInt: "Trafione za 1. razem",
     toastRec: "Odblokowane po poprawce", toastSimple: "Prostsze wyjaśnienie", toastBrief: "Skrót podstawy",
-    toastTr: "Transfer zaliczony", toastLvl: "Awans poziomu!", toastBadge: "Nowa odznaka:"
+    toastTr: "Transfer zaliczony", toastLvl: "Awans poziomu!", toastBadge: "Nowa odznaka:",
+    pdfScanned: "Ten PDF nie ma warstwy tekstu (wygląda jak skan/zdjęcie). Wklej tekst ręcznie."
   },
   es: {
     sub: "Despliega los pasos omitidos en cualquier texto",
@@ -229,7 +231,8 @@ const UI = {
     profResetConfirm: "¿Borrar todo el XP, insignias e historial?",
     toastTerm: "Término aclarado", toastGap: "Hueco abierto", toastInt: "Acierto al 1er intento",
     toastRec: "Recuperado", toastSimple: "Analogía simple", toastBrief: "Resumen leído",
-    toastTr: "Transferencia lograda", toastLvl: "¡Subiste de nivel!", toastBadge: "Insignia:"
+    toastTr: "Transferencia lograda", toastLvl: "¡Subiste de nivel!", toastBadge: "Insignia:",
+    pdfScanned: "Este PDF parece una imagen escaneada sin texto seleccionable. Pega el texto manualmente."
   },
   de: {
     sub: "Verborgene Schritte in jedem Text aufdecken",
@@ -299,7 +302,8 @@ const UI = {
     profResetConfirm: "Alle lokalen XP, Abzeichen und Verläufe löschen?",
     toastTerm: "Begriff geklärt", toastGap: "Lücke geöffnet", toastInt: "1. Versuch richtig",
     toastRec: "Wiederholt gelöst", toastSimple: "Einfache Analogie", toastBrief: "Kurzüberblick",
-    toastTr: "Transfer bestätigt", toastLvl: "Level aufgestiegen!", toastBadge: "Abzeichen:"
+    toastTr: "Transfer bestätigt", toastLvl: "Level aufgestiegen!", toastBadge: "Abzeichen:",
+    pdfScanned: "Dieses PDF enthält keinen wählbaren Text (Scan/Bild). Bitte Text manuell einfügen."
   }
 };
 
@@ -1389,6 +1393,12 @@ async function handleFile(file) {
       text = (await file.text()).trim();
     }
     const trimmed = text.length > MAX_CHARS;
+    if (isPdf && text.length < 25) {
+      customText.value = "";
+      updateCharCount();
+      analyzeStatus.textContent = t.pdfScanned;
+      return;
+    }
     customText.value = trimmed ? text.slice(0, MAX_CHARS) : text;
     updateCharCount();
     fileChip.textContent = `${file.name} · ${Math.max(1, Math.round(file.size / 1024))} KB`;

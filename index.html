@@ -6,7 +6,7 @@
   <title>GapZoom — Unfold Skipped Steps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=Manrope:wght@700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,8 +14,8 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <rect x="2" y="4" width="20" height="3.2" rx="1.6" fill="currentColor" opacity="0.92"/>
-          <rect x="2" y="16.8" width="20" height="3.2" rx="1.6" fill="var(--teal)" opacity="0.95"/>
+          <rect x="2" y="4" width="20" height="3.2" rx="1.6" fill="currentColor" opacity="0.9"/>
+          <rect x="2" y="16.8" width="20" height="3.2" rx="1.6" fill="currentColor" opacity="0.5"/>
           <path d="M12 9.2V14.8M9.2 12H14.8" stroke="var(--burg)" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
       </div>
@@ -33,7 +33,7 @@
     </nav>
 
     <div class="controls">
-      <button id="profile-btn" class="profile-chip" type="button" title="Open Progress Dashboard">
+      <button id="profile-btn" class="profile-chip" type="button" title="Open Progress">
         <span id="profile-lvl">LVL 1</span>
         <strong id="profile-xp">0 XP</strong>
       </button>
@@ -64,7 +64,7 @@
       <div class="drawer-card">
         <div class="drawer-head">
           <div>
-            <span id="drawer-kicker" class="kicker teal"></span>
+            <span id="drawer-kicker" class="kicker sec"></span>
             <h2 id="drawer-title"></h2>
           </div>
           <button id="cancel-custom-btn" class="top-btn"></button>
@@ -127,7 +127,7 @@
         <div class="graph-legend">
           <span><i class="dot domain"></i> <em id="lg-domain">Domain</em></span>
           <span><i class="dot prereq"></i> <em id="lg-prereq">Shared Prerequisite</em></span>
-          <span><i class="dot open"></i> <em id="lg-open">Topic (In Progress)</em></span>
+          <span><i class="dot open"></i> <em id="lg-open">Topic</em></span>
           <span><i class="dot done"></i> <em id="lg-done">Mastered (3/3)</em></span>
         </div>
       </div>
@@ -138,7 +138,7 @@
   <!-- VIEW 3: COMPARE SOURCE VS NOTES / AI -->
   <section id="view-compare" class="compare-page hidden"></section>
 
-  <!-- VIEW 4: FULL PROGRESS DASHBOARD -->
+  <!-- VIEW 4: PROGRESS -->
   <section id="view-progress" class="dash-page hidden">
     <div id="progress-dashboard"></div>
   </section>

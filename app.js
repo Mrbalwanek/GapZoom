@@ -77,7 +77,7 @@ const UI = {
     gEmptyTitle: "Click any node on the graph",
     gEmptyDesc: "Drag nodes, zoom with scroll, and see how different school subjects connect through the exact same hidden prerequisites. Every new AI map joins automatically.",
     gConnected: "Connected nodes", gOpenMap: "Open in Read & Zoom →",
-    dKicker: "Study Log · Saved Locally",
+    dKicker: "Study Profile · Saved Locally",
     dStreak: "Day Streak", dAcc: "1st-Try Acc", dGain: "Clarity Gain", dDone: "Maps Mastered",
     dBadges: "Milestones", dBlockers: "Detected Prerequisite Gaps", dHistory: "Saved AI Maps",
     dEmptyBlockers: "Open gaps to start tracking prerequisite patterns.",
@@ -143,7 +143,7 @@ const UI = {
     gEmptyTitle: "Kliknij dowolny węzeł na grafie",
     gEmptyDesc: "Przeciągaj węzły, przybliżaj kółkiem myszy i zobacz, jak różne przedmioty łączą się przez te same ukryte podstawy. Każda Twoja nowa mapa AI dopina się tutaj sama.",
     gConnected: "Powiązane węzły", gOpenMap: "Otwórz w Czytniku →",
-    dKicker: "Dziennik nauki · Zapisany lokalnie",
+    dKicker: "Profil nauki · Zapisany lokalnie",
     dStreak: "Passa dni", dAcc: "1. próba", dGain: "Skok jasności", dDone: "Ukończone mapy",
     dBadges: "Osiągnięcia", dBlockers: "Wykryte braki podstaw", dHistory: "Zapisane mapy AI",
     dEmptyBlockers: "Otwieraj luki w tekstach, aby śledzić wzorce braków.",
@@ -197,7 +197,7 @@ const UI = {
     gSearch: "Buscar nodos...", lgDomain: "Área", lgPrereq: "Base compartida", lgOpen: "Tema", lgDone: "Dominado",
     gEmptyTitle: "Pulsa cualquier nodo", gEmptyDesc: "Arrastra los nodos y observa cómo se conectan distintas materias mediante las mismas bases.",
     gConnected: "Nodos conectados", gOpenMap: "Abrir en Lector →",
-    dKicker: "Registro de estudio · Local",
+    dKicker: "Perfil de estudio · Local",
     dStreak: "Racha", dAcc: "1er intento", dGain: "Claridad", dDone: "Completados",
     dBadges: "Logros", dBlockers: "Bloqueos detectados", dHistory: "Tus mapas IA",
     dEmptyBlockers: "Abre huecos para ver tus patrones.", dEmptyHist: "Analiza un texto o PDF para guardarlo.",
@@ -250,7 +250,7 @@ const UI = {
     gSearch: "Knoten suchen...", lgDomain: "Bereich", lgPrereq: "Geteilte Grundlage", lgOpen: "Thema", lgDone: "Gemeistert",
     gEmptyTitle: "Knoten anklicken", gEmptyDesc: "Ziehe Knoten herum und entdecke, wie verschiedene Fächer dieselben Grundlagen teilen.",
     gConnected: "Verbundene Knoten", gOpenMap: "Im Leser öffnen →",
-    dKicker: "Lernprotokoll · Lokal gespeichert",
+    dKicker: "Lernprofil · Lokal gespeichert",
     dStreak: "Serie", dAcc: "1. Versuch", dGain: "Klarheit", dDone: "Gemeistert",
     dBadges: "Meilensteine", dBlockers: "Erkannte Lücken", dHistory: "KI-Karten",
     dEmptyBlockers: "Öffne Lücken für Muster.", dEmptyHist: "Analysiere Text oder PDF zum Speichern.",
@@ -265,85 +265,49 @@ const UI = {
 
 const COMPARE_I18N = {
   en: {
-    kicker: "Source vs. Notes / AI",
-    title: "Spot What Your Notes Missed",
+    kicker: "Source vs. Notes / AI", title: "Spot What Your Notes Missed",
     loadSample: "Load Sample Comparison",
-    srcTitle: "Source Material (Textbook / PDF)",
-    srcPh: "Paste the original textbook or lecture passage...",
-    notesTitle: "Your Notes or AI Summary",
-    notesPh: "Paste your study notes or a ChatGPT summary...",
-    attach: "📎 Load .txt / .pdf",
-    runBtn: "Compare & Find Blind Spots →",
-    running: "Comparing...",
-    scoreLbl: "Coverage Score",
-    blindTitle: "Blind Spots (Missing)",
-    confTitle: "Oversimplified / Conflicts",
-    solidTitle: "Solidly Covered",
-    none: "None detected here.",
-    toZoomBtn: "Zoom Into Source in Read & Zoom →",
+    srcTitle: "Source Material (Textbook / PDF)", srcPh: "Paste the original textbook or lecture passage...",
+    notesTitle: "Your Notes or AI Summary", notesPh: "Paste your study notes or a ChatGPT summary...",
+    attach: "📎 Load .txt / .pdf", runBtn: "Compare & Find Blind Spots →", running: "Comparing...",
+    scoreLbl: "Coverage Score", blindTitle: "Blind Spots (Missing)", confTitle: "Oversimplified / Conflicts",
+    solidTitle: "Solidly Covered", none: "None detected here.", toZoomBtn: "Zoom Into Source in Read & Zoom →",
     errShort: "Paste both Source text (25+ chars) and Notes (15+ chars).",
     sampleSrc: "Neurons burn ATP energy to actively pump positively charged sodium ions (+1) outside the cell membrane. Because many positive charges accumulate outside while negative proteins remain inside, an electrical voltage builds across the membrane. When sodium channels suddenly open, positive ions rush back in, creating the rapid electrical spike known as an action potential.",
     sampleNotes: "Brain cells use ATP to move salt around and make electricity for signals."
   },
   pl: {
-    kicker: "Źródło vs. Notatki / AI",
-    title: "Sprawdź, czego zabrakło w Twoich notatkach",
+    kicker: "Źródło vs. Notatki / AI", title: "Sprawdź, czego zabrakło w Twoich notatkach",
     loadSample: "Załaduj gotowy przykład",
-    srcTitle: "Tekst źródłowy (Podręcznik / PDF)",
-    srcPh: "Wklej oryginalny fragment podręcznika lub wykładu...",
-    notesTitle: "Twoje notatki lub skrót z AI",
-    notesPh: "Wklej swoje notatki albo odpowiedź z ChatGPT...",
-    attach: "📎 Wgraj .txt / .pdf",
-    runBtn: "Porównaj i znajdź braki →",
-    running: "Porównuję...",
-    scoreLbl: "Pokrycie materiału",
-    blindTitle: "Braki w notatkach",
-    confTitle: "Uproszczenia / Błędy",
-    solidTitle: "Dobrze opanowane",
-    none: "Brak wykrytych problemów.",
-    toZoomBtn: "Rozwiń luki źródła w Czytniku →",
+    srcTitle: "Tekst źródłowy (Podręcznik / PDF)", srcPh: "Wklej oryginalny fragment podręcznika lub wykładu...",
+    notesTitle: "Twoje notatki lub skrót z AI", notesPh: "Wklej swoje notatki albo odpowiedź z ChatGPT...",
+    attach: "📎 Wgraj .txt / .pdf", runBtn: "Porównaj i znajdź braki →", running: "Porównuję...",
+    scoreLbl: "Pokrycie materiału", blindTitle: "Braki w notatkach", confTitle: "Uproszczenia / Błędy",
+    solidTitle: "Dobrze opanowane", none: "Brak wykrytych problemów.", toZoomBtn: "Rozwiń luki źródła w Czytniku →",
     errShort: "Wklej zarówno źródło (25+ znaków), jak i notatki (15+ znaków).",
     sampleSrc: "Komórki nerwowe zużywają energię ATP, aby aktywnie wypompowywać dodatnie jony sodu (+1) na zewnątrz błony komórkowej. Ponieważ po zewnętrznej stronie gromadzi się nadmiar ładunków dodatnich, a wewnątrz pozostają ujemne białka, na błonie powstaje napięcie elektryczne. Po otwarciu kanałów sodowych jony gwałtownie wracają do środka, tworząc impuls zwany potencjałem czynnościowym.",
     sampleNotes: "Komórki w mózgu zużywają ATP do ruszania solą i robią z tego prąd do przesyłania sygnałów."
   },
   es: {
-    kicker: "Fuente vs. Apuntes / IA",
-    title: "Descubre qué faltó en tus apuntes",
+    kicker: "Fuente vs. Apuntes / IA", title: "Descubre qué faltó en tus apuntes",
     loadSample: "Cargar ejemplo",
-    srcTitle: "Texto fuente (Libro / PDF)",
-    srcPh: "Pega el texto original...",
-    notesTitle: "Tus apuntes o resumen IA",
-    notesPh: "Pega tus apuntes o resumen...",
-    attach: "📎 Subir .txt / .pdf",
-    runBtn: "Comparar y buscar huecos →",
-    running: "Comparando...",
-    scoreLbl: "Cobertura",
-    blindTitle: "Puntos ciegos",
-    confTitle: "Conflictos / Simplificaciones",
-    solidTitle: "Bien cubierto",
-    none: "Ninguno detectado.",
-    toZoomBtn: "Abrir fuente en Lector →",
+    srcTitle: "Texto fuente (Libro / PDF)", srcPh: "Pega el texto original...",
+    notesTitle: "Tus apuntes o resumen IA", notesPh: "Pega tus apuntes o resumen...",
+    attach: "📎 Subir .txt / .pdf", runBtn: "Comparar y buscar huecos →", running: "Comparando...",
+    scoreLbl: "Cobertura", blindTitle: "Puntos ciegos", confTitle: "Conflictos / Simplificaciones",
+    solidTitle: "Bien cubierto", none: "Ninguno detectado.", toZoomBtn: "Abrir fuente en Lector →",
     errShort: "Pega tanto la fuente (25+) como tus apuntes (15+).",
     sampleSrc: "Neurons burn ATP energy to actively pump positively charged sodium ions (+1) outside the cell membrane. Because positive charges accumulate outside while negative proteins remain inside, an electrical voltage builds up. When channels open, ions rush back in creating an action potential.",
     sampleNotes: "Brain cells use ATP to move salt around and make electricity."
   },
   de: {
-    kicker: "Quelle vs. Notizen / KI",
-    title: "Finde Lücken in deinen Notizen",
+    kicker: "Quelle vs. Notizen / KI", title: "Finde Lücken in deinen Notizen",
     loadSample: "Beispiel laden",
-    srcTitle: "Quelltext (Lehrbuch / PDF)",
-    srcPh: "Originaltext einfügen...",
-    notesTitle: "Deine Notizen oder KI-Text",
-    notesPh: "Notizen oder KI-Zusammenfassung einfügen...",
-    attach: "📎 .txt / .pdf laden",
-    runBtn: "Vergleichen & Lücken finden →",
-    running: "Vergleiche...",
-    scoreLbl: "Abdeckung",
-    blindTitle: "Blinde Flecken (Fehlt)",
-    confTitle: "Konflikte / Zu simpel",
-    solidTitle: "Gut abgedeckt",
-    none: "Keine gefunden.",
-    toZoomBtn: "Quelle im Leser öffnen →",
+    srcTitle: "Quelltext (Lehrbuch / PDF)", srcPh: "Originaltext einfügen...",
+    notesTitle: "Deine Notizen oder KI-Text", notesPh: "Notizen oder KI-Zusammenfassung einfügen...",
+    attach: "📎 .txt / .pdf laden", runBtn: "Vergleichen & Lücken finden →", running: "Vergleiche...",
+    scoreLbl: "Abdeckung", blindTitle: "Blinde Flecken (Fehlt)", confTitle: "Konflikte / Zu simpel",
+    solidTitle: "Gut abgedeckt", none: "Keine gefunden.", toZoomBtn: "Quelle im Leser öffnen →",
     errShort: "Bitte sowohl Quelltext (25+) als auch Notizen (15+) einfügen.",
     sampleSrc: "Neurons burn ATP energy to actively pump positively charged sodium ions (+1) outside the cell membrane. Because positive charges accumulate outside while negative proteins remain inside, an electrical voltage builds up. When channels open, ions rush back in creating an action potential.",
     sampleNotes: "Brain cells use ATP to move salt around and make electricity."
@@ -648,7 +612,7 @@ function renderInspector(node, nodes, edges) {
   const t = UI[lang] || UI.en;
   const panel = document.getElementById("graph-inspector");
   if (!node) {
-    panel.innerHTML = `<span class="kicker teal">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="ledger-sub" style="margin-top:8px;">${nodes.length} nodes · ${edges.length} links</div>`;
+    panel.innerHTML = `<span class="kicker sec">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="prog-sub" style="margin-top:8px;">${nodes.length} nodes · ${edges.length} links</div>`;
     return;
   }
   const neighborIds = new Set();
@@ -658,7 +622,7 @@ function renderInspector(node, nodes, edges) {
   });
   const neighbors = Array.from(neighborIds).map(id => nodes.find(n => n.id === id)).filter(Boolean);
   const kindTag = node.kind === "domain" ? t.lgDomain : node.kind === "prereq" ? t.lgPrereq : (node.status === "done" ? t.lgDone : t.lgOpen);
-  const kClass = node.kind === "prereq" ? "teal" : node.status === "done" ? "ok" : (node.kind === "domain" ? "ink" : "");
+  const kClass = node.kind === "prereq" ? "sec" : node.status === "done" ? "ok" : (node.kind === "domain" ? "ink" : "");
   const canOpen = !!(node.docId || node.histId);
 
   panel.innerHTML = `
@@ -704,7 +668,7 @@ function renderCompareView() {
     resultsHtml = `
       <div class="coverage-banner">
         <div>
-          <span class="kicker teal">${esc(c.scoreLbl)}</span>
+          <span class="kicker sec">${esc(c.scoreLbl)}</span>
           <div class="coverage-score">${Number(r.coverage_score || 0)}%</div>
         </div>
         <p style="flex:1;margin:0;min-width:220px;font-size:0.95rem;">${esc(r.summary || "")}</p>
@@ -716,7 +680,7 @@ function renderCompareView() {
           ${(r.blind_spots || []).length ? r.blind_spots.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.why_it_matters)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}
         </div>
         <div class="cmp-col conflict">
-          <span class="kicker teal">${esc(c.confTitle)}</span>
+          <span class="kicker sec">${esc(c.confTitle)}</span>
           ${(r.conflicts || []).length ? r.conflicts.map(x => `<div class="cmp-item"><strong>${esc(x.claim)}</strong><span>${esc(x.correction)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}
         </div>
         <div class="cmp-col solid">
@@ -729,7 +693,7 @@ function renderCompareView() {
   root.innerHTML = `
     <div class="compare-header">
       <div>
-        <span class="kicker teal">${esc(c.kicker)}</span>
+        <span class="kicker sec">${esc(c.kicker)}</span>
         <h2>${esc(c.title)}</h2>
       </div>
       <button id="cmp-sample-btn" class="top-btn">${esc(c.loadSample)}</button>
@@ -818,7 +782,7 @@ function renderCompareView() {
   };
 }
 
-// ---------------- CLEAN EDITORIAL PROGRESS LEDGER ---------------- //
+// ---------------- CLEAN VISUAL PROGRESS VIEW (SVG RING + STRUCTURED CARDS) ---------------- //
 function renderProgressView() {
   const t = UI[lang] || UI.en;
   const info = getLevelInfo(profile.xp);
@@ -827,42 +791,64 @@ function renderProgressView() {
   const avgGain = avgNum !== null ? `${avgNum >= 0 ? "+" : ""}${avgNum.toFixed(1)}` : "—";
   const nextText = info.nextMin ? `${profile.xp} / ${info.nextMin} XP` : `${profile.xp} XP (MAX)`;
   const blockers = Object.entries(profile.blockers).sort((a, b) => b[1] - a[1]);
+  const maxBlk = blockers.length ? blockers[0][1] : 1;
+
+  const circ = 201.06;
+  const dashOff = (circ * (1 - info.pct / 100)).toFixed(1);
 
   document.getElementById("progress-dashboard").innerHTML = `
-    <div class="ledger-head">
-      <div>
-        <span class="kicker teal">${esc(t.dKicker)}</span>
-        <h1>Level ${info.lvl} · ${esc(info.name)}</h1>
-        <div class="ledger-sub">${esc(nextText)} · ${profile.badges.length}/${BADGE_DEFS.length} ${esc(t.dBadges.toLowerCase())}</div>
-        <div class="xp-line"><div class="xp-fill" style="width:${info.pct}%"></div></div>
+    <div class="prog-hero">
+      <div class="prog-top">
+        <div class="prog-identity">
+          <div class="ring-box">
+            <svg viewBox="0 0 78 78">
+              <circle cx="39" cy="39" r="32" fill="none" stroke="var(--panel)" stroke-width="6"/>
+              <circle cx="39" cy="39" r="32" fill="none" stroke="var(--burg)" stroke-width="6" stroke-linecap="round"
+                stroke-dasharray="${circ}" stroke-dashoffset="${dashOff}"/>
+            </svg>
+            <div class="ring-center">${info.lvl}</div>
+          </div>
+          <div>
+            <span class="kicker sec">${esc(t.dKicker)}</span>
+            <div class="prog-title">${esc(info.name)}</div>
+            <div class="prog-sub">${esc(nextText)} · ${profile.badges.length}/${BADGE_DEFS.length} ${esc(t.dBadges.toLowerCase())}</div>
+          </div>
+        </div>
+        <div class="dash-actions">
+          <button id="copy-eval-btn" class="top-btn active">${esc(t.dCopyEval)}</button>
+          <button id="export-prof-btn" class="top-btn">${esc(t.dExport)}</button>
+          <label class="top-btn" style="cursor:pointer;">${esc(t.dImport)}<input id="import-prof-input" type="file" accept=".json,application/json" hidden /></label>
+          <button id="reset-prof-btn" class="top-btn" style="color:var(--burg);">${esc(t.dReset)}</button>
+        </div>
       </div>
-      <div class="dash-actions">
-        <button id="copy-eval-btn" class="top-btn active">${esc(t.dCopyEval)}</button>
-        <button id="export-prof-btn" class="top-btn">${esc(t.dExport)}</button>
-        <label class="top-btn" style="cursor:pointer;">${esc(t.dImport)}<input id="import-prof-input" type="file" accept=".json,application/json" hidden /></label>
-        <button id="reset-prof-btn" class="top-btn" style="color:var(--burg);">${esc(t.dReset)}</button>
+
+      <div class="prog-metrics">
+        <div class="prog-tile"><span>${esc(t.dStreak)}</span><strong>${profile.streak || 0}d</strong></div>
+        <div class="prog-tile"><span>${esc(t.dAcc)}</span><strong>${acc}</strong></div>
+        <div class="prog-tile"><span>${esc(t.dGain)}</span><strong>${avgGain}</strong></div>
+        <div class="prog-tile"><span>${esc(t.dDone)}</span><strong>${profile.completedDocs.length}</strong></div>
       </div>
     </div>
 
-    <div class="ledger-stats">
-      <div class="ledger-stat"><span>${esc(t.dStreak)}</span><strong>${profile.streak || 0}d</strong></div>
-      <div class="ledger-stat"><span>${esc(t.dAcc)}</span><strong>${acc}</strong></div>
-      <div class="ledger-stat"><span>${esc(t.dGain)}</span><strong>${avgGain}</strong></div>
-      <div class="ledger-stat"><span>${esc(t.dDone)}</span><strong>${profile.completedDocs.length}</strong></div>
-    </div>
-
-    <div class="ledger-cols">
-      <div>
-        <div class="ledger-sec">
+    <div class="prog-grid">
+      <div class="prog-stack">
+        <div class="side-card">
           <span class="kicker">${esc(t.dBlockers)}</span>
           <h3>${esc(t.dBlockers)}</h3>
           ${blockers.length
-            ? blockers.map(([name, cnt]) => `<div class="hist-item"><button class="hist-btn" data-open-graph-q="${esc(name)}">${esc(name)}</button><span class="count-tag">×${cnt}</span></div>`).join("")
+            ? blockers.slice(0, 6).map(([name, cnt]) => `
+              <div class="blocker-row">
+                <div class="blocker-top">
+                  <button class="hist-btn" data-open-graph-q="${esc(name)}">${esc(name)}</button>
+                  <span class="count-tag">×${cnt}</span>
+                </div>
+                <div class="blocker-bar"><div class="blocker-fill" style="width:${Math.round((cnt / maxBlk) * 100)}%"></div></div>
+              </div>`).join("")
             : `<p class="side-muted">${esc(t.dEmptyBlockers)}</p>`}
         </div>
 
-        <div class="ledger-sec">
-          <span class="kicker teal">${esc(t.dHistory)}</span>
+        <div class="side-card">
+          <span class="kicker sec">${esc(t.dHistory)}</span>
           <h3>${esc(t.dHistory)}</h3>
           ${profile.history.length
             ? profile.history.map((h, i) => `<div class="hist-item"><button class="hist-btn" data-dhist="${i}">${esc(h.title)} ${profile.completedDocs.includes(h.id) ? '<span class="tab-check">✓</span>' : ""}</button><button class="hist-del" data-ddel="${esc(h.id)}">×</button></div>`).join("")
@@ -870,14 +856,14 @@ function renderProgressView() {
         </div>
       </div>
 
-      <div class="ledger-sec">
+      <div class="side-card">
         <span class="kicker ok">${esc(t.dBadges)}</span>
         <h3>${profile.badges.length} / ${BADGE_DEFS.length}</h3>
-        ${BADGE_DEFS.map(b => {
+        <div class="badge-grid">${BADGE_DEFS.map(b => {
           const earned = profile.badges.includes(b.id);
           const [bn, bd] = b[lang] || b.en;
-          return `<div class="milestone-row ${earned ? "earned" : ""}"><div><strong>${b.icon} ${esc(bn)}</strong><small>${esc(bd)}</small></div><span class="milestone-mark">${earned ? "✓" : "—"}</span></div>`;
-        }).join("")}
+          return `<div class="badge-tile ${earned ? "earned" : ""}"><div class="badge-medallion">${b.icon}</div><div><strong>${esc(bn)}</strong><span>${esc(bd)}</span></div></div>`;
+        }).join("")}</div>
       </div>
     </div>
   `;
@@ -980,7 +966,7 @@ function renderPdfPicker() {
   });
 }
 
-// ---------------- STAGE DIAGRAMS ---------------- //
+// ---------------- STAGE DIAGRAMS (ZERO BLUE) ---------------- //
 function getStage(id, openCount, deepCount, totalGaps, lang, isCustom, curData) {
   if (isCustom) {
     const fallbackNodes = {
@@ -1008,19 +994,19 @@ function getStage(id, openCount, deepCount, totalGaps, lang, isCustom, curData) 
     const leftL = lang === "pl" ? "ŚRODEK (−)" : lang === "es" ? "INTERIOR (−)" : lang === "de" ? "INNEN (−)" : "INSIDE (−)";
     const vTxt = unlocked ? (lang === "pl" ? "NAPIĘCIE!" : lang === "es" ? "¡VOLTAJE!" : lang === "de" ? "SPANNUNG!" : "VOLTAGE!") : (open ? "+ / −" : "ATP → ?");
     return {
-      html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="242" y="14" width="16" height="92" rx="4" fill="var(--teal)"/><text x="115" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? leftL : "CELL"}</text><text x="385" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? rightL : "OUT"}</text><g fill="${open ? "var(--burg)" : "var(--teal)"}"><circle cx="${open ? 320 : 120}" cy="62" r="14"/><text x="${open ? 320 : 120}" y="66" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="${open ? 368 : 165}" cy="80" r="14"/><text x="${open ? 368 : 165}" y="84" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="${open ? 415 : 85}" cy="58" r="14"/><text x="${open ? 415 : 85}" y="62" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text></g>${open ? `<text x="115" y="75" font-size="22" font-weight="800" fill="var(--teal)" text-anchor="middle">−  −  −</text>` : ""}<rect x="206" y="45" width="88" height="28" rx="7" fill="${unlocked ? "var(--ok)" : "var(--card)"}" stroke="${unlocked ? "var(--ok)" : "var(--ink)"}" stroke-width="1.8"/><text x="250" y="63" font-size="11" font-family="IBM Plex Mono" font-weight="600" fill="${unlocked ? "#fff" : "var(--ink)"}" text-anchor="middle">${vTxt}</text></svg>`,
+      html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="242" y="14" width="16" height="92" rx="4" fill="var(--sec)"/><text x="115" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? leftL : "CELL"}</text><text x="385" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? rightL : "OUT"}</text><g fill="${open ? "var(--burg)" : "var(--ink)"}"><circle cx="${open ? 320 : 120}" cy="62" r="14"/><text x="${open ? 320 : 120}" y="66" font-size="13" fill="${open ? "#fff" : "var(--bg)"}" font-weight="700" text-anchor="middle">+</text><circle cx="${open ? 368 : 165}" cy="80" r="14"/><text x="${open ? 368 : 165}" y="84" font-size="13" fill="${open ? "#fff" : "var(--bg)"}" font-weight="700" text-anchor="middle">+</text><circle cx="${open ? 415 : 85}" cy="58" r="14"/><text x="${open ? 415 : 85}" y="62" font-size="13" fill="${open ? "#fff" : "var(--bg)"}" font-weight="700" text-anchor="middle">+</text></g>${open ? `<text x="115" y="75" font-size="22" font-weight="800" fill="var(--sec)" text-anchor="middle">−  −  −</text>` : ""}<rect x="206" y="45" width="88" height="28" rx="7" fill="${unlocked ? "var(--ok)" : "var(--card)"}" stroke="${unlocked ? "var(--ok)" : "var(--ink)"}" stroke-width="1.8"/><text x="250" y="63" font-size="11" font-family="IBM Plex Mono" font-weight="600" fill="${unlocked ? "#fff" : "var(--ink)"}" text-anchor="middle">${vTxt}</text></svg>`,
       cap: open ? (lang === "pl" ? "Rozdzielone jony (+) i (−) tworzą różnicę napięć" : "Separated (+) and (−) ions build voltage") : (lang === "pl" ? "Kliknij bordowy pasek niżej, żeby wypompować jony!" : "Click the burgundy bar below to pump the ions!")
     };
   }
   if (id === "eco") {
     const h1 = open ? 76 : 36, h2 = open ? 28 : 66, h3 = unlocked ? 26 : (open ? 48 : 74);
     return {
-      html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="82" y="${94 - h1}" width="72" height="${h1}" rx="6" fill="var(--burg)"/><rect x="214" y="${94 - h2}" width="72" height="${h2}" rx="6" fill="var(--teal)"/><rect x="346" y="${94 - h3}" width="72" height="${h3}" rx="6" fill="${unlocked ? "var(--ok)" : "var(--muted)"}"/><text x="118" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"STOPY ↑":lang==="es"?"TASAS ↑":lang==="de"?"ZINSEN ↑":"RATES ↑"}</text><text x="250" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"ZAKUPY":lang==="es"?"GASTO":lang==="de"?"KONSUM":"SPENDING"}</text><text x="382" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"INFLACJA":lang==="es"?"INFLACIÓN":lang==="de"?"INFLATION":"INFLATION"}</text><text x="184" y="64" font-size="18" fill="var(--burg)" text-anchor="middle">→</text><text x="316" y="64" font-size="18" fill="var(--teal)" text-anchor="middle">→</text></svg>`,
+      html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="82" y="${94 - h1}" width="72" height="${h1}" rx="6" fill="var(--burg)"/><rect x="214" y="${94 - h2}" width="72" height="${h2}" rx="6" fill="var(--ink)"/><rect x="346" y="${94 - h3}" width="72" height="${h3}" rx="6" fill="${unlocked ? "var(--ok)" : "var(--muted)"}"/><text x="118" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"STOPY ↑":lang==="es"?"TASAS ↑":lang==="de"?"ZINSEN ↑":"RATES ↑"}</text><text x="250" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"ZAKUPY":lang==="es"?"GASTO":lang==="de"?"KONSUM":"SPENDING"}</text><text x="382" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"INFLACJA":lang==="es"?"INFLACIÓN":lang==="de"?"INFLATION":"INFLATION"}</text><text x="184" y="64" font-size="18" fill="var(--burg)" text-anchor="middle">→</text><text x="316" y="64" font-size="18" fill="var(--ink)" text-anchor="middle">→</text></svg>`,
       cap: unlocked ? (lang === "pl" ? "Wyższe stopy → mniejszy popyt → wolniejsze ceny" : "Higher rates → lower spending → cooler inflation") : (lang === "pl" ? "Otwórz lukę, żeby zobaczyć jak przesuwają się słupki" : "Open the gap to watch the chain move")
     };
   }
   return {
-    html: `<svg viewBox="0 0 500 116" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="96" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>${!open ? `<text x="250" y="56" font-size="28" font-family="IBM Plex Mono" font-weight="600" fill="var(--ink)" letter-spacing="6" text-anchor="middle">strawberry</text><text x="250" y="84" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzisz to słowo TY (10 liter)":"How YOU see it (10 letters)"}</text>` : `<rect x="46" y="28" width="118" height="44" rx="10" fill="var(--burg)"/><rect x="178" y="28" width="102" height="44" rx="10" fill="var(--teal)"/><rect x="294" y="28" width="160" height="44" rx="10" fill="${unlocked ? "var(--ok)" : "var(--ink)"}"/><text x="105" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"str" #496</text><text x="229" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"aw" #675</text><text x="374" y="55" font-size="16" font-family="IBM Plex Mono" font-weight="600" fill="var(--bg)" text-anchor="middle">"berry" #19772</text><text x="250" y="92" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzi to AI (3 sklejone liczby ID!)":"How AI sees it (3 numeric chunk IDs!)"}</text>`}</svg>`,
+    html: `<svg viewBox="0 0 500 116" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="96" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>${!open ? `<text x="250" y="56" font-size="28" font-family="IBM Plex Mono" font-weight="600" fill="var(--ink)" letter-spacing="6" text-anchor="middle">strawberry</text><text x="250" y="84" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzisz to słowo TY (10 liter)":"How YOU see it (10 letters)"}</text>` : `<rect x="46" y="28" width="118" height="44" rx="10" fill="var(--burg)"/><rect x="178" y="28" width="102" height="44" rx="10" fill="var(--ink)"/><rect x="294" y="28" width="160" height="44" rx="10" fill="${unlocked ? "var(--ok)" : "var(--sec)"}"/><text x="105" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"str" #496</text><text x="229" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="var(--bg)" text-anchor="middle">"aw" #675</text><text x="374" y="55" font-size="16" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"berry" #19772</text><text x="250" y="92" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzi to AI (3 sklejone liczby ID!)":"How AI sees it (3 numeric chunk IDs!)"}</text>`}</svg>`,
     cap: open ? (lang === "pl" ? "AI nie dostaje osobnych liter — dostaje 3 kody" : "AI doesn't get 10 letters — only 3 IDs") : (lang === "pl" ? "Rozwiń lukę, żeby zobaczyć co widzi AI" : "Zoom in to see how AI actually slices this word")
   };
 }
@@ -1173,7 +1159,7 @@ function render() {
     const deltaText = (st.beforeRating && st.afterRating) ? ` (${st.beforeRating}/5 → ${st.afterRating}/5)` : "";
     clarityHtml = `<div class="clarity-bar done"><span>${esc(t.afterClarity)}${st.afterRating ? ` <strong>${esc(t.claritySaved)} ${deltaText}</strong>` : ""}</span><div class="rating-btns">${[1,2,3,4,5].map(n => `<button class="rate-btn ${st.afterRating===n?"active":""}" data-arate="${n}">${n}</button>`).join("")}</div></div>`;
     if (st.afterRating && st.afterRating <= 3) {
-      clarityHtml += `<div class="followup-box"><span class="kicker teal">${esc(t.followupTitle)}</span><div class="followup-row"><input id="followup-input" class="text-input" type="text" placeholder="${esc(t.followupPh)}" value="${esc(st.followupQ)}" /><button id="followup-btn" class="btn-burg" style="white-space:nowrap;" ${st.followupLoading ? "disabled" : ""}>${esc(st.followupLoading ? t.followupLoading : t.followupBtn)}</button></div>${st.followupA ? `<div class="followup-ans">${esc(st.followupA)}</div>` : ""}</div>`;
+      clarityHtml += `<div class="followup-box"><span class="kicker sec">${esc(t.followupTitle)}</span><div class="followup-row"><input id="followup-input" class="text-input" type="text" placeholder="${esc(t.followupPh)}" value="${esc(st.followupQ)}" /><button id="followup-btn" class="btn-burg" style="white-space:nowrap;" ${st.followupLoading ? "disabled" : ""}>${esc(st.followupLoading ? t.followupLoading : t.followupBtn)}</button></div>${st.followupA ? `<div class="followup-ans">${esc(st.followupA)}</div>` : ""}</div>`;
     }
   }
 
@@ -1203,7 +1189,7 @@ function render() {
               <div class="simplify-row">
                 ${!simpText
                   ? `<button type="button" class="link-btn" data-simplify="${g.idx}" ${simpLoading ? "disabled" : ""}>${esc(simpLoading ? t.simplifyLoading : t.simplifyBtn)}</button>`
-                  : `<div class="simplify-box"><span class="kicker teal">${esc(t.simplifyTag)}</span><p style="margin:0;">${esc(simpText)}</p></div>`}
+                  : `<div class="simplify-box"><span class="kicker sec">${esc(t.simplifyTag)}</span><p style="margin:0;">${esc(simpText)}</p></div>`}
               </div>
               <div class="check">
                 <strong>${esc(t.check)}</strong> ${esc(g.check_question)}
@@ -1225,7 +1211,7 @@ function render() {
   const needsRemap = isCustom && currentData._lang && currentData._lang !== lang && currentSourceText;
   document.getElementById("main-card").innerHTML = `
     <div class="tag-row">
-      <span class="kicker ${isCustom ? "teal" : ""}">${esc(isCustom ? t.kickerAI : t.kickerSample)}</span>
+      <span class="kicker ${isCustom ? "sec" : ""}">${esc(isCustom ? t.kickerAI : t.kickerSample)}</span>
       <div class="tag-actions">
         ${needsRemap ? `<button id="remap-lang-btn" class="link-btn">${esc(t.remapBtn)}</button>` : ""}
         <div class="view-switch">
@@ -1249,15 +1235,15 @@ function render() {
         <div class="pdot ${anyDeep ? "done" : ""}"></div>
         <div class="pdot ${trPassed ? "done" : ""}"></div>
       </div>
-      <span class="kicker ${anyDeep ? "ok" : (anyOpen ? "teal" : "ink")}">${esc(t.radar)}</span>
+      <span class="kicker ${anyDeep ? "ok" : (anyOpen ? "sec" : "ink")}">${esc(t.radar)}</span>
       <h3>${esc(primaryGap ? primaryGap.root_cause : t.waitTitle)}</h3>
       <p class="side-muted">${esc(primaryGap ? primaryGap.root_tip : t.waitDesc)}</p>
-      ${primaryGap && !st.brief ? `<button class="teal-outline-btn" id="open-brief" ${st.briefLoading ? "disabled" : ""}>${esc(st.briefLoading ? t.briefLoading : t.briefBtn)}</button>` : ""}
-      ${st.brief ? `<div class="brief-box"><span class="kicker teal">${esc(t.briefTag)}</span><p><strong>${esc(t.analogy)}:</strong> ${esc(st.brief.analogy)}</p><p><strong>${esc(t.rule)}:</strong> ${esc(st.brief.core_rule || st.brief.rule)}</p><p><strong>${esc(t.example)}:</strong> ${esc(st.brief.mini_example || st.brief.example)}</p></div>` : ""}
+      ${primaryGap && !st.brief ? `<button class="sec-outline-btn" id="open-brief" ${st.briefLoading ? "disabled" : ""}>${esc(st.briefLoading ? t.briefLoading : t.briefBtn)}</button>` : ""}
+      ${st.brief ? `<div class="brief-box"><span class="kicker sec">${esc(t.briefTag)}</span><p><strong>${esc(t.analogy)}:</strong> ${esc(st.brief.analogy)}</p><p><strong>${esc(t.rule)}:</strong> ${esc(st.brief.core_rule || st.brief.rule)}</p><p><strong>${esc(t.example)}:</strong> ${esc(st.brief.mini_example || st.brief.example)}</p></div>` : ""}
     </div>
 
     <div id="transfer-card" class="side-card ${anyDeep && tc ? "" : "locked"} ${justUnlockedTransfer ? "transfer-pulse" : ""}">
-      <span class="kicker teal">${esc(t.trTag)}</span>
+      <span class="kicker sec">${esc(t.trTag)}</span>
       ${!(anyDeep && tc) ? `<p class="side-muted" style="margin:6px 0 0">${esc(t.trLock)}</p>` : `
         <h3>${esc(t.trTitle)}</h3>
         <p class="side-muted">${esc(tc.question)}</p>

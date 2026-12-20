@@ -1,4 +1,4 @@
-// Interactive force-directed Knowledge Graph on HiDPI Canvas (spacious, non-overlapping)
+// Interactive force-directed Knowledge Graph on HiDPI Canvas (spacious, zero blue)
 
 export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFilter }) {
   wrapEl.innerHTML = "";
@@ -18,7 +18,6 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
   let camY = 0;
   let zoom = 0.85;
 
-  // Spread nodes cleanly in wide concentric rings
   const simNodes = nodes.map((n, i) => {
     const angle = (i / Math.max(nodes.length, 1)) * Math.PI * 2;
     const radius = n.kind === "domain" ? 190 : n.kind === "prereq" ? 290 : 390;
@@ -56,7 +55,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     const springLen = 175;
     const springK = 0.028;
     const centerK = 0.0022;
-    const minDist = 88; // prevents label & node pile-ups
+    const minDist = 88;
 
     for (let i = 0; i < simNodes.length; i++) {
       const a = simNodes[i];
@@ -69,9 +68,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
         const dist = Math.sqrt(d2);
 
         let f = (repulsion / d2) * Math.max(alpha, 0.28);
-        if (dist < minDist) {
-          f += (minDist - dist) * 0.45;
-        }
+        if (dist < minDist) f += (minDist - dist) * 0.45;
         const fx = (dx / dist) * f;
         const fy = (dy / dist) * f;
         if (a !== dragged) { a.vx -= fx; a.vy -= fy; }
@@ -100,7 +97,6 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     }
   }
 
-  // Pre-warm layout 110 steps so graph opens already cleanly separated
   for (let step = 0; step < 110; step++) tickPhysics();
   alpha = 0.25;
 
@@ -143,7 +139,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       muted: cs.getPropertyValue("--muted").trim() || "#66575c",
       line: cs.getPropertyValue("--line").trim() || "#d6cbc2",
       burg: cs.getPropertyValue("--burg").trim() || "#741529",
-      teal: cs.getPropertyValue("--teal").trim() || "#175b61",
+      sec: cs.getPropertyValue("--sec").trim() || "#4a3b40",
       ok: cs.getPropertyValue("--ok").trim() || "#1b6b4c",
       body: cs.getPropertyValue("--body").trim() || "sans-serif"
     };
@@ -151,19 +147,15 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
 
   function worldPos(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
-    const sx = clientX - rect.left;
-    const sy = clientY - rect.top;
     return {
-      x: (sx - width / 2) / zoom - camX,
-      y: (sy - height / 2) / zoom - camY
+      x: (clientX - rect.left - width / 2) / zoom - camX,
+      y: (clientY - rect.top - height / 2) / zoom - camY
     };
   }
 
   function isVisible(n) {
     const { type, query } = getFilter();
-    if (query && !n.label.toLowerCase().includes(query) && !(n.domain || "").toLowerCase().includes(query)) {
-      return false;
-    }
+    if (query && !n.label.toLowerCase().includes(query) && !(n.domain || "").toLowerCase().includes(query)) return false;
     if (type === "topics") return n.kind === "topic";
     if (type === "prereqs") return n.kind === "prereq";
     if (type === "mastered") return n.status === "done";
@@ -181,8 +173,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       const n = simNodes[i];
       if (!isVisible(n)) continue;
       const r = nodeRadius(n) + 8;
-      const dx = wx - n.x;
-      const dy = wy - n.y;
+      const dx = wx - n.x, dy = wy - n.y;
       if (dx * dx + dy * dy <= r * r) return n;
     }
     return null;
@@ -221,21 +212,19 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     }
 
     for (const e of simEdges) {
-      const aVis = isVisible(e.source);
-      const bVis = isVisible(e.target);
+      const aVis = isVisible(e.source), bVis = isVisible(e.target);
       if (!aVis && !bVis) continue;
       const isHot = activeId && (e.source.id === activeId || e.target.id === activeId);
       ctx.beginPath();
       ctx.moveTo(e.source.x, e.source.y);
       ctx.lineTo(e.target.x, e.target.y);
-      ctx.strokeStyle = isHot ? pal.teal : pal.line;
+      ctx.strokeStyle = isHot ? pal.burg : pal.line;
       ctx.lineWidth = isHot ? 2.2 / Math.sqrt(zoom) : 1.15 / Math.sqrt(zoom);
-      ctx.globalAlpha = activeId ? (isHot ? 0.95 : 0.14) : (aVis && bVis ? 0.65 : 0.15);
+      ctx.globalAlpha = activeId ? (isHot ? 0.92 : 0.14) : (aVis && bVis ? 0.65 : 0.15);
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
 
-    // Nodes
     for (const n of simNodes) {
       const vis = isVisible(n);
       const dimmed = !vis || (activeId && !connected.has(n.id));
@@ -247,7 +236,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       if (isSel) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, r + 6, 0, Math.PI * 2);
-        ctx.fillStyle = n.kind === "prereq" ? pal.teal : n.status === "done" ? pal.ok : pal.burg;
+        ctx.fillStyle = n.kind === "prereq" ? pal.sec : n.status === "done" ? pal.ok : pal.burg;
         ctx.globalAlpha = 0.22;
         ctx.fill();
         ctx.globalAlpha = dimmed ? 0.16 : 1;
@@ -264,27 +253,25 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
         ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       }
 
-      ctx.fillStyle = n.kind === "domain" ? pal.ink : n.kind === "prereq" ? pal.teal : n.status === "done" ? pal.ok : pal.burg;
+      ctx.fillStyle = n.kind === "domain" ? pal.ink : n.kind === "prereq" ? pal.sec : n.status === "done" ? pal.ok : pal.burg;
       ctx.strokeStyle = pal.bg;
       ctx.lineWidth = 2;
       ctx.fill();
       ctx.stroke();
     }
 
-    // Labels drawn on top with subtle backdrop pill for clean readability
     for (const n of simNodes) {
       const vis = isVisible(n);
       const dimmed = !vis || (activeId && !connected.has(n.id));
       if (dimmed && !vis) continue;
       const r = nodeRadius(n);
-      ctx.globalAlpha = dimmed ? 0.16 : 1;
       ctx.font = n.kind === "domain" ? `700 12px ${pal.body}` : `600 10.5px ${pal.body}`;
       const label = n.label.length > 24 ? n.label.slice(0, 23) + "…" : n.label;
       const tw = ctx.measureText(label).width + 10;
       const ly = n.y + r + 5;
 
       ctx.fillStyle = pal.bg;
-      ctx.globalAlpha = dimmed ? 0.12 : 0.86;
+      ctx.globalAlpha = dimmed ? 0.12 : 0.88;
       ctx.beginPath();
       ctx.roundRect(n.x - tw / 2, ly - 1, tw, 16, 4);
       ctx.fill();
@@ -292,7 +279,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       ctx.globalAlpha = dimmed ? 0.18 : 1;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      ctx.fillStyle = n.kind === "domain" ? pal.ink : n.kind === "prereq" ? pal.teal : pal.ink;
+      ctx.fillStyle = n.kind === "prereq" ? pal.muted : pal.ink;
       ctx.fillText(label, n.x, ly + 1);
     }
 
@@ -311,43 +298,22 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     const wp = worldPos(pt.clientX, pt.clientY);
     const hit = hitTest(wp.x, wp.y);
     pointerMoved = false;
-    if (hit) {
-      dragged = hit;
-      alpha = Math.max(alpha, 0.35);
-      canvas.style.cursor = "grabbing";
-    } else {
-      panning = true;
-      panStartX = pt.clientX;
-      panStartY = pt.clientY;
-      camStartX = camX;
-      camStartY = camY;
-      canvas.style.cursor = "grabbing";
-    }
+    if (hit) { dragged = hit; alpha = Math.max(alpha, 0.35); canvas.style.cursor = "grabbing"; }
+    else { panning = true; panStartX = pt.clientX; panStartY = pt.clientY; camStartX = camX; camStartY = camY; canvas.style.cursor = "grabbing"; }
   }
-
   function onMove(e) {
     const pt = e.touches ? e.touches[0] : e;
-    if (dragged) {
-      const wp = worldPos(pt.clientX, pt.clientY);
-      dragged.x = wp.x;
-      dragged.y = wp.y;
-      pointerMoved = true;
-      return;
-    }
+    if (dragged) { const wp = worldPos(pt.clientX, pt.clientY); dragged.x = wp.x; dragged.y = wp.y; pointerMoved = true; return; }
     if (panning) {
-      const dx = (pt.clientX - panStartX) / zoom;
-      const dy = (pt.clientY - panStartY) / zoom;
+      const dx = (pt.clientX - panStartX) / zoom, dy = (pt.clientY - panStartY) / zoom;
       if (Math.abs(dx) > 3 || Math.abs(dy) > 3) pointerMoved = true;
-      camX = camStartX + dx;
-      camY = camStartY + dy;
-      return;
+      camX = camStartX + dx; camY = camStartY + dy; return;
     }
     const wp = worldPos(pt.clientX, pt.clientY);
     const hit = hitTest(wp.x, wp.y);
     hoveredId = hit ? hit.id : null;
     canvas.style.cursor = hit ? "pointer" : "grab";
   }
-
   function onUp(e) {
     const pt = e.changedTouches ? e.changedTouches[0] : e;
     if (!pointerMoved) {
@@ -356,15 +322,12 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       selectedId = hit ? hit.id : null;
       onSelectNode(hit || null);
     }
-    dragged = null;
-    panning = false;
+    dragged = null; panning = false;
     canvas.style.cursor = hoveredId ? "pointer" : "grab";
   }
-
   function onWheel(e) {
     e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    zoom = Math.max(0.38, Math.min(2.4, zoom * factor));
+    zoom = Math.max(0.38, Math.min(2.4, zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
   }
 
   canvas.addEventListener("mousedown", onDown);
@@ -377,21 +340,11 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
 
   return {
     focusNode(id) {
-      const target = nodeMap.get(id);
-      if (!target) return;
-      selectedId = target.id;
-      camX = -target.x;
-      camY = -target.y;
-      zoom = 1.15;
-      onSelectNode(target);
+      const target = nodeMap.get(id); if (!target) return;
+      selectedId = target.id; camX = -target.x; camY = -target.y; zoom = 1.15; onSelectNode(target);
     },
-    resetView() {
-      autoFit();
-      alpha = 0.35;
-    },
-    zoomBy(f) {
-      zoom = Math.max(0.38, Math.min(2.4, zoom * f));
-    },
+    resetView() { autoFit(); alpha = 0.35; },
+    zoomBy(f) { zoom = Math.max(0.38, Math.min(2.4, zoom * f)); },
     destroy() {
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();

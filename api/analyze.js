@@ -58,7 +58,7 @@ Return ONLY valid JSON matching this exact structure:
 
 STRICT QUANTITY & ACCURACY RULES:
 - Select ${targets.minS} to ${targets.maxS} key sequential sentences spanning the ENTIRE input passage (beginning, middle, end).
-- Copy every string in "sentences" EXACTLY character-for-character from INPUT TEXT. Do NOT translate, paraphrase, fix, or invent words (never merge languages!).
+- Copy every string in "sentences" EXACTLY character-for-character from INPUT TEXT. Do NOT translate, paraphrase, fix, or invent words.
 - Create ${targets.minG} to ${targets.maxG} DISTINCT gaps spread across different sentence transitions ("after_sentence" is 0-based index, max value = sentences.length - 1).
 - Extract ${targets.minJ} to ${targets.maxJ} exact terms/phrases present inside "sentences" for "jargon".
 - Provide ${targets.nodes - 1} to ${targets.nodes} short labels (1-2 concise words, max 22 characters each) in "flow_nodes" representing the causal chain of this specific text.
@@ -90,6 +90,24 @@ A student read the explanation and still has one specific question. Answer ONLY 
 Return ONLY valid JSON:
 {
   "answer": "Clear direct answer with a concrete everyday example."
+}
+`;
+
+const COMPARE_PROMPT = `
+Compare a SOURCE text (textbook/lecture) against a STUDENT/AI text (notes or AI summary).
+Identify:
+1) solid: concepts covered accurately in the notes (1 to 3 items),
+2) blind_spots: important causal steps or facts in SOURCE that are missing or too vague in NOTES (1 to 4 items),
+3) conflicts: oversimplifications, skipped caveats, or factual errors in NOTES compared to SOURCE (0 to 3 items).
+Also output a coverage_score (0 to 100 integer) and a 1-2 sentence verdict summary.
+
+Return ONLY valid JSON:
+{
+  "coverage_score": 65,
+  "summary": "Short 1-2 sentence assessment.",
+  "solid": [{ "concept": "Short name", "note": "What was captured well" }],
+  "blind_spots": [{ "concept": "Missing concept", "why_it_matters": "Why skipping this hurts understanding" }],
+  "conflicts": [{ "claim": "Flawed/vague claim in notes", "correction": "What the source actually says" }]
 }
 `;
 
@@ -142,6 +160,16 @@ module.exports = async (req, res) => {
       const context = String(body.context || "").slice(0, 1200);
       if (question.length < 3) return res.status(400).json({ ok: false, error: "Please type a short question." });
       userPrompt = `${FOLLOWUP_PROMPT}\n\nLesson context: ${context}\n\nStudent's follow-up question: ${question}\n\nCRITICAL: Write "answer" strictly in ${targetLang}.`;
+    } else if (mode === "compare") {
+      const sourceText = String(body.sourceText || "").trim();
+      const notesText = String(body.notesText || "").trim();
+      if (sourceText.length < 25 || notesText.length < 15) {
+        return res.status(400).json({ ok: false, error: "Provide both Source text (25+ chars) and Notes (15+ chars)." });
+      }
+      if (sourceText.length > 3500 || notesText.length > 2500) {
+        return res.status(400).json({ ok: false, error: "Texts exceed limit (max 3500 Source, 2500 Notes)." });
+      }
+      userPrompt = `${COMPARE_PROMPT}\n\nSOURCE TEXT:\n"""\n${sourceText}\n"""\n\nNOTES / AI SUMMARY:\n"""\n${notesText}\n"""\n\nCRITICAL: Write ALL JSON values strictly in ${targetLang}.`;
     } else {
       const text = String(body.text || "").trim();
       if (text.length < 25) {

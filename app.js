@@ -25,7 +25,7 @@ const BADGE_DEFS = [
 const UI = {
   en: {
     sub: "Unfold skipped steps",
-    navRead: "Read & Zoom", navGraph: "Knowledge Graph", navProgress: "Progress",
+    navRead: "Read & Zoom", navGraph: "Knowledge Graph", navCompare: "Compare", navProgress: "Progress",
     recent: "RECENT",
     paste: "+ Paste or upload",
     drawerKicker: "Live AI Analyzer",
@@ -85,11 +85,12 @@ const UI = {
     dResetConfirm: "Reset all local XP, badges, progress, streak, and history?",
     toastTerm: "Term decoded", toastGap: "Gap unfolded", toastInt: "First-try intuition",
     toastRec: "Recovery unlock", toastSimple: "Simplified analogy", toastBrief: "Prerequisite brief",
-    toastTr: "Transfer verified", toastLvl: "Level up!", toastBadge: "Badge unlocked:", toastCopied: "Test summary copied ✓"
+    toastTr: "Transfer verified", toastCompare: "Comparison complete", toastLvl: "Level up!",
+    toastBadge: "Badge unlocked:", toastCopied: "Test summary copied ✓"
   },
   pl: {
     sub: "Rozwiń pominięte kroki",
-    navRead: "Czytnik", navGraph: "Graf Wiedzy", navProgress: "Postęp",
+    navRead: "Czytnik", navGraph: "Graf Wiedzy", navCompare: "Porównaj", navProgress: "Postęp",
     recent: "OSTATNIE",
     paste: "+ Wklej lub dodaj plik",
     drawerKicker: "Analiza AI na żywo",
@@ -149,11 +150,12 @@ const UI = {
     dResetConfirm: "Wyczyścić całe lokalne XP, odznaki, postęp, celność i historię?",
     toastTerm: "Pojęcie rozszyfrowane", toastGap: "Luka rozwinięta", toastInt: "Trafione za 1. razem",
     toastRec: "Odblokowane po poprawce", toastSimple: "Prostsze wyjaśnienie", toastBrief: "Skrót podstawy",
-    toastTr: "Transfer zaliczony", toastLvl: "Awans poziomu!", toastBadge: "Nowa odznaka:", toastCopied: "Wynik testu skopiowany ✓"
+    toastTr: "Transfer zaliczony", toastCompare: "Porównanie gotowe", toastLvl: "Awans poziomu!",
+    toastBadge: "Nowa odznaka:", toastCopied: "Wynik testu skopiowany ✓"
   },
   es: {
     sub: "Despliega los pasos omitidos",
-    navRead: "Leer y Zoom", navGraph: "Grafo", navProgress: "Progreso",
+    navRead: "Leer y Zoom", navGraph: "Grafo", navCompare: "Comparar", navProgress: "Progreso",
     recent: "RECIENTES",
     paste: "+ Pegar o subir archivo",
     drawerKicker: "Análisis IA en vivo",
@@ -200,11 +202,12 @@ const UI = {
     dResetConfirm: "¿Borrar todo el progreso local?",
     toastTerm: "Término aclarado", toastGap: "Hueco abierto", toastInt: "1er intento",
     toastRec: "Recuperado", toastSimple: "Analogía simple", toastBrief: "Resumen",
-    toastTr: "Transferencia", toastLvl: "¡Subiste de nivel!", toastBadge: "Insignia:", toastCopied: "Resumen copiado ✓"
+    toastTr: "Transferencia", toastCompare: "Comparación lista", toastLvl: "¡Subiste de nivel!",
+    toastBadge: "Insignia:", toastCopied: "Resumen copiado ✓"
   },
   de: {
     sub: "Verborgene Schritte",
-    navRead: "Lesen & Zoom", navGraph: "Wissensgraph", navProgress: "Fortschritt",
+    navRead: "Lesen & Zoom", navGraph: "Wissensgraph", navCompare: "Vergleichen", navProgress: "Fortschritt",
     recent: "ZULETZT",
     paste: "+ Text oder Datei",
     drawerKicker: "Live KI-Analyse",
@@ -251,7 +254,140 @@ const UI = {
     dResetConfirm: "Alle lokalen Daten löschen?",
     toastTerm: "Begriff geklärt", toastGap: "Lücke geöffnet", toastInt: "1. Versuch richtig",
     toastRec: "Wiederholt gelöst", toastSimple: "Einfache Analogie", toastBrief: "Kurzüberblick",
-    toastTr: "Transfer bestätigt", toastLvl: "Level up!", toastBadge: "Abzeichen:", toastCopied: "Kopiert ✓"
+    toastTr: "Transfer bestätigt", toastCompare: "Vergleich fertig", toastLvl: "Level up!",
+    toastBadge: "Abzeichen:", toastCopied: "Kopiert ✓"
+  }
+};
+
+const COMPARE_I18N = {
+  en: {
+    kicker: "Source vs. Notes / AI",
+    title: "Spot What Your Notes Missed",
+    loadSample: "Load Sample Comparison",
+    srcTitle: "Source Material (Textbook / PDF)",
+    srcPh: "Paste the original textbook or lecture passage...",
+    notesTitle: "Your Notes or AI Summary",
+    notesPh: "Paste your study notes or a ChatGPT summary...",
+    attach: "📎 Load .txt / .pdf",
+    runBtn: "Compare & Find Blind Spots →",
+    running: "Comparing...",
+    scoreLbl: "Coverage Score",
+    blindTitle: "Blind Spots (Missing)",
+    confTitle: "Oversimplified / Conflicts",
+    solidTitle: "Solidly Covered",
+    none: "None detected here.",
+    toZoomBtn: "Zoom Into Source in Read & Zoom →",
+    errShort: "Paste both Source text (25+ chars) and Notes (15+ chars).",
+    sampleSrc: "Neurons burn ATP energy to actively pump positively charged sodium ions (+1) outside the cell membrane. Because many positive charges accumulate outside while negative proteins remain inside, an electrical voltage builds across the membrane. When sodium channels suddenly open, positive ions rush back in, creating the rapid electrical spike known as an action potential.",
+    sampleNotes: "Brain cells use ATP to move salt around and make electricity for signals."
+  },
+  pl: {
+    kicker: "Źródło vs. Notatki / AI",
+    title: "Sprawdź, czego zabrakło w Twoich notatkach",
+    loadSample: "Załaduj gotowy przykład",
+    srcTitle: "Tekst źródłowy (Podręcznik / PDF)",
+    srcPh: "Wklej oryginalny fragment podręcznika lub wykładu...",
+    notesTitle: "Twoje notatki lub skrót z AI",
+    notesPh: "Wklej swoje notatki albo odpowiedź z ChatGPT...",
+    attach: "📎 Wgraj .txt / .pdf",
+    runBtn: "Porównaj i znajdź braki →",
+    running: "Porównuję...",
+    scoreLbl: "Pokrycie materiału",
+    blindTitle: "Braki w notatkach",
+    confTitle: "Uproszczenia / Błędy",
+    solidTitle: "Dobrze opanowane",
+    none: "Brak wykrytych problemów.",
+    toZoomBtn: "Rozwiń luki źródła w Czytniku →",
+    errShort: "Wklej zarówno źródło (25+ znaków), jak i notatki (15+ znaków).",
+    sampleSrc: "Komórki nerwowe zużywają energię ATP, aby aktywnie wypompowywać dodatnie jony sodu (+1) na zewnątrz błony komórkowej. Ponieważ po zewnętrznej stronie gromadzi się nadmiar ładunków dodatnich, a wewnątrz pozostają ujemne białka, na błonie powstaje napięcie elektryczne. Po otwarciu kanałów sodowych jony gwałtownie wracają do środka, tworząc impuls zwany potencjałem czynnościowym.",
+    sampleNotes: "Komórki w mózgu zużywają ATP do ruszania solą i robią z tego prąd do przesyłania sygnałów."
+  },
+  es: {
+    kicker: "Fuente vs. Apuntes / IA",
+    title: "Descubre qué faltó en tus apuntes",
+    loadSample: "Cargar ejemplo",
+    srcTitle: "Texto fuente (Libro / PDF)",
+    srcPh: "Pega el texto original...",
+    notesTitle: "Tus apuntes o resumen IA",
+    notesPh: "Pega tus apuntes o resumen...",
+    attach: "📎 Subir .txt / .pdf",
+    runBtn: "Comparar y buscar huecos →",
+    running: "Comparando...",
+    scoreLbl: "Cobertura",
+    blindTitle: "Puntos ciegos",
+    confTitle: "Conflictos / Simplificaciones",
+    solidTitle: "Bien cubierto",
+    none: "Ninguno detectado.",
+    toZoomBtn: "Abrir fuente en Lector →",
+    errShort: "Pega tanto la fuente (25+) como tus apuntes (15+).",
+    sampleSrc: "Neurons burn ATP energy to actively pump positively charged sodium ions (+1) outside the cell membrane. Because positive charges accumulate outside while negative proteins remain inside, an electrical voltage builds up. When channels open, ions rush back in creating an action potential.",
+    sampleNotes: "Brain cells use ATP to move salt around and make electricity."
+  },
+  de: {
+    kicker: "Quelle vs. Notizen / KI",
+    title: "Finde Lücken in deinen Notizen",
+    loadSample: "Beispiel laden",
+    srcTitle: "Quelltext (Lehrbuch / PDF)",
+    srcPh: "Originaltext einfügen...",
+    notesTitle: "Deine Notizen oder KI-Text",
+    notesPh: "Notizen oder KI-Zusammenfassung einfügen...",
+    attach: "📎 .txt / .pdf laden",
+    runBtn: "Vergleichen & Lücken finden →",
+    running: "Vergleiche...",
+    scoreLbl: "Abdeckung",
+    blindTitle: "Blinde Flecken (Fehlt)",
+    confTitle: "Konflikte / Zu simpel",
+    solidTitle: "Gut abgedeckt",
+    none: "Keine gefunden.",
+    toZoomBtn: "Quelle im Leser öffnen →",
+    errShort: "Bitte sowohl Quelltext (25+) als auch Notizen (15+) einfügen.",
+    sampleSrc: "Neurons burn ATP energy to actively pump positively charged sodium ions (+1) outside the cell membrane. Because positive charges accumulate outside while negative proteins remain inside, an electrical voltage builds up. When channels open, ions rush back in creating an action potential.",
+    sampleNotes: "Brain cells use ATP to move salt around and make electricity."
+  }
+};
+
+const COMPARE_SAMPLE_RESULT = {
+  en: {
+    coverage_score: 38,
+    summary: "Your notes capture the starting energy (ATP) and final effect (electricity), but skip the entire mechanism of charge separation and ion channels.",
+    solid: [{ concept: "ATP Energy Input", note: "Correctly links ATP to powering cellular ion transport." }],
+    blind_spots: [
+      { concept: "Positive (+1) Ion Charge", why_it_matters: "Without knowing sodium ions carry (+), moving 'salt' doesn't explain why electricity forms." },
+      { concept: "Membrane Voltage Gradient", why_it_matters: "Separated (+) outside and (−) inside is what actually creates potential difference." },
+      { concept: "Channel Opening / Rush Back", why_it_matters: "Explains how the stored voltage turns into an actual moving nerve impulse." }
+    ],
+    conflicts: [{ claim: "'Move salt around'", correction: "It specifically pumps charged Na+ ions across a barrier, not neutral table salt crystals." }]
+  },
+  pl: {
+    coverage_score: 38,
+    summary: "Notatki dobrze łapią energię początkową (ATP) i efekt końcowy (prąd), ale pomijają cały mechanizm rozdzielenia ładunków i kanałów jonowych.",
+    solid: [{ concept: "Energia z ATP", note: "Poprawnie wskazuje, że ATP napędza proces w komórce." }],
+    blind_spots: [
+      { concept: "Dodatni ładunek (+1) jonów", why_it_matters: "Bez informacji o ładunku (+) samo „ruszanie solą” nie wyjaśnia, skąd bierze się prąd." },
+      { concept: "Różnica potencjałów na błonie", why_it_matters: "To właśnie rozdzielenie (+) na zewnątrz i (−) w środku buduje napięcie." },
+      { concept: "Otwarcie kanałów i powrót jonów", why_it_matters: "Dopiero gwałtowny powrót jonów tworzy sam impuls nerwowy." }
+    ],
+    conflicts: [{ claim: "„Do ruszania solą”", correction: "Komórka nie przesuwa kryształków soli, tylko pompuje naładowane jony Na+ przez błonę." }]
+  },
+  es: {
+    coverage_score: 38,
+    summary: "Tus apuntes captan la energía inicial (ATP) y el efecto final, pero omiten la separación de cargas y los canales.",
+    solid: [{ concept: "Energía ATP", note: "Conecta correctamente el ATP con el proceso celular." }],
+    blind_spots: [
+      { concept: "Carga positiva (+1)", why_it_matters: "Sin saber que llevan carga (+), mover 'sal' no explica la electricidad." },
+      { concept: "Gradiente de voltaje", why_it_matters: "Separar (+) fuera y (−) dentro es lo que crea el voltaje." }
+    ],
+    conflicts: [{ claim: "'Mover sal'", correction: "Bombea iones cargados Na+ a través de la membrana, no sal común." }]
+  },
+  de: {
+    coverage_score: 38,
+    summary: "Deine Notizen erfassen ATP und Strom, überspringen aber Ladungstrennung und Ionenkanäle.",
+    solid: [{ concept: "ATP-Energie", note: "Verknüpft ATP korrekt mit dem Transport." }],
+    blind_spots: [
+      { concept: "Positive Ladung (+1)", why_it_matters: "Ohne (+)-Ladung erklärt 'Salz bewegen' keine Elektrizität." },
+      { concept: "Spannungsgradient", why_it_matters: "Getrennte (+) und (−) erzeugen erst die Spannung." }
+    ],
+    conflicts: [{ claim: "'Salz bewegen'", correction: "Es werden geladene Na+-Ionen gepumpt, kein neutrales Kochsalz." }]
   }
 };
 
@@ -448,17 +584,15 @@ function buildGraphData() {
     bio: lang === "pl" ? "Biologia" : lang === "es" ? "Biología" : lang === "de" ? "Biologie" : "Biology",
     phy: lang === "pl" ? "Fizyka" : lang === "es" ? "Física" : lang === "de" ? "Physik" : "Physics",
     eco: lang === "pl" ? "Ekonomia" : lang === "es" ? "Economía" : lang === "de" ? "Wirtschaft" : "Economics",
-    cs: lang === "pl" ? "AI & CS" : "AI & CS",
+    cs: "AI & CS",
     custom: lang === "pl" ? "Twoje Teksty" : lang === "es" ? "Tus Textos" : lang === "de" ? "Deine Texte" : "Your Texts"
   };
 
-  // Domains
   addNode({ id: "dom:bio", kind: "domain", label: dLabel.bio, desc: "Living systems & cellular mechanisms." });
   addNode({ id: "dom:phy", kind: "domain", label: dLabel.phy, desc: "Forces, charge, energy, and weather." });
   addNode({ id: "dom:eco", kind: "domain", label: dLabel.eco, desc: "Markets, rates, prices, and incentives." });
   addNode({ id: "dom:cs", kind: "domain", label: dLabel.cs, desc: "Representations, compression, and models." });
 
-  // Shared Prerequisites (bridges across subjects!)
   addNode({ id: "pre:charge", kind: "prereq", label: lang === "pl" ? "Ładunek (+/−) i napięcie" : "Charge (+/−) & Voltage", desc: "Separating opposing charges across a barrier creates stored voltage.", domain: dLabel.phy });
   addNode({ id: "pre:demand", kind: "prereq", label: lang === "pl" ? "Popyt i koszt pieniądza" : "Supply, Demand & Money", desc: "When less money chases the same supply, price pressure eases.", domain: dLabel.eco });
   addNode({ id: "pre:abs", kind: "prereq", label: lang === "pl" ? "Abstrakcja i kompresja" : "Abstraction & Lossy Coding", desc: "Representations speed up processing while hiding raw details.", domain: dLabel.cs });
@@ -467,7 +601,6 @@ function buildGraphData() {
   addEdge("dom:eco", "pre:demand");
   addEdge("dom:cs", "pre:abs");
 
-  // Built-in interactive maps
   const list = PRESETS[lang] || PRESETS.en;
   const bioPreset = list.find(x => x.id === "bio");
   const ecoPreset = list.find(x => x.id === "eco");
@@ -488,7 +621,6 @@ function buildGraphData() {
   addEdge("dom:cs", "top:ai"); addEdge("top:ai", "pre:abs");
   addEdge("dom:cs", "top:mp3"); addEdge("top:mp3", "pre:abs");
 
-  // User's live AI maps join the graph automatically!
   if (profile.history.length > 0) {
     addNode({ id: "dom:custom", kind: "domain", label: dLabel.custom, desc: "Maps generated from your pasted notes and PDFs." });
     profile.history.forEach((h) => {
@@ -523,8 +655,8 @@ function renderInspector(node, nodes, edges) {
   const neighbors = Array.from(neighborIds).map(id => nodes.find(n => n.id === id)).filter(Boolean);
   const kindTag = node.kind === "domain" ? t.lgDomain : node.kind === "prereq" ? t.lgPrereq : (node.status === "done" ? t.lgDone : t.lgOpen);
   const kClass = node.kind === "prereq" ? "teal" : node.status === "done" ? "ok" : (node.kind === "domain" ? "ink" : "");
-
   const canOpen = !!(node.docId || node.histId);
+
   panel.innerHTML = `
     <span class="kicker ${kClass}">${esc(kindTag)}</span>
     <h3>${esc(node.label)}</h3>
@@ -538,12 +670,8 @@ function renderInspector(node, nodes, edges) {
 
   const openBtn = document.getElementById("insp-open-btn");
   if (openBtn) openBtn.onclick = () => {
-    if (node.docId) {
-      curId = node.docId; st = restoreDocState(curId); viewMode = "zoom"; switchView("read");
-    } else if (node.histId) {
-      const h = profile.history.find(x => x.id === node.histId);
-      if (h) { openHistoryItem(h); switchView("read"); }
-    }
+    if (node.docId) { curId = node.docId; st = restoreDocState(curId); viewMode = "zoom"; switchView("read"); }
+    else if (node.histId) { const h = profile.history.find(x => x.id === node.histId); if (h) { openHistoryItem(h); switchView("read"); } }
   };
   panel.querySelectorAll("[data-jump-node]").forEach(b => b.onclick = () => graphInstance?.focusNode(b.dataset.jumpNode));
 }
@@ -559,6 +687,133 @@ function initGraphView() {
   });
 }
 
+// ---------------- COMPARE SOURCE VS NOTES / AI ---------------- //
+let cmpState = { source: "", notes: "", result: null, loading: false, error: "" };
+
+function renderCompareView() {
+  const c = COMPARE_I18N[lang] || COMPARE_I18N.en;
+  const root = document.getElementById("view-compare");
+
+  let resultsHtml = "";
+  if (cmpState.result) {
+    const r = cmpState.result;
+    resultsHtml = `
+      <div class="coverage-banner">
+        <div>
+          <span class="kicker teal">${esc(c.scoreLbl)}</span>
+          <div class="coverage-score">${Number(r.coverage_score || 0)}%</div>
+        </div>
+        <p style="flex:1;margin:0;min-width:220px;font-size:0.95rem;">${esc(r.summary || "")}</p>
+        <button id="cmp-to-zoom-btn" class="btn-burg">${esc(c.toZoomBtn)}</button>
+      </div>
+      <div class="compare-cols">
+        <div class="cmp-col blind">
+          <span class="kicker">${esc(c.blindTitle)}</span>
+          ${(r.blind_spots || []).length ? r.blind_spots.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.why_it_matters)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}
+        </div>
+        <div class="cmp-col conflict">
+          <span class="kicker teal">${esc(c.confTitle)}</span>
+          ${(r.conflicts || []).length ? r.conflicts.map(x => `<div class="cmp-item"><strong>${esc(x.claim)}</strong><span>${esc(x.correction)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}
+        </div>
+        <div class="cmp-col solid">
+          <span class="kicker ok">${esc(c.solidTitle)}</span>
+          ${(r.solid || []).length ? r.solid.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.note)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}
+        </div>
+      </div>`;
+  }
+
+  root.innerHTML = `
+    <div class="compare-header">
+      <div>
+        <span class="kicker teal">${esc(c.kicker)}</span>
+        <h2>${esc(c.title)}</h2>
+      </div>
+      <button id="cmp-sample-btn" class="top-btn">${esc(c.loadSample)}</button>
+    </div>
+
+    <div class="compare-inputs">
+      <div class="compare-box">
+        <div class="compare-box-head">
+          <h3>${esc(c.srcTitle)}</h3>
+          <label class="link-btn" style="cursor:pointer;">${esc(c.attach)}<input id="cmp-file-input" type="file" accept=".txt,.md,.pdf" hidden /></label>
+        </div>
+        <textarea id="cmp-source" rows="7" placeholder="${esc(c.srcPh)}">${esc(cmpState.source)}</textarea>
+      </div>
+      <div class="compare-box">
+        <div class="compare-box-head">
+          <h3>${esc(c.notesTitle)}</h3>
+        </div>
+        <textarea id="cmp-notes" rows="7" placeholder="${esc(c.notesPh)}">${esc(cmpState.notes)}</textarea>
+      </div>
+    </div>
+
+    <div class="compare-actions">
+      <span id="cmp-status" class="msg" style="margin:0;">${esc(cmpState.error)}</span>
+      <button id="cmp-run-btn" class="btn-burg" ${cmpState.loading ? "disabled" : ""}>${esc(cmpState.loading ? c.running : c.runBtn)}</button>
+    </div>
+
+    <div id="cmp-results">${resultsHtml}</div>
+  `;
+
+  const srcEl = document.getElementById("cmp-source");
+  const notesEl = document.getElementById("cmp-notes");
+  srcEl.oninput = () => { cmpState.source = srcEl.value; };
+  notesEl.oninput = () => { cmpState.notes = notesEl.value; };
+
+  document.getElementById("cmp-sample-btn").onclick = () => {
+    cmpState.source = c.sampleSrc;
+    cmpState.notes = c.sampleNotes;
+    cmpState.result = COMPARE_SAMPLE_RESULT[lang] || COMPARE_SAMPLE_RESULT.en;
+    cmpState.error = "";
+    awardXp(`cmp:sample:${lang}`, 40, "toastCompare");
+    render();
+  };
+
+  document.getElementById("cmp-file-input").onchange = async (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const isPdf = f.name.toLowerCase().endsWith(".pdf");
+    try {
+      let txt = "";
+      if (isPdf) {
+        const lib = await loadPdfJs();
+        const doc = await lib.getDocument({ data: await f.arrayBuffer() }).promise;
+        txt = await readPdfPageText(doc, "auto");
+        if (txt.length < 25) throw new Error((UI[lang] || UI.en).pdfScanned);
+      } else txt = (await f.text()).trim();
+      cmpState.source = txt.slice(0, 3500);
+      cmpState.error = "";
+      renderCompareView();
+    } catch (err) { cmpState.error = err.message || "File error"; renderCompareView(); }
+  };
+
+  document.getElementById("cmp-run-btn").onclick = async () => {
+    cmpState.error = "";
+    if (cmpState.source.trim().length < 25 || cmpState.notes.trim().length < 15) {
+      cmpState.error = c.errShort; renderCompareView(); return;
+    }
+    cmpState.loading = true; renderCompareView();
+    try {
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "compare", lang, sourceText: cmpState.source.slice(0, 3500), notesText: cmpState.notes.slice(0, 2500) })
+      });
+      if (res.status === 404) throw new Error((UI[lang] || UI.en).errLocal);
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || "Compare failed.");
+      cmpState.result = json.data;
+      awardXp(`cmp:${Date.now()}`, 40, "toastCompare");
+    } catch (err) { cmpState.error = err.message; }
+    finally { cmpState.loading = false; renderCompareView(); }
+  };
+
+  const toZoom = document.getElementById("cmp-to-zoom-btn");
+  if (toZoom) toZoom.onclick = () => {
+    switchView("read");
+    runAnalyze(cmpState.source.slice(0, MAX_CHARS), null);
+  };
+}
+
 // ---------------- FULL PROGRESS DASHBOARD ---------------- //
 function renderProgressView() {
   const t = UI[lang] || UI.en;
@@ -568,13 +823,12 @@ function renderProgressView() {
   const avgGain = avgNum !== null ? `${avgNum >= 0 ? "+" : ""}${avgNum.toFixed(1)}` : "—";
   const nextText = info.nextMin ? `${profile.xp} / ${info.nextMin} XP` : `${profile.xp} XP (MAX)`;
 
-  // Count earned XP sources from earnedKeys
   const cntPrefix = (p) => profile.earnedKeys.filter(k => k.startsWith(p)).length;
   const xpBreak = [
     { label: "Terms", val: cntPrefix("term:") * 10, color: "var(--teal)" },
     { label: "Gaps", val: cntPrefix("gap:") * 20, color: "var(--burg)" },
     { label: "Intuition", val: cntPrefix("int:") * 25, color: "var(--ok)" },
-    { label: "Briefs", val: cntPrefix("brief:") * 25, color: "var(--teal)" },
+    { label: "Compare", val: cntPrefix("cmp:") * 40, color: "var(--teal)" },
     { label: "Transfers", val: cntPrefix("tr:") * 60, color: "var(--ok)" }
   ];
   const maxXpBar = Math.max(20, ...xpBreak.map(x => x.val));
@@ -610,12 +864,7 @@ function renderProgressView() {
       <div class="side-card">
         <span class="kicker teal">${esc(t.dXpBreak)}</span>
         <h3 style="margin-bottom:14px;">XP Sources</h3>
-        ${xpBreak.map(x => `
-          <div class="bar-row">
-            <span>${esc(x.label)}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.val/maxXpBar)*100)}%;background:${x.color};"></div></div>
-            <strong style="font-family:var(--mono);font-size:0.78rem;text-align:right;">${x.val}</strong>
-          </div>`).join("")}
+        ${xpBreak.map(x => `<div class="bar-row"><span>${esc(x.label)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.val/maxXpBar)*100)}%;background:${x.color};"></div></div><strong style="font-family:var(--mono);font-size:0.78rem;text-align:right;">${x.val}</strong></div>`).join("")}
       </div>
 
       <div class="side-card">
@@ -684,9 +933,11 @@ function switchView(v) {
   activeView = v;
   document.getElementById("view-read").classList.toggle("hidden", v !== "read");
   document.getElementById("view-graph").classList.toggle("hidden", v !== "graph");
+  document.getElementById("view-compare").classList.toggle("hidden", v !== "compare");
   document.getElementById("view-progress").classList.toggle("hidden", v !== "progress");
   document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === v));
   if (v === "graph") initGraphView();
+  if (v === "compare") renderCompareView();
   if (v === "progress") renderProgressView();
 }
 
@@ -744,7 +995,7 @@ function renderPdfPicker() {
   });
 }
 
-// ---------------- STAGE DIAGRAMS (RESPONSIVE CHAIN + PRESET SVGs) ---------------- //
+// ---------------- STAGE DIAGRAMS ---------------- //
 function getStage(id, openCount, deepCount, totalGaps, lang, isCustom, curData) {
   if (isCustom) {
     const fallbackNodes = {
@@ -861,9 +1112,9 @@ function render() {
   document.getElementById("brand-sub").textContent = t.sub;
   document.getElementById("nav-read").textContent = t.navRead;
   document.getElementById("nav-graph").textContent = t.navGraph;
+  document.getElementById("nav-compare").textContent = t.navCompare;
   document.getElementById("nav-progress").textContent = t.navProgress;
 
-  // Graph labels
   document.getElementById("gf-all").textContent = t.gfAll;
   document.getElementById("gf-topics").textContent = t.gfTopics;
   document.getElementById("gf-prereqs").textContent = t.gfPrereqs;
@@ -1039,7 +1290,6 @@ function render() {
     if (tcEl && window.innerWidth <= 880) tcEl.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  // Bind Read view interactions
   const remapBtn = document.getElementById("remap-lang-btn");
   if (remapBtn) remapBtn.onclick = () => runAnalyze(currentSourceText, currentCustomId);
   document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { viewMode = b.dataset.view; render(); });
@@ -1104,6 +1354,7 @@ function render() {
 
   if (activeView === "progress") renderProgressView();
   if (activeView === "graph") initGraphView();
+  if (activeView === "compare") renderCompareView();
 }
 
 // ---------------- API CALLS ---------------- //

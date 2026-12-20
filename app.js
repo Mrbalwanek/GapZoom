@@ -77,8 +77,9 @@ const UI = {
     gEmptyTitle: "Click any node on the graph",
     gEmptyDesc: "Drag nodes, zoom with scroll, and see how different school subjects connect through the exact same hidden prerequisites. Every new AI map joins automatically.",
     gConnected: "Connected nodes", gOpenMap: "Open in Read & Zoom →",
+    dKicker: "Study Log · Saved Locally",
     dStreak: "Day Streak", dAcc: "1st-Try Acc", dGain: "Clarity Gain", dDone: "Maps Mastered",
-    dXpBreak: "XP Breakdown", dBadges: "Badges", dBlockers: "Recurring Blockers", dHistory: "Your AI Maps Library",
+    dBadges: "Milestones", dBlockers: "Detected Prerequisite Gaps", dHistory: "Saved AI Maps",
     dEmptyBlockers: "Open gaps to start tracking prerequisite patterns.",
     dEmptyHist: "Analyze a custom text or PDF to save it here.",
     dExport: "Export .json", dImport: "Import .json", dCopyEval: "Copy Test Summary", dReset: "Reset",
@@ -142,8 +143,9 @@ const UI = {
     gEmptyTitle: "Kliknij dowolny węzeł na grafie",
     gEmptyDesc: "Przeciągaj węzły, przybliżaj kółkiem myszy i zobacz, jak różne przedmioty łączą się przez te same ukryte podstawy. Każda Twoja nowa mapa AI dopina się tutaj sama.",
     gConnected: "Powiązane węzły", gOpenMap: "Otwórz w Czytniku →",
+    dKicker: "Dziennik nauki · Zapisany lokalnie",
     dStreak: "Passa dni", dAcc: "1. próba", dGain: "Skok jasności", dDone: "Ukończone mapy",
-    dXpBreak: "Rozbicie XP", dBadges: "Odznaki", dBlockers: "Powtarzające się braki", dHistory: "Twoje zapisane mapy AI",
+    dBadges: "Osiągnięcia", dBlockers: "Wykryte braki podstaw", dHistory: "Zapisane mapy AI",
     dEmptyBlockers: "Otwieraj luki w tekstach, aby śledzić wzorce braków.",
     dEmptyHist: "Zanalizuj własny tekst lub PDF, żeby zapisać go tutaj.",
     dExport: "Eksport .json", dImport: "Import .json", dCopyEval: "Kopiuj wynik testu", dReset: "Wyczyść",
@@ -195,8 +197,9 @@ const UI = {
     gSearch: "Buscar nodos...", lgDomain: "Área", lgPrereq: "Base compartida", lgOpen: "Tema", lgDone: "Dominado",
     gEmptyTitle: "Pulsa cualquier nodo", gEmptyDesc: "Arrastra los nodos y observa cómo se conectan distintas materias mediante las mismas bases.",
     gConnected: "Nodos conectados", gOpenMap: "Abrir en Lector →",
+    dKicker: "Registro de estudio · Local",
     dStreak: "Racha", dAcc: "1er intento", dGain: "Claridad", dDone: "Completados",
-    dXpBreak: "Desglose XP", dBadges: "Insignias", dBlockers: "Bloqueos frecuentes", dHistory: "Tus mapas IA",
+    dBadges: "Logros", dBlockers: "Bloqueos detectados", dHistory: "Tus mapas IA",
     dEmptyBlockers: "Abre huecos para ver tus patrones.", dEmptyHist: "Analiza un texto o PDF para guardarlo.",
     dExport: "Exportar .json", dImport: "Importar .json", dCopyEval: "Copiar resumen", dReset: "Reiniciar",
     dResetConfirm: "¿Borrar todo el progreso local?",
@@ -247,8 +250,9 @@ const UI = {
     gSearch: "Knoten suchen...", lgDomain: "Bereich", lgPrereq: "Geteilte Grundlage", lgOpen: "Thema", lgDone: "Gemeistert",
     gEmptyTitle: "Knoten anklicken", gEmptyDesc: "Ziehe Knoten herum und entdecke, wie verschiedene Fächer dieselben Grundlagen teilen.",
     gConnected: "Verbundene Knoten", gOpenMap: "Im Leser öffnen →",
+    dKicker: "Lernprotokoll · Lokal gespeichert",
     dStreak: "Serie", dAcc: "1. Versuch", dGain: "Klarheit", dDone: "Gemeistert",
-    dXpBreak: "XP-Aufschlüsselung", dBadges: "Abzeichen", dBlockers: "Häufige Lücken", dHistory: "KI-Karten",
+    dBadges: "Meilensteine", dBlockers: "Erkannte Lücken", dHistory: "KI-Karten",
     dEmptyBlockers: "Öffne Lücken für Muster.", dEmptyHist: "Analysiere Text oder PDF zum Speichern.",
     dExport: "Export .json", dImport: "Import .json", dCopyEval: "Testbericht kopieren", dReset: "Reset",
     dResetConfirm: "Alle lokalen Daten löschen?",
@@ -644,7 +648,7 @@ function renderInspector(node, nodes, edges) {
   const t = UI[lang] || UI.en;
   const panel = document.getElementById("graph-inspector");
   if (!node) {
-    panel.innerHTML = `<span class="kicker teal">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="metric-pill" style="margin-top:8px;"><strong>${nodes.length}</strong><span>Nodes · ${edges.length} links</span></div>`;
+    panel.innerHTML = `<span class="kicker teal">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="ledger-sub" style="margin-top:8px;">${nodes.length} nodes · ${edges.length} links</div>`;
     return;
   }
   const neighborIds = new Set();
@@ -814,7 +818,7 @@ function renderCompareView() {
   };
 }
 
-// ---------------- FULL PROGRESS DASHBOARD ---------------- //
+// ---------------- CLEAN EDITORIAL PROGRESS LEDGER ---------------- //
 function renderProgressView() {
   const t = UI[lang] || UI.en;
   const info = getLevelInfo(profile.xp);
@@ -822,28 +826,15 @@ function renderProgressView() {
   const avgNum = profile.clarityDeltas.length ? (profile.clarityDeltas.reduce((a, b) => a + b.delta, 0) / profile.clarityDeltas.length) : null;
   const avgGain = avgNum !== null ? `${avgNum >= 0 ? "+" : ""}${avgNum.toFixed(1)}` : "—";
   const nextText = info.nextMin ? `${profile.xp} / ${info.nextMin} XP` : `${profile.xp} XP (MAX)`;
-
-  const cntPrefix = (p) => profile.earnedKeys.filter(k => k.startsWith(p)).length;
-  const xpBreak = [
-    { label: "Terms", val: cntPrefix("term:") * 10, color: "var(--teal)" },
-    { label: "Gaps", val: cntPrefix("gap:") * 20, color: "var(--burg)" },
-    { label: "Intuition", val: cntPrefix("int:") * 25, color: "var(--ok)" },
-    { label: "Compare", val: cntPrefix("cmp:") * 40, color: "var(--teal)" },
-    { label: "Transfers", val: cntPrefix("tr:") * 60, color: "var(--ok)" }
-  ];
-  const maxXpBar = Math.max(20, ...xpBreak.map(x => x.val));
   const blockers = Object.entries(profile.blockers).sort((a, b) => b[1] - a[1]);
 
   document.getElementById("progress-dashboard").innerHTML = `
-    <div class="dash-hero">
-      <div class="rank-hero">
-        <div class="rank-ring">${info.lvl}</div>
-        <div class="rank-meta">
-          <span class="kicker teal">LOCAL PROFILE · NO LOGIN REQUIRED</span>
-          <h2>LVL ${info.lvl} · ${esc(info.name)}</h2>
-          <div class="rank-sub">${esc(nextText)} · ${profile.badges.length}/${BADGE_DEFS.length} ${esc(t.dBadges.toLowerCase())}</div>
-          <div class="xp-bar"><div class="xp-fill" style="width:${info.pct}%"></div></div>
-        </div>
+    <div class="ledger-head">
+      <div>
+        <span class="kicker teal">${esc(t.dKicker)}</span>
+        <h1>Level ${info.lvl} · ${esc(info.name)}</h1>
+        <div class="ledger-sub">${esc(nextText)} · ${profile.badges.length}/${BADGE_DEFS.length} ${esc(t.dBadges.toLowerCase())}</div>
+        <div class="xp-line"><div class="xp-fill" style="width:${info.pct}%"></div></div>
       </div>
       <div class="dash-actions">
         <button id="copy-eval-btn" class="top-btn active">${esc(t.dCopyEval)}</button>
@@ -853,46 +844,40 @@ function renderProgressView() {
       </div>
     </div>
 
-    <div class="kpi-grid">
-      <div class="kpi-card burg"><span class="kicker ink">${esc(t.dStreak)}</span><div class="kpi-val">🔥 ${profile.streak || 0}</div></div>
-      <div class="kpi-card teal"><span class="kicker ink">${esc(t.dAcc)}</span><div class="kpi-val">${acc}</div></div>
-      <div class="kpi-card ok"><span class="kicker ink">${esc(t.dGain)}</span><div class="kpi-val">${avgGain}</div></div>
-      <div class="kpi-card ink"><span class="kicker ink">${esc(t.dDone)}</span><div class="kpi-val">${profile.completedDocs.length}</div></div>
+    <div class="ledger-stats">
+      <div class="ledger-stat"><span>${esc(t.dStreak)}</span><strong>${profile.streak || 0}d</strong></div>
+      <div class="ledger-stat"><span>${esc(t.dAcc)}</span><strong>${acc}</strong></div>
+      <div class="ledger-stat"><span>${esc(t.dGain)}</span><strong>${avgGain}</strong></div>
+      <div class="ledger-stat"><span>${esc(t.dDone)}</span><strong>${profile.completedDocs.length}</strong></div>
     </div>
 
-    <div class="dash-grid">
-      <div class="side-card">
-        <span class="kicker teal">${esc(t.dXpBreak)}</span>
-        <h3 style="margin-bottom:14px;">XP Sources</h3>
-        ${xpBreak.map(x => `<div class="bar-row"><span>${esc(x.label)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.val/maxXpBar)*100)}%;background:${x.color};"></div></div><strong style="font-family:var(--mono);font-size:0.78rem;text-align:right;">${x.val}</strong></div>`).join("")}
+    <div class="ledger-cols">
+      <div>
+        <div class="ledger-sec">
+          <span class="kicker">${esc(t.dBlockers)}</span>
+          <h3>${esc(t.dBlockers)}</h3>
+          ${blockers.length
+            ? blockers.map(([name, cnt]) => `<div class="hist-item"><button class="hist-btn" data-open-graph-q="${esc(name)}">${esc(name)}</button><span class="count-tag">×${cnt}</span></div>`).join("")
+            : `<p class="side-muted">${esc(t.dEmptyBlockers)}</p>`}
+        </div>
+
+        <div class="ledger-sec">
+          <span class="kicker teal">${esc(t.dHistory)}</span>
+          <h3>${esc(t.dHistory)}</h3>
+          ${profile.history.length
+            ? profile.history.map((h, i) => `<div class="hist-item"><button class="hist-btn" data-dhist="${i}">${esc(h.title)} ${profile.completedDocs.includes(h.id) ? '<span class="tab-check">✓</span>' : ""}</button><button class="hist-del" data-ddel="${esc(h.id)}">×</button></div>`).join("")
+            : `<p class="side-muted">${esc(t.dEmptyHist)}</p>`}
+        </div>
       </div>
 
-      <div class="side-card">
+      <div class="ledger-sec">
         <span class="kicker ok">${esc(t.dBadges)}</span>
-        <h3 style="margin-bottom:12px;">${profile.badges.length} / ${BADGE_DEFS.length}</h3>
-        <div class="badge-grid">${BADGE_DEFS.map(b => {
+        <h3>${profile.badges.length} / ${BADGE_DEFS.length}</h3>
+        ${BADGE_DEFS.map(b => {
           const earned = profile.badges.includes(b.id);
           const [bn, bd] = b[lang] || b.en;
-          return `<div class="badge-tile ${earned ? "earned" : ""}"><strong>${b.icon} ${esc(bn)}</strong><span>${esc(bd)}</span></div>`;
-        }).join("")}</div>
-      </div>
-    </div>
-
-    <div class="dash-grid">
-      <div class="side-card">
-        <span class="kicker">${esc(t.dBlockers)}</span>
-        <h3>${esc(t.dBlockers)}</h3>
-        ${blockers.length
-          ? blockers.map(([name, cnt]) => `<div class="hist-item"><button class="hist-btn" data-open-graph-q="${esc(name)}">${esc(name)}</button><span class="count-tag">×${cnt}</span></div>`).join("")
-          : `<p class="side-muted">${esc(t.dEmptyBlockers)}</p>`}
-      </div>
-
-      <div class="side-card">
-        <span class="kicker teal">${esc(t.dHistory)}</span>
-        <h3>${esc(t.dHistory)}</h3>
-        ${profile.history.length
-          ? profile.history.map((h, i) => `<div class="hist-item"><button class="hist-btn" data-dhist="${i}">${esc(h.title)} ${profile.completedDocs.includes(h.id) ? '<span class="tab-check">✓</span>' : ""}</button><button class="hist-del" data-ddel="${esc(h.id)}">×</button></div>`).join("")
-          : `<p class="side-muted">${esc(t.dEmptyHist)}</p>`}
+          return `<div class="milestone-row ${earned ? "earned" : ""}"><div><strong>${b.icon} ${esc(bn)}</strong><small>${esc(bd)}</small></div><span class="milestone-mark">${earned ? "✓" : "—"}</span></div>`;
+        }).join("")}
       </div>
     </div>
   `;

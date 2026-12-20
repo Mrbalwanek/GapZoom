@@ -1,4 +1,4 @@
-// Interactive force-directed Knowledge Graph on HiDPI Canvas (zero dependencies)
+// Interactive force-directed Knowledge Graph on HiDPI Canvas (spacious, non-overlapping)
 
 export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFilter }) {
   wrapEl.innerHTML = "";
@@ -11,22 +11,21 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
 
   const ctx = canvas.getContext("2d");
   let width = 800;
-  let height = 520;
+  let height = 540;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  // Camera state
   let camX = 0;
   let camY = 0;
-  let zoom = 1;
+  let zoom = 0.85;
 
-  // Initialize node positions smoothly in a circle around center
+  // Spread nodes cleanly in wide concentric rings
   const simNodes = nodes.map((n, i) => {
     const angle = (i / Math.max(nodes.length, 1)) * Math.PI * 2;
-    const radius = n.kind === "domain" ? 90 : n.kind === "prereq" ? 165 : 230;
+    const radius = n.kind === "domain" ? 190 : n.kind === "prereq" ? 290 : 390;
     return {
       ...n,
-      x: n.x ?? Math.cos(angle) * radius + (Math.random() - 0.5) * 20,
-      y: n.y ?? Math.sin(angle) * radius + (Math.random() - 0.5) * 20,
+      x: n.x ?? Math.cos(angle) * radius + (Math.random() - 0.5) * 30,
+      y: n.y ?? Math.sin(angle) * radius + (Math.random() - 0.5) * 30,
       vx: 0,
       vy: 0
     };
@@ -49,6 +48,62 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
   let rafId = null;
   let alpha = 1;
 
+  function tickPhysics() {
+    if (alpha < 0.015 && !dragged) return;
+    alpha *= 0.99;
+
+    const repulsion = 18000;
+    const springLen = 175;
+    const springK = 0.028;
+    const centerK = 0.0022;
+    const minDist = 88; // prevents label & node pile-ups
+
+    for (let i = 0; i < simNodes.length; i++) {
+      const a = simNodes[i];
+      for (let j = i + 1; j < simNodes.length; j++) {
+        const b = simNodes[j];
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        let d2 = dx * dx + dy * dy;
+        if (d2 < 1) { dx = 1; dy = 0.5; d2 = 1.25; }
+        const dist = Math.sqrt(d2);
+
+        let f = (repulsion / d2) * Math.max(alpha, 0.28);
+        if (dist < minDist) {
+          f += (minDist - dist) * 0.45;
+        }
+        const fx = (dx / dist) * f;
+        const fy = (dy / dist) * f;
+        if (a !== dragged) { a.vx -= fx; a.vy -= fy; }
+        if (b !== dragged) { b.vx += fx; b.vy += fy; }
+      }
+    }
+
+    for (const e of simEdges) {
+      const a = e.source, b = e.target;
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+      const diff = (dist - springLen) * springK;
+      const fx = (dx / dist) * diff;
+      const fy = (dy / dist) * diff;
+      if (a !== dragged) { a.vx += fx; a.vy += fy; }
+      if (b !== dragged) { b.vx -= fx; b.vy -= fy; }
+    }
+
+    for (const n of simNodes) {
+      if (n === dragged) { n.vx = 0; n.vy = 0; continue; }
+      n.vx = (n.vx - n.x * centerK) * 0.82;
+      n.vy = (n.vy - n.y * centerK) * 0.82;
+      n.x += n.vx;
+      n.y += n.vy;
+    }
+  }
+
+  // Pre-warm layout 110 steps so graph opens already cleanly separated
+  for (let step = 0; step < 110; step++) tickPhysics();
+  alpha = 0.25;
+
   function resize() {
     const rect = wrapEl.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
@@ -59,22 +114,37 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     canvas.height = Math.round(height * dpr);
   }
 
+  function autoFit() {
+    if (!simNodes.length) return;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const n of simNodes) {
+      if (n.x < minX) minX = n.x;
+      if (n.x > maxX) maxX = n.x;
+      if (n.y < minY) minY = n.y;
+      if (n.y > maxY) maxY = n.y;
+    }
+    const spanX = Math.max(200, maxX - minX + 180);
+    const spanY = Math.max(200, maxY - minY + 140);
+    camX = -(minX + maxX) / 2;
+    camY = -(minY + maxY) / 2;
+    zoom = Math.max(0.45, Math.min(1.1, Math.min(width / spanX, height / spanY)));
+  }
+
   const ro = new ResizeObserver(resize);
   ro.observe(wrapEl);
   resize();
+  autoFit();
 
   function getPalette() {
     const cs = getComputedStyle(document.documentElement);
     return {
       bg: cs.getPropertyValue("--card").trim() || "#fffdf9",
-      panel: cs.getPropertyValue("--panel").trim() || "#eae2da",
       ink: cs.getPropertyValue("--ink").trim() || "#1d1215",
-      muted: cs.getPropertyValue("--muted").trim() || "#6c5a5f",
+      muted: cs.getPropertyValue("--muted").trim() || "#66575c",
       line: cs.getPropertyValue("--line").trim() || "#d6cbc2",
       burg: cs.getPropertyValue("--burg").trim() || "#741529",
       teal: cs.getPropertyValue("--teal").trim() || "#175b61",
       ok: cs.getPropertyValue("--ok").trim() || "#1b6b4c",
-      mono: cs.getPropertyValue("--mono").trim() || "monospace",
       body: cs.getPropertyValue("--body").trim() || "sans-serif"
     };
   }
@@ -101,16 +171,16 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
   }
 
   function nodeRadius(n) {
-    if (n.kind === "domain") return 22;
-    if (n.kind === "prereq") return 16;
-    return 14;
+    if (n.kind === "domain") return 14;
+    if (n.kind === "prereq") return 11;
+    return 9;
   }
 
   function hitTest(wx, wy) {
     for (let i = simNodes.length - 1; i >= 0; i--) {
       const n = simNodes[i];
       if (!isVisible(n)) continue;
-      const r = nodeRadius(n) + 6;
+      const r = nodeRadius(n) + 8;
       const dx = wx - n.x;
       const dy = wy - n.y;
       if (dx * dx + dy * dy <= r * r) return n;
@@ -118,70 +188,19 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     return null;
   }
 
-  function tickPhysics() {
-    if (alpha < 0.015 && !dragged) return;
-    alpha *= 0.992;
-
-    const repulsion = 3600;
-    const springLen = 112;
-    const springK = 0.032;
-    const centerK = 0.008;
-
-    // Pairwise repulsion
-    for (let i = 0; i < simNodes.length; i++) {
-      const a = simNodes[i];
-      for (let j = i + 1; j < simNodes.length; j++) {
-        const b = simNodes[j];
-        let dx = b.x - a.x;
-        let dy = b.y - a.y;
-        let d2 = dx * dx + dy * dy;
-        if (d2 < 1) { dx = 0.5; dy = 0.5; d2 = 0.5; }
-        const dist = Math.sqrt(d2);
-        const f = (repulsion / d2) * alpha;
-        const fx = (dx / dist) * f;
-        const fy = (dy / dist) * f;
-        if (a !== dragged) { a.vx -= fx; a.vy -= fy; }
-        if (b !== dragged) { b.vx += fx; b.vy += fy; }
-      }
-    }
-
-    // Spring edges
-    for (const e of simEdges) {
-      const a = e.source, b = e.target;
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
-      const diff = (dist - springLen) * springK;
-      const fx = (dx / dist) * diff;
-      const fy = (dy / dist) * diff;
-      if (a !== dragged) { a.vx += fx; a.vy += fy; }
-      if (b !== dragged) { b.vx -= fx; b.vy -= fy; }
-    }
-
-    // Center pull & damping
-    for (const n of simNodes) {
-      if (n === dragged) { n.vx = 0; n.vy = 0; continue; }
-      n.vx = (n.vx - n.x * centerK) * 0.84;
-      n.vy = (n.vy - n.y * centerK) * 0.84;
-      n.x += n.vx;
-      n.y += n.vy;
-    }
-  }
-
   function draw() {
     const pal = getPalette();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
-    // Subtle background dot grid
     ctx.fillStyle = pal.line;
-    const step = 32;
+    const step = 36;
     const ox = ((width / 2 + camX * zoom) % step + step) % step;
     const oy = ((height / 2 + camY * zoom) % step + step) % step;
     for (let x = ox; x < width; x += step) {
       for (let y = oy; y < height; y += step) {
-        ctx.globalAlpha = 0.35;
-        ctx.fillRect(x, y, 1.5, 1.5);
+        ctx.globalAlpha = 0.28;
+        ctx.fillRect(x, y, 1.4, 1.4);
       }
     }
     ctx.globalAlpha = 1;
@@ -201,7 +220,6 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       }
     }
 
-    // Draw edges
     for (const e of simEdges) {
       const aVis = isVisible(e.source);
       const bVis = isVisible(e.target);
@@ -211,32 +229,30 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       ctx.moveTo(e.source.x, e.source.y);
       ctx.lineTo(e.target.x, e.target.y);
       ctx.strokeStyle = isHot ? pal.teal : pal.line;
-      ctx.lineWidth = isHot ? 2.4 / Math.sqrt(zoom) : 1.35 / Math.sqrt(zoom);
-      ctx.globalAlpha = activeId ? (isHot ? 0.95 : 0.16) : (aVis && bVis ? 0.72 : 0.18);
+      ctx.lineWidth = isHot ? 2.2 / Math.sqrt(zoom) : 1.15 / Math.sqrt(zoom);
+      ctx.globalAlpha = activeId ? (isHot ? 0.95 : 0.14) : (aVis && bVis ? 0.65 : 0.15);
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
 
-    // Draw nodes
+    // Nodes
     for (const n of simNodes) {
       const vis = isVisible(n);
       const dimmed = !vis || (activeId && !connected.has(n.id));
       const r = nodeRadius(n);
       const isSel = n.id === selectedId || n.id === hoveredId;
 
-      ctx.globalAlpha = dimmed ? 0.18 : 1;
+      ctx.globalAlpha = dimmed ? 0.16 : 1;
 
-      // Halo on selected / hovered
       if (isSel) {
         ctx.beginPath();
-        ctx.arc(n.x, n.y, r + 7, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, r + 6, 0, Math.PI * 2);
         ctx.fillStyle = n.kind === "prereq" ? pal.teal : n.status === "done" ? pal.ok : pal.burg;
-        ctx.globalAlpha = 0.2;
+        ctx.globalAlpha = 0.22;
         ctx.fill();
-        ctx.globalAlpha = dimmed ? 0.18 : 1;
+        ctx.globalAlpha = dimmed ? 0.16 : 1;
       }
 
-      // Node shape: diamond for prereq, circle for domain/topic
       ctx.beginPath();
       if (n.kind === "prereq") {
         ctx.moveTo(n.x, n.y - r);
@@ -248,33 +264,36 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
         ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       }
 
-      if (n.kind === "domain") {
-        ctx.fillStyle = pal.ink;
-        ctx.strokeStyle = pal.bg;
-        ctx.lineWidth = 2.5;
-      } else if (n.kind === "prereq") {
-        ctx.fillStyle = pal.teal;
-        ctx.strokeStyle = pal.bg;
-        ctx.lineWidth = 2;
-      } else if (n.status === "done") {
-        ctx.fillStyle = pal.ok;
-        ctx.strokeStyle = pal.bg;
-        ctx.lineWidth = 2;
-      } else {
-        ctx.fillStyle = pal.burg;
-        ctx.strokeStyle = pal.bg;
-        ctx.lineWidth = 2;
-      }
+      ctx.fillStyle = n.kind === "domain" ? pal.ink : n.kind === "prereq" ? pal.teal : n.status === "done" ? pal.ok : pal.burg;
+      ctx.strokeStyle = pal.bg;
+      ctx.lineWidth = 2;
       ctx.fill();
       ctx.stroke();
+    }
 
-      // Label below node
-      ctx.font = n.kind === "domain" ? `700 12.5px ${pal.body}` : `600 11px ${pal.body}`;
+    // Labels drawn on top with subtle backdrop pill for clean readability
+    for (const n of simNodes) {
+      const vis = isVisible(n);
+      const dimmed = !vis || (activeId && !connected.has(n.id));
+      if (dimmed && !vis) continue;
+      const r = nodeRadius(n);
+      ctx.globalAlpha = dimmed ? 0.16 : 1;
+      ctx.font = n.kind === "domain" ? `700 12px ${pal.body}` : `600 10.5px ${pal.body}`;
+      const label = n.label.length > 24 ? n.label.slice(0, 23) + "…" : n.label;
+      const tw = ctx.measureText(label).width + 10;
+      const ly = n.y + r + 5;
+
+      ctx.fillStyle = pal.bg;
+      ctx.globalAlpha = dimmed ? 0.12 : 0.86;
+      ctx.beginPath();
+      ctx.roundRect(n.x - tw / 2, ly - 1, tw, 16, 4);
+      ctx.fill();
+
+      ctx.globalAlpha = dimmed ? 0.18 : 1;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      ctx.fillStyle = pal.ink;
-      const label = n.label.length > 26 ? n.label.slice(0, 25) + "…" : n.label;
-      ctx.fillText(label, n.x, n.y + r + 6);
+      ctx.fillStyle = n.kind === "domain" ? pal.ink : n.kind === "prereq" ? pal.teal : pal.ink;
+      ctx.fillText(label, n.x, ly + 1);
     }
 
     ctx.restore();
@@ -287,7 +306,6 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
   }
   loop();
 
-  // Pointer interactions
   function onDown(e) {
     const pt = e.touches ? e.touches[0] : e;
     const wp = worldPos(pt.clientX, pt.clientY);
@@ -346,7 +364,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
   function onWheel(e) {
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    zoom = Math.max(0.45, Math.min(2.4, zoom * factor));
+    zoom = Math.max(0.38, Math.min(2.4, zoom * factor));
   }
 
   canvas.addEventListener("mousedown", onDown);
@@ -364,14 +382,15 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       selectedId = target.id;
       camX = -target.x;
       camY = -target.y;
-      zoom = 1.25;
+      zoom = 1.15;
       onSelectNode(target);
     },
     resetView() {
-      camX = 0; camY = 0; zoom = 1; alpha = 0.8;
+      autoFit();
+      alpha = 0.35;
     },
     zoomBy(f) {
-      zoom = Math.max(0.45, Math.min(2.4, zoom * f));
+      zoom = Math.max(0.38, Math.min(2.4, zoom * f));
     },
     destroy() {
       if (rafId) cancelAnimationFrame(rafId);

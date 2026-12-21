@@ -1,4 +1,4 @@
-const MODEL = "gemini-3.5-flash-lite";
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 
 const ALLOWED_LANGS = {
   en: "English",
@@ -36,7 +36,7 @@ Return ONLY valid JSON matching this exact structure:
       "after_sentence": 0,
       "gap_label": "Short 4-7 word hook explaining the jump",
       "level1_bridge": "The missing causal step between sentence 0 and 1 (2-3 crisp sentences, plain language).",
-      "check_question": "1 genuine prediction/intuition question the student tries BEFORE reading level1_bridge.",
+      "check_question": "1 quick intuition-check question to verify understanding.",
       "options": [
         { "text": "Correct, precise reasoning", "correct": true },
         { "text": "Plausible misconception of similar length and tone", "correct": false },
@@ -58,14 +58,14 @@ Return ONLY valid JSON matching this exact structure:
   }
 }
 
-STRICT QUANTITY, DIFFICULTY & ACCURACY RULES:
+STRICT QUANTITY & ACCURACY RULES:
 - Select ${targets.minS} to ${targets.maxS} key sequential sentences spanning the ENTIRE input passage.
 - Copy every string in "sentences" EXACTLY character-for-character from INPUT TEXT. Do NOT translate, paraphrase, fix, or invent words.
 - Create ${targets.minG} to ${targets.maxG} DISTINCT gaps spread across different sentence transitions ("after_sentence" is 0-based index).
 - Extract ${targets.minJ} to ${targets.maxJ} exact terms/phrases present inside "sentences" for "jargon".
 - Provide ${targets.nodes - 1} to ${targets.nodes} short labels (1-2 concise words, max 22 chars each) in "flow_nodes".
-- Make wrong options genuinely plausible and similar in length/tone to the right option — NEVER write absurd, joke, or obviously false distractors!
-- Keep "domain" and "difficulty" in English from the allowed lists above so graph grouping stays consistent.
+- Make wrong options genuinely plausible and similar in length/tone to the right option.
+- Keep "domain" and "difficulty" in English from the allowed lists above.
 - Write "title", "flow_nodes", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in ${targetLang}.
 `;
 }
@@ -118,22 +118,34 @@ Return ONLY valid JSON:
 }
 `;
 
-async function callGeminiWithRetry(url, apiKey, bodyObj) {
-  const payload = JSON.stringify(bodyObj);
-  let apiRes;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    apiRes = await fetch(url, {
+async function callGeminiWithFallback(apiKey, userPrompt) {
+  const payload = JSON.stringify({
+    contents: [{ parts: [{ text: userPrompt }] }],
+    generationConfig: {
+      responseMimeType: "application/json"
+    }
+  });
+
+  let lastStatus = 502;
+  let lastErr = "Gemini request failed.";
+
+  for (const model of MODELS) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+    const apiRes = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: payload
     });
-    if ((apiRes.status === 503 || apiRes.status === 429) && attempt === 0) {
-      await new Promise((r) => setTimeout(r, 900));
-      continue;
-    }
+    if (apiRes.ok) return apiRes;
+
+    lastStatus = apiRes.status;
+    lastErr = (await apiRes.text()).slice(0, 160);
+    // Switch immediately to backup lite model on overload / rate limit
+    if (apiRes.status === 503 || apiRes.status === 429) continue;
     break;
   }
-  return apiRes;
+
+  return { ok: false, status: lastStatus, text: async () => lastErr };
 }
 
 module.exports = async (req, res) => {
@@ -196,15 +208,7 @@ module.exports = async (req, res) => {
       userPrompt = `${buildAnalyzePrompt(targets, targetLang)}\n\nINPUT TEXT (${text.length} chars):\n"""\n${text}\n"""\n\nREMINDER: Copy "sentences" EXACTLY verbatim from INPUT TEXT. Write all explanations and questions strictly in ${targetLang}.`;
     }
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-    const apiRes = await callGeminiWithRetry(url, apiKey, {
-      contents: [{ parts: [{ text: userPrompt }] }],
-      generationConfig: {
-        responseMimeType: "application/json",
-        temperature: 0.2
-      }
-    });
-
+    const apiRes = await callGeminiWithFallback(apiKey, userPrompt);
     if (!apiRes.ok) {
       const errText = await apiRes.text();
       return res.status(502).json({ ok: false, error: `Gemini API error (${apiRes.status}): ${errText.slice(0, 160)}` });

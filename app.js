@@ -79,18 +79,16 @@ const UI = {
     followupTitle: "Still unclear? Ask one focused question:",
     followupPh: "e.g. Why doesn't the charge just stay balanced?",
     followupBtn: "Ask", followupLoading: "Thinking...",
-    gapBtn: "Unfold skipped step", openTag: "PREDICT",
-    predictTag: "Predict before reveal",
-    predictHint: "Try answering first — the hidden bridge unlocks after your guess.",
+    gapBtn: "Unfold skipped step", openTag: "OPEN",
     l1: "Level 1 · Hidden bridge",
     simplifyBtn: "Still confused? Explain like I'm 10",
     simplifyLoading: "Simplifying...", simplifyTag: "10-year-old version",
     check: "Prediction:",
-    wrong: "Marked for review — read the hidden bridge now unlocked below, then try again (+10 XP recovery).",
+    wrong: "Marked for review — reread the bridge above and try again (+10 XP recovery).",
     l2: "Level 2 · Full mechanism",
     radar: "Root blocker",
     waitTitle: "Click a gap bar",
-    waitDesc: "Predict the skipped step between sentences to see which missing prerequisite actually blocked you.",
+    waitDesc: "Unfold a gap between sentences to see which missing prerequisite actually blocked you.",
     briefBtn: "Teach this prerequisite (30s) →", briefLoading: "Preparing brief...", briefTag: "30-second brief",
     analogy: "Analogy", rule: "Rule", example: "Example",
     trTag: "Transfer Check", trLock: "Unlocks once you pass an intuition check.",
@@ -153,18 +151,16 @@ const UI = {
     followupTitle: "Nadal czegoś nie łapiesz? Zadaj krótkie pytanie:",
     followupPh: "np. Czemu ten ładunek sam się nie wyrównuje?",
     followupBtn: "Zapytaj", followupLoading: "Myślę...",
-    gapBtn: "Rozwiń pominięty krok", openTag: "ZGADNIJ",
-    predictTag: "Najpierw przewidź",
-    predictHint: "Spróbuj odpowiedzieć najpierw — ukryty krok odsłoni się dopiero po Twoim strzale.",
+    gapBtn: "Rozwiń pominięty krok", openTag: "OTWÓRZ",
     l1: "Poziom 1 · Ukryty krok",
     simplifyBtn: "Nadal nie kumam? Wyjaśnij jak 10-latkowi",
     simplifyLoading: "Upraszczam...", simplifyTag: "Jak dla 10-latka",
     check: "Pytanie:",
-    wrong: "Do powtórki — odsłoniłem niżej brakujący krok. Spróbuj ponownie (+10 XP).",
+    wrong: "Do powtórki — zerknij wyżej na brakujący krok i spróbuj ponownie (+10 XP).",
     l2: "Poziom 2 · Pełne zrozumienie",
     radar: "Prawdziwa blokada",
     waitTitle: "Kliknij lukę w tekście",
-    waitDesc: "Przewidź pominięty krok między zdaniami, aby odkryć prawdziwą brakującą podstawę.",
+    waitDesc: "Rozwiń lukę między zdaniami, aby odkryć prawdziwą brakującą podstawę.",
     briefBtn: "Wyjaśnij tę podstawę (30s) →", briefLoading: "Przygotowuję...", briefTag: "Skrót w 30 sekund",
     analogy: "Analogia", rule: "Zasada", example: "Przykład",
     trTag: "Transfer Check", trLock: "Odblokuje się po zaliczeniu pytania w luce.",
@@ -217,13 +213,12 @@ const UI = {
     beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", claritySaved: "Mejora:",
     followupTitle: "¿Aún dudas? Pregunta:", followupPh: "ej. ¿Por qué no se equilibra solo?",
     followupBtn: "Preguntar", followupLoading: "Pensando...",
-    gapBtn: "Abrir paso omitido", openTag: "PREDECIR",
-    predictTag: "Predice antes de ver", predictHint: "Responde primero para desbloquear el puente.",
+    gapBtn: "Abrir paso omitido", openTag: "ABRIR",
     l1: "Nivel 1 · Puente oculto",
     simplifyBtn: "¿Aún confuso? Como para 10 años", simplifyLoading: "Simplificando...", simplifyTag: "Para 10 años",
-    check: "Pregunta:", wrong: "Para repasar — lee el puente abajo y reintenta (+10 XP).",
+    check: "Pregunta:", wrong: "Para repasar — relee el puente arriba y reintenta (+10 XP).",
     l2: "Nivel 2 · Mecanismo completo",
-    radar: "Bloqueo principal", waitTitle: "Pulsa un hueco", waitDesc: "Predice el paso omitido.",
+    radar: "Bloqueo principal", waitTitle: "Pulsa un hueco", waitDesc: "Abre un hueco para ver qué base te faltaba.",
     briefBtn: "Explicar base (30s) →", briefLoading: "Cargando...", briefTag: "Resumen 30s",
     analogy: "Analogía", rule: "Regla", example: "Ejemplo",
     trTag: "Transfer Check", trLock: "Se desbloquea tras superar un check.",
@@ -268,13 +263,12 @@ const UI = {
     beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", claritySaved: "Zuwachs:",
     followupTitle: "Noch unklar? Kurze Rückfrage:", followupPh: "z.B. Warum gleicht es sich nicht aus?",
     followupBtn: "Fragen", followupLoading: "Denke...",
-    gapBtn: "Schritt öffnen", openTag: "RATEN",
-    predictTag: "Erst vorhersagen", predictHint: "Antworte zuerst, um die Brücke freizuschalten.",
+    gapBtn: "Schritt öffnen", openTag: "ÖFFNEN",
     l1: "Stufe 1 · Fehlende Brücke",
     simplifyBtn: "Noch unklar? Für 10-Jährige", simplifyLoading: "Vereinfache...", simplifyTag: "Für 10-Jährige",
-    check: "Frage:", wrong: "Zum Wiederholen — lies die Brücke unten (+10 XP).",
+    check: "Frage:", wrong: "Zum Wiederholen — lies die Brücke oben (+10 XP).",
     l2: "Stufe 2 · Voller Mechanismus",
-    radar: "Kernblockade", waitTitle: "Lücke öffnen", waitDesc: "Vorhersage treffen, um die Grundlage zu sehen.",
+    radar: "Kernblockade", waitTitle: "Lücke öffnen", waitDesc: "Öffne eine Lücke, um die fehlende Grundlage zu sehen.",
     briefBtn: "Grundlage (30s) →", briefLoading: "Lädt...", briefTag: "30s-Überblick",
     analogy: "Analogie", rule: "Regel", example: "Beispiel",
     trTag: "Transfer Check", trLock: "Nach dem Check freigeschaltet.",
@@ -1101,19 +1095,22 @@ function render() {
         if (!st.openGaps.has(g.idx)) {
           bodyHtml += `<button class="gap-btn" data-open-gap="${g.idx}"><span>${esc(g.gap_label || t.gapBtn)}</span><span class="zoom-tag">${esc(t.openTag)}</span></button>`;
         } else {
-          // PREDICT FIRST: reveal level1_bridge ONLY after first attempt (wrong or right)!
           const isDeep = st.deepGaps.has(g.idx);
           const wrongs = st.wrongSet[g.idx] || [];
-          const hasAttempted = isDeep || wrongs.length > 0;
           const simpText = st.simplified[g.idx];
           const simpLoading = !!st.simpLoading[g.idx];
 
           bodyHtml += `
             <div class="zoom-box">
-              <div class="check" style="margin-top:0;padding-top:0;border-top:none;">
-                <span class="kicker">${esc(t.predictTag)}</span>
-                <strong>${esc(g.check_question)}</strong>
-                ${!hasAttempted ? `<p class="side-muted" style="margin:4px 0 6px;font-size:0.84rem;">${esc(t.predictHint)}</p>` : ""}
+              <span class="kicker">${esc(t.l1)}</span>
+              <p>${esc(g.level1_bridge)}</p>
+              <div class="simplify-row">
+                ${!simpText
+                  ? `<button type="button" class="link-btn" data-simplify="${g.idx}" ${simpLoading ? "disabled" : ""}>${esc(simpLoading ? t.simplifyLoading : t.simplifyBtn)}</button>`
+                  : `<div class="simplify-box"><span class="kicker ink">${esc(t.simplifyTag)}</span><p style="margin:4px 0 0;">${esc(simpText)}</p></div>`}
+              </div>
+              <div class="check">
+                <strong>${esc(t.check)}</strong> ${esc(g.check_question)}
                 <div class="opt-stack">
                   ${(g.options || []).map((o, i) => {
                     const isWrong = wrongs.includes(i);
@@ -1122,16 +1119,6 @@ function render() {
                 </div>
                 ${!isDeep && wrongs.length ? `<div class="msg">${esc(t.wrong)}</div>` : ""}
               </div>
-              ${hasAttempted ? `
-                <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);">
-                  <span class="kicker">${esc(t.l1)}</span>
-                  <p>${esc(g.level1_bridge)}</p>
-                  <div class="simplify-row">
-                    ${!simpText
-                      ? `<button type="button" class="link-btn" data-simplify="${g.idx}" ${simpLoading ? "disabled" : ""}>${esc(simpLoading ? t.simplifyLoading : t.simplifyBtn)}</button>`
-                      : `<div class="simplify-box"><span class="kicker ink">${esc(t.simplifyTag)}</span><p style="margin:4px 0 0;">${esc(simpText)}</p></div>`}
-                  </div>
-                </div>` : ""}
               ${isDeep ? `<div class="deep-box"><span class="kicker ok">${esc(t.l2)}</span><p>${esc(g.level2_deep)}</p></div>` : ""}
             </div>`;
         }

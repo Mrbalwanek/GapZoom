@@ -16,11 +16,13 @@ function getTargetsForLength(len) {
 function buildAnalyzePrompt(targets, targetLang) {
   return `
 You are an expert educator building an inline "Zoomable Explanation" for a student who gets stuck between sentences.
-Break the input text into sequential key sentences and expose the hidden mental bridges, jargon, causal flow nodes, and missing prerequisites.
+Break the input text into sequential key sentences and expose the hidden mental bridges, jargon, causal flow nodes, domain, difficulty, and missing prerequisites.
 
 Return ONLY valid JSON matching this exact structure:
 {
   "title": "Short 2-5 word topic label",
+  "domain": "One of: Biology | Physics | Economics | History | AI & CS | Math | Psychology | Literature | Other",
+  "difficulty": "One of: Intro | Intermediate | Dense",
   "flow_nodes": ["Step 1", "Step 2", "Step 3", "Step 4"],
   "sentences": [
     "Sentence 1 copied verbatim character-for-character from INPUT TEXT.",
@@ -34,11 +36,11 @@ Return ONLY valid JSON matching this exact structure:
       "after_sentence": 0,
       "gap_label": "Short 4-7 word hook explaining the jump",
       "level1_bridge": "The missing causal step between sentence 0 and 1 (2-3 crisp sentences, plain language).",
-      "check_question": "1 quick intuition-check question before unlocking level 2.",
+      "check_question": "1 genuine prediction/intuition question the student tries BEFORE reading level1_bridge.",
       "options": [
-        { "text": "Plausible correct intuition", "correct": true },
-        { "text": "Common misconception 1", "correct": false },
-        { "text": "Common misconception 2", "correct": false }
+        { "text": "Correct, precise reasoning", "correct": true },
+        { "text": "Plausible misconception of similar length and tone", "correct": false },
+        { "text": "Second plausible misconception of similar length and tone", "correct": false }
       ],
       "level2_deep": "Clear deeper 'aha!' mechanism showing the full cause-and-effect (2 sentences).",
       "root_cause": "Domain: Specific Missing Prerequisite",
@@ -49,21 +51,22 @@ Return ONLY valid JSON matching this exact structure:
     "question": "1 brand-new short scenario testing if the student can apply the main root concept somewhere else.",
     "options": [
       { "text": "Correct transfer answer", "correct": true },
-      { "text": "Plausible wrong answer 1", "correct": false },
-      { "text": "Plausible wrong answer 2", "correct": false }
+      { "text": "Plausible wrong transfer answer 1 (similar length)", "correct": false },
+      { "text": "Plausible wrong transfer answer 2 (similar length)", "correct": false }
     ],
     "explanation": "1-2 sentences explaining why."
   }
 }
 
-STRICT QUANTITY & ACCURACY RULES:
-- Select ${targets.minS} to ${targets.maxS} key sequential sentences spanning the ENTIRE input passage (beginning, middle, end).
+STRICT QUANTITY, DIFFICULTY & ACCURACY RULES:
+- Select ${targets.minS} to ${targets.maxS} key sequential sentences spanning the ENTIRE input passage.
 - Copy every string in "sentences" EXACTLY character-for-character from INPUT TEXT. Do NOT translate, paraphrase, fix, or invent words.
-- Create ${targets.minG} to ${targets.maxG} DISTINCT gaps spread across different sentence transitions ("after_sentence" is 0-based index, max value = sentences.length - 1).
+- Create ${targets.minG} to ${targets.maxG} DISTINCT gaps spread across different sentence transitions ("after_sentence" is 0-based index).
 - Extract ${targets.minJ} to ${targets.maxJ} exact terms/phrases present inside "sentences" for "jargon".
-- Provide ${targets.nodes - 1} to ${targets.nodes} short labels (1-2 concise words, max 22 characters each) in "flow_nodes" representing the causal chain of this specific text.
-- Provide exactly 3 options per question (1 true, 2 realistic misconceptions).
-- Write "title", "flow_nodes", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in ${targetLang}. Do NOT reply in English unless target language is English.
+- Provide ${targets.nodes - 1} to ${targets.nodes} short labels (1-2 concise words, max 22 chars each) in "flow_nodes".
+- Make wrong options genuinely plausible and similar in length/tone to the right option — NEVER write absurd, joke, or obviously false distractors!
+- Keep "domain" and "difficulty" in English from the allowed lists above so graph grouping stays consistent.
+- Write "title", "flow_nodes", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in ${targetLang}.
 `;
 }
 
@@ -95,12 +98,6 @@ Return ONLY valid JSON:
 
 const COMPARE_PROMPT = `
 Compare a SOURCE text (textbook/lecture) against a STUDENT/AI text (notes or AI summary).
-Identify:
-1) solid: concepts covered accurately in the notes (1 to 3 items),
-2) blind_spots: important causal steps or facts in SOURCE that are missing or too vague in NOTES (1 to 4 items),
-3) conflicts: oversimplifications, skipped caveats, or factual errors in NOTES compared to SOURCE (0 to 3 items).
-Also output a coverage_score (0 to 100 integer) and a 1-2 sentence verdict summary.
-
 Return ONLY valid JSON:
 {
   "coverage_score": 65,
@@ -108,6 +105,16 @@ Return ONLY valid JSON:
   "solid": [{ "concept": "Short name", "note": "What was captured well" }],
   "blind_spots": [{ "concept": "Missing concept", "why_it_matters": "Why skipping this hurts understanding" }],
   "conflicts": [{ "claim": "Flawed/vague claim in notes", "correction": "What the source actually says" }]
+}
+`;
+
+const BRIDGE_PROMPT = `
+Find the deepest, genuinely meaningful structural or conceptual bridge connecting two different learning topics.
+Return ONLY valid JSON:
+{
+  "principle": "Short 2-4 word shared principle name",
+  "explanation": "2-3 crisp sentences showing the exact shared mechanism linking Concept A and Concept B.",
+  "example": "1 short sentence showing a third real-life place where this same principle appears."
 }
 `;
 
@@ -170,6 +177,13 @@ module.exports = async (req, res) => {
         return res.status(400).json({ ok: false, error: "Texts exceed limit (max 3500 Source, 2500 Notes)." });
       }
       userPrompt = `${COMPARE_PROMPT}\n\nSOURCE TEXT:\n"""\n${sourceText}\n"""\n\nNOTES / AI SUMMARY:\n"""\n${notesText}\n"""\n\nCRITICAL: Write ALL JSON values strictly in ${targetLang}.`;
+    } else if (mode === "bridge") {
+      const a = String(body.nodeA || "").slice(0, 160);
+      const b = String(body.nodeB || "").slice(0, 160);
+      const da = String(body.descA || "").slice(0, 300);
+      const db = String(body.descB || "").slice(0, 300);
+      if (!a || !b) return res.status(400).json({ ok: false, error: "Select two nodes to bridge." });
+      userPrompt = `${BRIDGE_PROMPT}\n\nConcept A: ${a} (${da})\nConcept B: ${b} (${db})\n\nCRITICAL: Write ALL JSON values strictly in ${targetLang}.`;
     } else {
       const text = String(body.text || "").trim();
       if (text.length < 25) {
@@ -179,7 +193,7 @@ module.exports = async (req, res) => {
         return res.status(400).json({ ok: false, error: "Text is too long (max 5000 characters)." });
       }
       const targets = getTargetsForLength(text.length);
-      userPrompt = `${buildAnalyzePrompt(targets, targetLang)}\n\nINPUT TEXT (${text.length} chars):\n"""\n${text}\n"""\n\nREMINDER: Copy "sentences" EXACTLY verbatim from INPUT TEXT without typos or language mixing. Write all explanations and questions strictly in ${targetLang}.`;
+      userPrompt = `${buildAnalyzePrompt(targets, targetLang)}\n\nINPUT TEXT (${text.length} chars):\n"""\n${text}\n"""\n\nREMINDER: Copy "sentences" EXACTLY verbatim from INPUT TEXT. Write all explanations and questions strictly in ${targetLang}.`;
     }
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
@@ -187,7 +201,7 @@ module.exports = async (req, res) => {
       contents: [{ parts: [{ text: userPrompt }] }],
       generationConfig: {
         responseMimeType: "application/json",
-        temperature: 0.15
+        temperature: 0.2
       }
     });
 

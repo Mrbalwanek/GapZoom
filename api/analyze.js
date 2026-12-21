@@ -36,9 +36,9 @@ Return ONLY valid JSON matching this exact structure:
       "after_sentence": 0,
       "gap_label": "Short 4-7 word hook explaining the jump",
       "level1_bridge": "The missing causal step between sentence 0 and 1 (2-3 crisp sentences, plain language).",
-      "check_question": "1 quick intuition-check question to verify understanding.",
+      "check_question": "1 'What happens if X changes, stops, or reverses?' consequence question that forces applying level1_bridge instead of matching words from it.",
       "options": [
-        { "text": "Correct, precise reasoning", "correct": true },
+        { "text": "Correct causal consequence", "correct": true },
         { "text": "Plausible misconception of similar length and tone", "correct": false },
         { "text": "Second plausible misconception of similar length and tone", "correct": false }
       ],
@@ -48,7 +48,7 @@ Return ONLY valid JSON matching this exact structure:
     }
   ],
   "transfer_check": {
-    "question": "1 brand-new short scenario testing if the student can apply the main root concept somewhere else.",
+    "question": "1 clear, natural 2-sentence everyday scenario in TARGET_LANG testing if the student can apply the main root rule in a completely different situation.",
     "options": [
       { "text": "Correct transfer answer", "correct": true },
       { "text": "Plausible wrong transfer answer 1 (similar length)", "correct": false },
@@ -58,13 +58,14 @@ Return ONLY valid JSON matching this exact structure:
   }
 }
 
-STRICT QUANTITY & ACCURACY RULES:
+STRICT QUANTITY, QUALITY & LANGUAGE RULES:
 - Select ${targets.minS} to ${targets.maxS} key sequential sentences spanning the ENTIRE input passage.
 - Copy every string in "sentences" EXACTLY character-for-character from INPUT TEXT. Do NOT translate, paraphrase, fix, or invent words.
 - Create ${targets.minG} to ${targets.maxG} DISTINCT gaps spread across different sentence transitions ("after_sentence" is 0-based index).
 - Extract ${targets.minJ} to ${targets.maxJ} exact terms/phrases present inside "sentences" for "jargon".
 - Provide ${targets.nodes - 1} to ${targets.nodes} short labels (1-2 concise words, max 22 chars each) in "flow_nodes".
-- Make wrong options genuinely plausible and similar in length/tone to the right option.
+- For "check_question", NEVER ask the student to repeat or match keywords from "level1_bridge". Always ask a causal consequence ("What happens if...?") where ALL 3 options sound realistic and plausible (no joke or absurd options).
+- For "transfer_check", write natural, idiomatic ${targetLang} phrasing (never clunky literal translation) so the scenario is crystal clear.
 - Keep "domain" and "difficulty" in English from the allowed lists above.
 - Write "title", "flow_nodes", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in ${targetLang}.
 `;
@@ -121,9 +122,7 @@ Return ONLY valid JSON:
 async function callGeminiWithFallback(apiKey, userPrompt) {
   const payload = JSON.stringify({
     contents: [{ parts: [{ text: userPrompt }] }],
-    generationConfig: {
-      responseMimeType: "application/json"
-    }
+    generationConfig: { responseMimeType: "application/json" }
   });
 
   let lastStatus = 502;
@@ -137,10 +136,8 @@ async function callGeminiWithFallback(apiKey, userPrompt) {
       body: payload
     });
     if (apiRes.ok) return apiRes;
-
     lastStatus = apiRes.status;
     lastErr = (await apiRes.text()).slice(0, 160);
-    // Switch immediately to backup lite model on overload / rate limit
     if (apiRes.status === 503 || apiRes.status === 429) continue;
     break;
   }
@@ -149,14 +146,9 @@ async function callGeminiWithFallback(apiKey, userPrompt) {
 }
 
 module.exports = async (req, res) => {
-  if (req.method !== "POST") {
-    return res.status(405).json({ ok: false, error: "Method not allowed" });
-  }
-
+  if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method not allowed" });
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return res.status(500).json({ ok: false, error: "Server GEMINI_API_KEY is not configured." });
-  }
+  if (!apiKey) return res.status(500).json({ ok: false, error: "Server GEMINI_API_KEY is not configured." });
 
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
@@ -182,30 +174,20 @@ module.exports = async (req, res) => {
     } else if (mode === "compare") {
       const sourceText = String(body.sourceText || "").trim();
       const notesText = String(body.notesText || "").trim();
-      if (sourceText.length < 25 || notesText.length < 15) {
-        return res.status(400).json({ ok: false, error: "Provide both Source text (25+ chars) and Notes (15+ chars)." });
-      }
-      if (sourceText.length > 3500 || notesText.length > 2500) {
-        return res.status(400).json({ ok: false, error: "Texts exceed limit (max 3500 Source, 2500 Notes)." });
-      }
+      if (sourceText.length < 25 || notesText.length < 15) return res.status(400).json({ ok: false, error: "Provide both Source text (25+ chars) and Notes (15+ chars)." });
+      if (sourceText.length > 3500 || notesText.length > 2500) return res.status(400).json({ ok: false, error: "Texts exceed limit (max 3500 Source, 2500 Notes)." });
       userPrompt = `${COMPARE_PROMPT}\n\nSOURCE TEXT:\n"""\n${sourceText}\n"""\n\nNOTES / AI SUMMARY:\n"""\n${notesText}\n"""\n\nCRITICAL: Write ALL JSON values strictly in ${targetLang}.`;
     } else if (mode === "bridge") {
-      const a = String(body.nodeA || "").slice(0, 160);
-      const b = String(body.nodeB || "").slice(0, 160);
-      const da = String(body.descA || "").slice(0, 300);
-      const db = String(body.descB || "").slice(0, 300);
+      const a = String(body.nodeA || "").slice(0, 160), b = String(body.nodeB || "").slice(0, 160);
+      const da = String(body.descA || "").slice(0, 300), db = String(body.descB || "").slice(0, 300);
       if (!a || !b) return res.status(400).json({ ok: false, error: "Select two nodes to bridge." });
       userPrompt = `${BRIDGE_PROMPT}\n\nConcept A: ${a} (${da})\nConcept B: ${b} (${db})\n\nCRITICAL: Write ALL JSON values strictly in ${targetLang}.`;
     } else {
       const text = String(body.text || "").trim();
-      if (text.length < 25) {
-        return res.status(400).json({ ok: false, error: "Paste at least 25 characters (2+ sentences work best)." });
-      }
-      if (text.length > 5000) {
-        return res.status(400).json({ ok: false, error: "Text is too long (max 5000 characters)." });
-      }
+      if (text.length < 25) return res.status(400).json({ ok: false, error: "Paste at least 25 characters (2+ sentences work best)." });
+      if (text.length > 5000) return res.status(400).json({ ok: false, error: "Text is too long (max 5000 characters)." });
       const targets = getTargetsForLength(text.length);
-      userPrompt = `${buildAnalyzePrompt(targets, targetLang)}\n\nINPUT TEXT (${text.length} chars):\n"""\n${text}\n"""\n\nREMINDER: Copy "sentences" EXACTLY verbatim from INPUT TEXT. Write all explanations and questions strictly in ${targetLang}.`;
+      userPrompt = `${buildAnalyzePrompt(targets, targetLang).replaceAll("TARGET_LANG", targetLang)}\n\nINPUT TEXT (${text.length} chars):\n"""\n${text}\n"""\n\nREMINDER: Copy "sentences" EXACTLY verbatim from INPUT TEXT. Write all explanations and questions strictly in ${targetLang}.`;
     }
 
     const apiRes = await callGeminiWithFallback(apiKey, userPrompt);
@@ -216,9 +198,7 @@ module.exports = async (req, res) => {
 
     const raw = await apiRes.json();
     const textOut = raw?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!textOut) {
-      return res.status(502).json({ ok: false, error: "Empty response from AI model." });
-    }
+    if (!textOut) return res.status(502).json({ ok: false, error: "Empty response from AI model." });
 
     return res.status(200).json({ ok: true, data: JSON.parse(textOut) });
   } catch (err) {

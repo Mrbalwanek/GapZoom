@@ -15,7 +15,7 @@ const LEVELS = [
 
 const BADGE_DEFS = [
   { id: "first_gap", icon: "⊕", en: ["First Zoom", "Open your first hidden gap"], pl: ["Pierwszy Zoom", "Otwórz pierwszą lukę"], es: ["Primer Zoom", "Abre tu primer hueco"], de: ["Erster Zoom", "Öffne deine erste Lücke"] },
-  { id: "first_transfer", icon: "⇄", en: ["First Transfer", "Pass a Transfer Check"], pl: ["Pierwszy Transfer", "Zalicz Transfer Check"], es: ["Primera Transf.", "Supera un Transfer"], de: ["Erster Transfer", "Transfer bestanden"] },
+  { id: "first_transfer", icon: "⇄", en: ["First Transfer", "Pass a Transfer Check"], pl: ["Pierwszy Transfer", "Zalicz nową sytuację"], es: ["Primera Transf.", "Supera nueva situación"], de: ["Erster Transfer", "Transfer bestanden"] },
   { id: "clean_sweep", icon: "★", en: ["Clean Sweep", "Master a map with zero misses"], pl: ["Bez Pomyłki", "Opanuj mapę bez błędu"], es: ["Sin Fallos", "Domina un mapa perfecto"], de: ["Fehlerfrei", "Karte ohne Fehler gemeistert"] },
   { id: "pdf_diver", icon: "▤", en: ["PDF Diver", "Analyze text from a PDF"], pl: ["Czytacz PDF", "Zanalizuj tekst z PDF"], es: ["Lector PDF", "Analiza un PDF"], de: ["PDF-Taucher", "PDF analysiert"] },
   { id: "polyglot", icon: "◎", en: ["Polyglot", "Use GapZoom in 2+ languages"], pl: ["Poliglota", "Użyj 2+ języków"], es: ["Políglota", "Usa 2+ idiomas"], de: ["Polyglott", "2+ Sprachen genutzt"] },
@@ -59,6 +59,7 @@ const UI = {
     dropLabel: "Click or drop a file here (.txt, .md, .pdf)",
     dropSub: "Max 3 MB PDF / 300 KB text · processed locally in your browser",
     pdfReading: "Reading PDF...",
+    pdfReadOk: (pages, name, chars) => `✓ Read ${pages} page${pages === 1 ? "" : "s"} from ${name} (${chars} chars ready)`,
     pdfScanned: "This PDF has no selectable text (looks like a scanned image). Please paste text instead.",
     pdfPickLabel: "PDF PAGE:", pdfAllBtn: "Start (auto)",
     fileErrType: "Only .txt, .md, and .pdf files are supported.",
@@ -73,6 +74,7 @@ const UI = {
     kickerSample: "Interactive example", kickerAI: "Live AI map",
     viewOrig: "Original", viewZoom: "GapZoom", resetMap: "Reset",
     remapBtn: "↻ Regenerate in EN",
+    firstHint: "Tip: Click any underlined word for a quick definition, or click the colored bar between sentences to see the hidden step.",
     beforeClarity: "Before zooming — how clear is this?",
     afterClarity: "Now — how clear is it?",
     claritySaved: "Shift:",
@@ -83,8 +85,8 @@ const UI = {
     l1: "Level 1 · Hidden bridge",
     simplifyBtn: "Still confused? Explain like I'm 10",
     simplifyLoading: "Simplifying...", simplifyTag: "10-year-old version",
-    check: "Prediction:",
-    wrong: "Marked for review — reread the bridge above and try again (+10 XP recovery).",
+    check: "Apply it:",
+    wrong: "Marked for review — reread the step above and try again (+10 XP recovery).",
     l2: "Level 2 · Full mechanism",
     radar: "Root blocker",
     waitTitle: "Click a gap bar",
@@ -94,6 +96,7 @@ const UI = {
     trTag: "Transfer Check", trLock: "Unlocks once you pass an intuition check.",
     trTitle: "New context, same rule",
     trOk: "Mastered! Transfer verified —", trBad: "Needs review —",
+    copyNotesBtn: "Copy study notes (Markdown)", copyNotesOk: "Study notes copied ✓",
     statusMastered: "Mastered", statusReview: "Needs review",
     errShort: "Paste at least 2 sentences (25+ characters).",
     errLong: "Please trim your text to max 5000 characters before mapping.",
@@ -116,7 +119,7 @@ const UI = {
     dEmptyHist: "Analyze a custom text or PDF to save it here.",
     dExport: "Export .json", dImport: "Import .json", dCopyEval: "Copy Test Summary", dReset: "Reset",
     dResetConfirm: "Reset all local XP, badges, bridges, progress, streak, and history?",
-    toastTerm: "Term decoded", toastGap: "Gap opened", toastInt: "First-try prediction!",
+    toastTerm: "Term decoded", toastGap: "Gap unfolded", toastInt: "First-try intuition!",
     toastRec: "Recovery unlock", toastSimple: "Simplified analogy", toastBrief: "Prerequisite brief",
     toastTr: "Transfer verified", toastCompare: "Comparison complete", toastBridge: "New bridge mapped!",
     toastLvl: "Level up!", toastBadge: "Badge unlocked:", toastCopied: "Test summary copied ✓"
@@ -131,6 +134,7 @@ const UI = {
     dropLabel: "Kliknij lub upuść plik (.txt, .md, .pdf)",
     dropSub: "Maks. 3 MB PDF / 300 KB tekst · przetwarzane lokalnie w przeglądarce",
     pdfReading: "Odczytuję PDF...",
+    pdfReadOk: (pages, name, chars) => `✓ Odczytano ${pages} str. z ${name} (${chars} znaków gotowych)`,
     pdfScanned: "Ten PDF nie ma warstwy tekstu (wygląda jak skan/zdjęcie). Wklej tekst ręcznie.",
     pdfPickLabel: "STRONA PDF:", pdfAllBtn: "Początek",
     fileErrType: "Obsługiwane są tylko pliki .txt, .md oraz .pdf.",
@@ -141,10 +145,11 @@ const UI = {
     sampleText: "Komputery kwantowe wykorzystują kubity w stanie superpozycji, co pozwala badać wiele możliwości naraz. Jednak pomiar kubitu natychmiast sprowadza go do jednego zera lub jedynki, dlatego algorytmy kwantowe używają interferencji, aby wzmocnić poprawną odpowiedź przed odczytem.",
     close: "Zamknij",
     scanBtn: "Znajdź ukryte kroki →", scanning: "Analizuję tekst...",
-    scanSteps: ["Dzielenie zdań", "Szukanie luk logicznych", "Diagram i Transfer Check"],
-    labelSample: "Przykład interaktywny", kickerSample: "Interaktywny przykład", kickerAI: "Mapa AI na żywo",
+    scanSteps: ["Dzielenie zdań", "Szukanie luk logicznych", "Diagram i nowa sytuacja"],
+    kickerSample: "Interaktywny przykład", kickerAI: "Mapa AI na żywo",
     viewOrig: "Oryginał", viewZoom: "GapZoom", resetMap: "Reset",
     remapBtn: "↻ Wygeneruj po polsku",
+    firstHint: "Wskazówka: Kliknij podkreślone słowo, żeby zobaczyć prostą definicję, albo kliknij kolorowy pasek między zdaniami, żeby odkryć ukryty krok.",
     beforeClarity: "Przed zoomem — na ile to rozumiesz?",
     afterClarity: "A teraz — na ile jest jasne?",
     claritySaved: "Zmiana:",
@@ -155,17 +160,18 @@ const UI = {
     l1: "Poziom 1 · Ukryty krok",
     simplifyBtn: "Nadal nie kumam? Wyjaśnij jak 10-latkowi",
     simplifyLoading: "Upraszczam...", simplifyTag: "Jak dla 10-latka",
-    check: "Pytanie:",
-    wrong: "Do powtórki — zerknij wyżej na brakujący krok i spróbuj ponownie (+10 XP).",
+    check: "Zastosuj to:",
+    wrong: "Do powtórki — zerknij wyżej na wyjaśnienie i spróbuj ponownie (+10 XP).",
     l2: "Poziom 2 · Pełne zrozumienie",
     radar: "Prawdziwa blokada",
     waitTitle: "Kliknij lukę w tekście",
-    waitDesc: "Rozwiń lukę między zdaniami, aby odkryć prawdziwą brakującą podstawę.",
+    waitDesc: "Gdy rozwiniesz lukę między zdaniami, tutaj zobaczysz, której podstawy naprawdę brakuje.",
     briefBtn: "Wyjaśnij tę podstawę (30s) →", briefLoading: "Przygotowuję...", briefTag: "Skrót w 30 sekund",
     analogy: "Analogia", rule: "Zasada", example: "Przykład",
-    trTag: "Transfer Check", trLock: "Odblokuje się po zaliczeniu pytania w luce.",
+    trTag: "Sprawdź w nowej sytuacji", trLock: "Odblokuje się po zaliczeniu sprawdzenia w luce.",
     trTitle: "Nowa sytuacja, ta sama zasada",
-    trOk: "Opanowane! Transfer zaliczony —", trBad: "Do powtórki —",
+    trOk: "Opanowane! Zasada przeniesiona —", trBad: "Do powtórki —",
+    copyNotesBtn: "Kopiuj gotową notatkę (Markdown)", copyNotesOk: "Notatka skopiowana ✓",
     statusMastered: "Opanowane", statusReview: "Do powtórki",
     errShort: "Wklej przynajmniej 2 zdania (min. 25 znaków).",
     errLong: "Przytnij tekst do maksymalnie 5000 znaków.",
@@ -188,9 +194,9 @@ const UI = {
     dEmptyHist: "Zanalizuj własny tekst lub PDF, żeby zapisać go tutaj.",
     dExport: "Eksport .json", dImport: "Import .json", dCopyEval: "Kopiuj wynik testu", dReset: "Wyczyść",
     dResetConfirm: "Wyczyścić całe lokalne XP, odznaki, połączenia, postęp i historię?",
-    toastTerm: "Pojęcie rozszyfrowane", toastGap: "Luka otwarta", toastInt: "Trafione za 1. razem!",
+    toastTerm: "Pojęcie rozszyfrowane", toastGap: "Luka rozwinięta", toastInt: "Trafione za 1. razem!",
     toastRec: "Odblokowane po poprawce", toastSimple: "Prostsze wyjaśnienie", toastBrief: "Skrót podstawy",
-    toastTr: "Transfer zaliczony", toastCompare: "Porównanie gotowe", toastBridge: "Nowe połączenie dodane!",
+    toastTr: "Zasada przeniesiona", toastCompare: "Porównanie gotowe", toastBridge: "Nowe połączenie dodane!",
     toastLvl: "Awans poziomu!", toastBadge: "Nowa odznaka:", toastCopied: "Wynik testu skopiowany ✓"
   },
   es: {
@@ -199,30 +205,34 @@ const UI = {
     recent: "RECIENTES", paste: "+ Pegar o subir archivo",
     drawerKicker: "Análisis IA en vivo", drawerTitle: "Pega texto o adjunta apuntes",
     dropLabel: "Pulsa o suelta (.txt, .md, .pdf)", dropSub: "Máx. 3 MB PDF / 300 KB texto · local",
-    pdfReading: "Leyendo PDF...", pdfScanned: "PDF escaneado sin texto. Pega el texto.",
+    pdfReading: "Leyendo PDF...",
+    pdfReadOk: (pages, name, chars) => `✓ Leídas ${pages} pág. de ${name} (${chars} caracteres listos)`,
+    pdfScanned: "PDF escaneado sin texto. Pega el texto.",
     pdfPickLabel: "PÁGINA PDF:", pdfAllBtn: "Inicio",
     fileErrType: "Solo .txt, .md y .pdf.", fileErrSize: "Archivo demasiado grande.",
     fileTrimmed: "Primeros 5000 caracteres.", placeholder: "Pega un párrafo difícil...",
     fillSample: "Probar ejemplo cuántico",
     sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Cerrar", scanBtn: "Mapear pasos →", scanning: "Analizando...",
-    scanSteps: ["Separando frases", "Buscando saltos", "Diagrama y transferencia"],
+    scanSteps: ["Separando frases", "Buscando saltos", "Diagrama y nueva situación"],
     kickerSample: "Ejemplo interactivo", kickerAI: "Mapa IA en vivo",
     viewOrig: "Original", viewZoom: "GapZoom", resetMap: "Reiniciar",
     remapBtn: "↻ Regenerar en ES",
+    firstHint: "Consejo: Pulsa una palabra subrayada para ver su significado, o pulsa la barra de color entre frases para ver el paso oculto.",
     beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", claritySaved: "Mejora:",
     followupTitle: "¿Aún dudas? Pregunta:", followupPh: "ej. ¿Por qué no se equilibra solo?",
     followupBtn: "Preguntar", followupLoading: "Pensando...",
     gapBtn: "Abrir paso omitido", openTag: "ABRIR",
     l1: "Nivel 1 · Puente oculto",
     simplifyBtn: "¿Aún confuso? Como para 10 años", simplifyLoading: "Simplificando...", simplifyTag: "Para 10 años",
-    check: "Pregunta:", wrong: "Para repasar — relee el puente arriba y reintenta (+10 XP).",
+    check: "Aplícalo:", wrong: "Para repasar — relee el paso arriba y reintenta (+10 XP).",
     l2: "Nivel 2 · Mecanismo completo",
     radar: "Bloqueo principal", waitTitle: "Pulsa un hueco", waitDesc: "Abre un hueco para ver qué base te faltaba.",
     briefBtn: "Explicar base (30s) →", briefLoading: "Cargando...", briefTag: "Resumen 30s",
     analogy: "Analogía", rule: "Regla", example: "Ejemplo",
-    trTag: "Transfer Check", trLock: "Se desbloquea tras superar un check.",
+    trTag: "Nueva situación", trLock: "Se desbloquea tras superar el check.",
     trTitle: "Otro contexto, misma regla", trOk: "¡Dominado! —", trBad: "Para repasar —",
+    copyNotesBtn: "Copiar apuntes (Markdown)", copyNotesOk: "Apuntes copiados ✓",
     statusMastered: "Dominado", statusReview: "Repasar",
     errShort: "Pega al menos 2 frases (25+).", errLong: "Máx. 5000 caracteres.",
     errLocal: "La IA en vivo funciona en Vercel.",
@@ -249,7 +259,9 @@ const UI = {
     recent: "ZULETZT", paste: "+ Text oder Datei",
     drawerKicker: "Live KI-Analyse", drawerTitle: "Text einfügen oder Datei anhängen",
     dropLabel: "Datei wählen (.txt, .md, .pdf)", dropSub: "Max. 3 MB PDF / 300 KB Text · lokal",
-    pdfReading: "Lese PDF...", pdfScanned: "Scan-PDF ohne Text. Bitte Text einfügen.",
+    pdfReading: "Lese PDF...",
+    pdfReadOk: (pages, name, chars) => `✓ ${pages} Seite(n) aus ${name} gelesen (${chars} Zeichen bereit)`,
+    pdfScanned: "Scan-PDF ohne Text. Bitte Text einfügen.",
     pdfPickLabel: "PDF-SEITE:", pdfAllBtn: "Anfang",
     fileErrType: "Nur .txt, .md, .pdf.", fileErrSize: "Datei zu groß.",
     fileTrimmed: "Erste 5000 Zeichen.", placeholder: "Absatz einfügen...",
@@ -260,19 +272,21 @@ const UI = {
     kickerSample: "Interaktives Beispiel", kickerAI: "Live KI-Karte",
     viewOrig: "Original", viewZoom: "GapZoom", resetMap: "Reset",
     remapBtn: "↻ Auf DE neu erstellen",
+    firstHint: "Tipp: Klicke auf ein unterstrichenes Wort für eine Erklärung oder auf den farbigen Balken zwischen Sätzen für den versteckten Schritt.",
     beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", claritySaved: "Zuwachs:",
     followupTitle: "Noch unklar? Kurze Rückfrage:", followupPh: "z.B. Warum gleicht es sich nicht aus?",
     followupBtn: "Fragen", followupLoading: "Denke...",
     gapBtn: "Schritt öffnen", openTag: "ÖFFNEN",
     l1: "Stufe 1 · Fehlende Brücke",
     simplifyBtn: "Noch unklar? Für 10-Jährige", simplifyLoading: "Vereinfache...", simplifyTag: "Für 10-Jährige",
-    check: "Frage:", wrong: "Zum Wiederholen — lies die Brücke oben (+10 XP).",
+    check: "Anwenden:", wrong: "Zum Wiederholen — lies oben nach und versuch es erneut (+10 XP).",
     l2: "Stufe 2 · Voller Mechanismus",
     radar: "Kernblockade", waitTitle: "Lücke öffnen", waitDesc: "Öffne eine Lücke, um die fehlende Grundlage zu sehen.",
     briefBtn: "Grundlage (30s) →", briefLoading: "Lädt...", briefTag: "30s-Überblick",
     analogy: "Analogie", rule: "Regel", example: "Beispiel",
-    trTag: "Transfer Check", trLock: "Nach dem Check freigeschaltet.",
+    trTag: "Neuer Kontext", trLock: "Nach dem Check freigeschaltet.",
     trTitle: "Neuer Kontext, gleiche Regel", trOk: "Gemeistert! —", trBad: "Wiederholen —",
+    copyNotesBtn: "Lernnotiz kopieren (Markdown)", copyNotesOk: "Notiz kopiert ✓",
     statusMastered: "Gemeistert", statusReview: "Wiederholen",
     errShort: "Mind. 2 Sätze (25+).", errLong: "Max. 5000 Zeichen.",
     errLocal: "Live-KI läuft auf Vercel.",
@@ -309,26 +323,27 @@ const COMPARE_SAMPLE_RESULT = {
   de: { coverage_score: 38, summary: "Überspringt Ladung und Spannung.", solid: [{ concept: "ATP", note: "Korrekt." }], blind_spots: [{ concept: "Ladung +1", why_it_matters: "Ohne Ladung kein Strom." }], conflicts: [{ claim: "'Salz'", correction: "Geladene Na+-Ionen." }] }
 };
 
+// Upgraded PRESETS with "What if?" consequence questions + natural Transfer Checks
 const PRESETS = {
   en: [
-    { id: "bio", tab: "Biology · Brain Power", data: { domain: "Biology", difficulty: "Intermediate", title: "How salt creates electricity in your brain", sentences: ["Neurons burn ATP energy to pump sodium ions outside.", "This creates an electrical voltage that powers every signal in your brain."], jargon: { "ATP": "A tiny cellular battery that spends energy to open a molecular pump.", "sodium ions": "Sodium atoms (like table salt) carrying a +1 electric charge." }, gaps: [{ after_sentence: 0, gap_label: "Why pumping sodium ions builds voltage", level1_bridge: "Every sodium ion carries a (+) charge. Pushing many outside leaves (+) outside and (−) inside—just like separating the poles of a battery.", simple_text: "Toss 8 of 10 (+) magnets from your room into the hallway. Now the hallway is positive and your room feels negative—that urge to rush back is electricity.", check_question: "A neuron spends ATP pumping sodium ions out of the cell. Which change actually creates the electrical voltage?", options: [{ text: "Positive charges pile up outside, leaving the inside relatively negative", correct: true }, { text: "Rapid pumping heats the membrane until electrons boil loose", correct: false }, { text: "Sodium bonds with water to form a conductive wire around the cell", correct: false }], level2_deep: "When a channel suddenly opens, (+) ions rush back in—that burst of moving charge is a nerve impulse!", root_cause: "Physics · Charge (+ / −) & Voltage", root_tip: "Biology wasn't the blocker—the textbook skipped linking separated charges to voltage." }], prereq_lesson: { analogy: "50 positive magnets behind a door build tension to rush back.", core_rule: "Separated (+) and (−) = voltage.", mini_example: "An AA battery works the same way." }, transfer_check: { question: "In a storm cloud, ice crystals push (+) charges to the top and (−) below. What happens when separation grows extreme?", options: [{ text: "Voltage builds until air breaks down as lightning", correct: true }, { text: "The opposing charges cancel out quietly via heat", correct: false }, { text: "Gravity pulls both charges into the ground evenly", correct: false }], explanation: "Lightning is the exact same sudden rush of separated charges." } } },
-    { id: "eco", tab: "Economics · Inflation", data: { domain: "Economics", difficulty: "Intermediate", title: "How bank rates cool grocery prices", sentences: ["Today the central bank raised interest rates by 1%.", "Within months, everyday store prices stop rising as fast."], jargon: { "interest rates": "The price of borrowing money—higher rates raise loan bills and reward saving." }, gaps: [{ after_sentence: 0, gap_label: "How a bank rate slows store prices", level1_bridge: "Higher rates make loans and mortgages costlier, leaving families and businesses with less spare cash to spend.", simple_text: "Think of a school bake sale where only 5 kids still have allowance instead of 20. To sell cookies, you have to slow down price hikes.", check_question: "Why does raising a central bank's interest rate eventually slow down price increases at grocery stores?", options: [{ text: "Costlier borrowing reduces spending, cooling demand pressure on prices", correct: true }, { text: "Higher rates force supermarkets by law to cut shelf prices", correct: false }, { text: "Banks print extra cash directly into store supply chains", correct: false }], level2_deep: "Cooler demand stops companies from easily pushing prices higher—slowing inflation over months.", root_cause: "Economics · Demand & Cost of Money", root_tip: "Headlines skip the middle chain: costlier loans → less spending → slower prices." }], prereq_lesson: { analogy: "Double the auction entry fee and half the bidders leave.", core_rule: "Less money chasing the same goods eases prices.", mini_example: "Higher mortgages mean fewer restaurant visits." }, transfer_check: { question: "If mortgage rates suddenly fell from 7% to 2%, what likely happens to home prices?", options: [{ text: "More buyers can afford loans, pushing prices upward", correct: true }, { text: "Home prices fall proportionally with lower loan fees", correct: false }, { text: "Housing supply doubles immediately to match loans", correct: false }], explanation: "Cheaper loans inject more buying power into the same housing supply." } } },
-    { id: "ai", tab: "AI · Letter Counting", data: { domain: "AI & CS", difficulty: "Intro", title: "Why AI miscounts 'r' in 'strawberry'", sentences: ["Language models read text as tokens instead of single letters.", "That is why AI writes essays yet miscounts the 'r's in 'strawberry'."], jargon: { "tokens": "Chunks of letters glued together (['str', 'aw', 'berry']) stored as numeric IDs." }, gaps: [{ after_sentence: 0, gap_label: "Why glued chunks blind letter counting", level1_bridge: "A tokenizer turns 'strawberry' into 3 numeric IDs like [496, 675, 19772]. The model never receives 10 separate letters.", simple_text: "Like swapping words for locker numbers: '#19772' tells you it means berry, not how many 'r's are spelled inside.", check_question: "What causes a strong language model to miss a letter inside a common word like 'strawberry'?", options: [{ text: "Input chunks map to numeric IDs that hide individual characters", correct: true }, { text: "Language models drop consonants whenever sentences grow long", correct: false }, { text: "The training set specifically excludes counting tasks", correct: false }], level2_deep: "Unless AI spells the word out letter-by-letter first, it is guessing statistically from memory.", root_cause: "CS · Tokenization Abstraction", root_tip: "It's not 'dumb AI'—the input format hides individual characters." }], prereq_lesson: { analogy: "Barcodes on a menu: #42 means Burger, but hides the spelling.", core_rule: "Compression speeds up work but hides details.", mini_example: "'playing' = ['play', 'ing'] (2 tokens)." }, transfer_check: { question: "An MP3 discards ultrasonic frequencies humans can't hear. What happens when a bat-research app analyzes that MP3?", options: [{ text: "It misses the squeaks because compression stripped them upfront", correct: true }, { text: "It rebuilds them cleanly from the digital waveform", correct: false }, { text: "Increasing playback volume restores the missing pitch", correct: false }], explanation: "Once encoding strips raw details, downstream tools cannot inspect them." } } }
+    { id: "bio", tab: "Biology · Brain Power", data: { domain: "Biology", difficulty: "Intermediate", title: "How salt creates electricity in your brain", sentences: ["Neurons burn ATP energy to pump sodium ions outside.", "This creates an electrical voltage that powers every signal in your brain."], jargon: { "ATP": "A tiny cellular battery that spends energy to open a molecular pump.", "sodium ions": "Sodium atoms (like table salt) carrying a +1 electric charge." }, gaps: [{ after_sentence: 0, gap_label: "Why pumping sodium ions builds voltage", level1_bridge: "Every sodium ion carries a (+) charge. Pushing many outside leaves (+) outside and (−) inside.", simple_text: "Toss 8 of 10 (+) magnets from your room into the hallway. Now the hallway is positive and your room feels negative—that urge to rush back is electricity.", check_question: "What would happen to the membrane voltage if a neuron opened wide channels and suddenly stopped burning ATP?", options: [{ text: "Charges would equalize across both sides and voltage would drop to zero", correct: true }, { text: "Voltage would keep climbing as ions accelerated through the channels", correct: false }, { text: "Voltage would stay unchanged because separated charges remain stable", correct: false }], level2_deep: "When a channel suddenly opens, (+) ions rush back in—that burst of moving charge is a nerve impulse!", root_cause: "Physics · Charge (+ / −) & Voltage", root_tip: "Biology wasn't the blocker—the textbook skipped linking separated charges to voltage." }], prereq_lesson: { analogy: "50 positive magnets behind a door build tension to rush back.", core_rule: "Separated (+) and (−) = voltage.", mini_example: "An AA battery works the same way." }, transfer_check: { question: "Inside a storm cloud, ice crystals push (+) charges to the top and (−) to the bottom. What happens once that separation becomes extreme?", options: [{ text: "Voltage builds until air breaks down and discharges as lightning", correct: true }, { text: "Opposing charges slowly cancel out silently through thermal drift", correct: false }, { text: "Gravity pulls both charge layers straight down together", correct: false }], explanation: "Lightning is the exact same sudden rush of separated charges recombining." } } },
+    { id: "eco", tab: "Economics · Inflation", data: { domain: "Economics", difficulty: "Intermediate", title: "How bank rates cool grocery prices", sentences: ["Today the central bank raised interest rates by 1%.", "Within months, everyday store prices stop rising as fast."], jargon: { "interest rates": "The price of borrowing money—higher rates raise loan bills and reward saving." }, gaps: [{ after_sentence: 0, gap_label: "How a bank rate slows store prices", level1_bridge: "Higher rates make loans and mortgages costlier, leaving families and businesses with less spare cash to spend.", simple_text: "Think of a school bake sale where only 5 kids still have allowance instead of 20. To sell cookies, you have to slow down price hikes.", check_question: "If a central bank keeps rates high while store sales are already falling, what happens to prices next?", options: [{ text: "Demand cools further, forcing stores to slow hikes or discount goods", correct: true }, { text: "Shoppers rush to spend all savings before bank fees increase again", correct: false }, { text: "Stores raise prices further to offset slower sales volume", correct: false }], level2_deep: "Cooler demand stops companies from easily pushing prices higher—slowing inflation over months.", root_cause: "Economics · Demand & Cost of Money", root_tip: "Headlines skip the middle chain: costlier loans → less spending → slower prices." }], prereq_lesson: { analogy: "Double the auction entry fee and half the bidders leave.", core_rule: "Less money chasing the same goods eases prices.", mini_example: "Higher mortgages mean fewer restaurant visits." }, transfer_check: { question: "Suppose mortgage rates suddenly drop from 7% down to 2% while the number of houses stays fixed. What likely happens to home prices?", options: [{ text: "More buyers can borrow cheaply, pushing home prices upward", correct: true }, { text: "Home prices drop alongside the lower monthly loan payments", correct: false }, { text: "Prices stay frozen because construction costs didn't change", correct: false }], explanation: "Cheaper loans inject more buying power into the same housing supply." } } },
+    { id: "ai", tab: "AI · Letter Counting", data: { domain: "AI & CS", difficulty: "Intro", title: "Why AI miscounts 'r' in 'strawberry'", sentences: ["Language models read text as tokens instead of single letters.", "That is why AI writes essays yet miscounts the 'r's in 'strawberry'."], jargon: { "tokens": "Chunks of letters glued together (['str', 'aw', 'berry']) stored as numeric IDs." }, gaps: [{ after_sentence: 0, gap_label: "Why glued chunks blind letter counting", level1_bridge: "A tokenizer turns 'strawberry' into 3 numeric IDs like [496, 675, 19772]. The model never receives 10 separate letters.", simple_text: "Like swapping words for locker numbers: '#19772' tells you it means berry, not how many 'r's are spelled inside.", check_question: "Why does asking an AI to spell 's-t-r-a-w-b-e-r-r-y' with hyphens first suddenly make it count 'r's accurately?", options: [{ text: "Hyphens force the tokenizer to split the word into single-character tokens", correct: true }, { text: "Hyphens slow down generation so the model can verify math", correct: false }, { text: "The hyphen symbol activates an exact character-counting module", correct: false }], level2_deep: "Unless AI spells the word out letter-by-letter first, it is guessing statistically from memory.", root_cause: "CS · Tokenization Abstraction", root_tip: "It's not 'dumb AI'—the input format hides individual characters." }], prereq_lesson: { analogy: "Barcodes on a menu: #42 means Burger, but hides the spelling.", core_rule: "Compression speeds up work but hides details.", mini_example: "'playing' = ['play', 'ing'] (2 tokens)." }, transfer_check: { question: "An MP3 file strips out ultrasonic frequencies humans cannot hear. What happens if a bat-research app analyzes that MP3 for high squeaks?", options: [{ text: "It misses the squeaks because compression discarded them upfront", correct: true }, { text: "It recovers them cleanly from the digital audio waveform", correct: false }, { text: "Turning up playback volume restores the missing pitch", correct: false }], explanation: "Once encoding strips raw details, downstream tools cannot inspect them." } } }
   ],
   pl: [
-    { id: "bio", tab: "Biologia · Prąd w mózgu", data: { domain: "Biology", difficulty: "Intermediate", title: "Jak sól tworzy prąd w mózgu", sentences: ["Komórki nerwowe zużywają energię ATP, aby wypompowywać jony sodu na zewnątrz.", "W ten sposób powstaje napięcie elektryczne, które napędza każdy impuls w Twoim mózgu."], jargon: { "ATP": "Mała bateryjka w komórce — oddaje energię, żeby otworzyć pompkę w błonie.", "jony sodu": "Atomy sodu (jak w soli), ale z ładunkiem elektrycznym +1." }, gaps: [{ after_sentence: 0, gap_label: "Dlaczego wyrzucanie sodu tworzy napięcie", level1_bridge: "Każdy jon sodu niesie plus (+). Gdy komórka wypchnie ich dużo na zewnątrz, za ścianką zbiera się (+), a w środku zostaje minus (−).", simple_text: "Wyrzuć 8 z 10 magnesów (+) z pokoju na korytarz. Korytarz jest teraz na plus, pokój na minus — to parcie z powrotem to prąd.", check_question: "Komórka zużywa ATP, by wypompować jony sodu na zewnątrz. Co bezpośrednio tworzy napięcie elektryczne?", options: [{ text: "Rozdzielenie ładunków (+ na zewnątrz i − w środku błony)", correct: true }, { text: "Szybkie tarcie błony uwalniające ciepło i elektrony", correct: false }, { text: "Połączenie sodu z wodą w przewodzący drucik", correct: false }], level2_deep: "Gdy kanał się otworzy, plusy z zewnątrz wracają do środka — to jest impuls nerwowy!", root_cause: "Fizyka · Ładunek (+ / −) i napięcie", root_tip: "Podręcznik pominął, że rozdzielenie plusów i minusów tworzy napięcie." }], prereq_lesson: { analogy: "50 dodatnich magnesów za drzwiami tworzy napięcie, żeby wrócić.", core_rule: "Rozdzielone (+) i (−) = napięcie.", mini_example: "Zwykła bateria AA działa tak samo." }, transfer_check: { question: "W chmurze burzowej (+) zbiera się u góry, (−) na dole. Co się dzieje przy ogromnej różnicy?", options: [{ text: "Rośnie napięcie, aż powietrze przebija piorun", correct: true }, { text: "Przeciwne ładunki po cichu znoszą się przez ciepło", correct: false }, { text: "Grawitacja równomiernie ściąga oba do ziemi", correct: false }], explanation: "Piorun to ten sam gwałtowny powrót rozdzielonych ładunków." } } },
-    { id: "eco", tab: "Ekonomia · Inflacja", data: { title: "Co procent w banku ma do ceny chleba", domain: "Economics", difficulty: "Intermediate", sentences: ["Bank centralny podniósł dziś stopy procentowe o jeden punkt procentowy.", "Dzięki temu za kilka miesięcy ceny w sklepach przestaną tak szybko rosnąć."], jargon: { "stopy procentowe": "Cena pożyczania pieniędzy — gdy rosną, drożeją raty kredytów i zyskują lokaty." }, gaps: [{ after_sentence: 0, gap_label: "Co procent w banku ma do ceny chleba", level1_bridge: "Droższe kredyty = wyższe raty dla rodzin i firm. Zostaje mniej wolnej gotówki na zakupy.", simple_text: "Jak na szkolnym kiermaszu: gdy kieszonkowe ma tylko 5 uczniów zamiast 20, trudniej podnosić ceny ciastek.", check_question: "Dlaczego podwyżka stóp procentowych w banku centralnym ostatecznie hamuje ceny w sklepach?", options: [{ text: "Droższe kredyty ograniczają wydatki, chłodząc popyt na towary", correct: true }, { text: "Wyższe stopy prawnie zmuszają sklepy do obniżek cen", correct: false }, { text: "Banki dopłacają firmom bezpośrednio do kosztów dostaw", correct: false }], level2_deep: "Spadek popytu odbiera firmom możliwość łatwego podnoszenia cen.", root_cause: "Ekonomia · Popyt i koszt pieniądza", root_tip: "Wiadomości wycinają cały środkowy mechanizm rat i zakupów." }], prereq_lesson: { analogy: "Gdy bilet na aukcję drożeje 2×, połowa kupców odpada.", core_rule: "Mniej pieniędzy na te same towary = wolniejsze ceny.", mini_example: "Rata rośnie o 600 zł → mniej wyjść do restauracji." }, transfer_check: { question: "Gdyby raty kredytów spadły z 7% na 2%, co najpewniej stałoby się z cenami mieszkań?", options: [{ text: "Więcej chętnych weźmie kredyt, więc ceny pójdą w górę", correct: true }, { text: "Mieszkania stanieją proporcjonalnie do tańszych rat", correct: false }, { text: "Liczba mieszkań natychmiast podwoi się na rynku", correct: false }], explanation: "Tańszy kredyt wrzuca więcej pieniędzy w ten sam rynek mieszkań." } } },
-    { id: "ai", tab: "AI · Czemu myli litery", data: { domain: "AI & CS", difficulty: "Intro", title: "Czemu AI źle liczy litery w 'strawberry'", sentences: ["Modele językowe czytają tekst jako tokeny, a nie pojedyncze litery.", "Dlatego AI potrafi pisać eseje, a myli się w liczbie liter 'r' w słowie 'strawberry'."], jargon: { "tokeny": "Sklejone kawałki wyrazów (np. ['str', 'aw', 'berry']) zapisane jako numery ID." }, gaps: [{ after_sentence: 0, gap_label: "Czemu sklejone kawałki oślepiają model", level1_bridge: "Tokenizer zamienia 'strawberry' na 3 liczby: [496, 675, 19772]. AI nie widzi 10 osobnych liter!", simple_text: "Jak numery szafek zamiast słów: widząc '#19772' wiesz co oznacza, ale nie policzysz liter 'r'!", check_question: "Co dokładnie powoduje, że dobry model językowy myli się w liczeniu liter w 'strawberry'?", options: [{ text: "Wejście jest pocięte na numery ID bloków, co ukrywa pojedyncze litery", correct: true }, { text: "Model pomija spółgłoski przy dłuższych zdaniach", correct: false }, { text: "Zbiór treningowy celowo wyklucza zadania z liczeniem", correct: false }], level2_deep: "Dopóki AI nie przeliteruje słowa znak po znaku, zgaduje wynik statystycznie.", root_cause: "Informatyka · Tokenizacja danych", root_tip: "Format danych na wejściu chowa przed modelem pojedyncze litery." }], prereq_lesson: { analogy: "Kody kreskowe zamiast nazw w menu — z kodu nie policzysz liter.", core_rule: "Kompresja przyspiesza, ale ukrywa szczegóły.", mini_example: "'playing' = ['play', 'ing'] (2 tokeny)." }, transfer_check: { question: "MP3 usuwa ultradźwięki. Co się stanie, gdy aplikacja do badania nietoperzy sprawdzi taki MP3?", options: [{ text: "Nie wykryje ich, bo kompresja usunęła te częstotliwości na starcie", correct: true }, { text: "Odbuduje je automatycznie z cyfrowego zapisu fali", correct: false }, { text: "Zwiększenie głośności przywróci utracone tony", correct: false }], explanation: "Gdy kodowanie usunie detal na początku, program już go nie zobaczy." } } }
+    { id: "bio", tab: "Biologia · Prąd w mózgu", data: { domain: "Biology", difficulty: "Intermediate", title: "Jak sól tworzy prąd w mózgu", sentences: ["Komórki nerwowe zużywają energię ATP, aby wypompowywać jony sodu na zewnątrz.", "W ten sposób powstaje napięcie elektryczne, które napędza każdy impuls w Twoim mózgu."], jargon: { "ATP": "Mała bateryjka w komórce — oddaje energię, żeby otworzyć pompkę w błonie.", "jony sodu": "Atomy sodu (jak w soli), ale z ładunkiem elektrycznym +1." }, gaps: [{ after_sentence: 0, gap_label: "Dlaczego wyrzucanie sodu tworzy napięcie", level1_bridge: "Każdy jon sodu niesie plus (+). Gdy komórka wypchnie ich dużo na zewnątrz, za ścianką zbiera się (+), a w środku zostaje minus (−).", simple_text: "Wyrzuć 8 z 10 magnesów (+) z pokoju na korytarz. Korytarz jest teraz na plus, pokój na minus — to parcie z powrotem to prąd.", check_question: "Co stałoby się z napięciem na błonie, gdyby komórka otworzyła szerokie kanały i nagle przestała zużywać ATP?", options: [{ text: "Ładunki wyrównałyby się po obu stronach i napięcie spadłoby do zera", correct: true }, { text: "Napięcie dalej by rosło, bo jony przyspieszałyby w kanałach", correct: false }, { text: "Napięcie pozostałoby bez zmian, bo raz rozdzielone jony nie wracają", correct: false }], level2_deep: "Gdy kanał się otworzy, plusy z zewnątrz wracają do środka — to jest impuls nerwowy!", root_cause: "Fizyka · Ładunek (+ / −) i napięcie", root_tip: "Podręcznik pominął, że rozdzielenie plusów i minusów tworzy napięcie." }], prereq_lesson: { analogy: "50 dodatnich magnesów za drzwiami tworzy napięcie, żeby wrócić.", core_rule: "Rozdzielone (+) i (−) = napięcie.", mini_example: "Zwykła bateria AA działa tak samo." }, transfer_check: { question: "W chmurze burzowej kryształki lodu rozdzielają ładunki (+) na górze i (−) na dole. Co dzieje się, gdy ta różnica staje się ogromna?", options: [{ text: "Napięcie rośnie tak mocno, że przebija powietrze i uderza piorun", correct: true }, { text: "Przeciwne ładunki powoli znoszą się po cichu przez ciepło", correct: false }, { text: "Grawitacja ściąga oba ładunki równomiernie prosto do ziemi", correct: false }], explanation: "Piorun to ten sam gwałtowny powrót rozdzielonych ładunków." } } },
+    { id: "eco", tab: "Ekonomia · Inflacja", data: { domain: "Economics", difficulty: "Intermediate", title: "Co procent w banku ma do ceny chleba", sentences: ["Bank centralny podniósł dziś stopy procentowe o jeden punkt procentowy.", "Dzięki temu za kilka miesięcy ceny w sklepach przestaną tak szybko rosnąć."], jargon: { "stopy procentowe": "Cena pożyczania pieniędzy — gdy rosną, drożeją raty kredytów i zyskują lokaty." }, gaps: [{ after_sentence: 0, gap_label: "Co procent w banku ma do ceny chleba", level1_bridge: "Droższe kredyty = wyższe raty dla rodzin i firm. Zostaje mniej wolnej gotówki na zakupy.", simple_text: "Jak na szkolnym kiermaszu: gdy kieszonkowe ma tylko 5 uczniów zamiast 20, trudniej podnosić ceny ciastek.", check_question: "Gdyby bank centralny przez rok trzymał stopy wysoko mimo spadku sprzedaży w sklepach, jaki byłby skutek dla cen?", options: [{ text: "Dalsze hamowanie popytu i wolniejszy wzrost cen (lub promocje)", correct: true }, { text: "Ludzie rzuciliby się na zakupy, zanim raty znów podskoczą", correct: false }, { text: "Sklepy podniosłyby ceny, żeby odrobić mniejszą liczbę klientów", correct: false }], level2_deep: "Spadek popytu odbiera firmom możliwość łatwego podnoszenia cen.", root_cause: "Ekonomia · Popyt i koszt pieniądza", root_tip: "Wiadomości wycinają cały środkowy mechanizm rat i zakupów." }], prereq_lesson: { analogy: "Gdy bilet na aukcję drożeje 2×, połowa kupców odpada.", core_rule: "Mniej pieniędzy na te same towary = wolniejsze ceny.", mini_example: "Rata rośnie o 600 zł → mniej wyjść do restauracji." }, transfer_check: { question: "Załóżmy, że oprocentowanie kredytów nagle spada z 7% na 2%, a liczba mieszkań na rynku się nie zmienia. Co najpewniej stanie się z ich cenami?", options: [{ text: "Więcej osób weźmie tani kredyt, co pchnie ceny mieszkań w górę", correct: true }, { text: "Mieszkania stanieją proporcjonalnie do tańszych rat w banku", correct: false }, { text: "Ceny pozostaną bez zmian, bo koszt cegieł i betonu nie spadł", correct: false }], explanation: "Tańszy kredyt wrzuca więcej pieniędzy w ten sam rynek mieszkań." } } },
+    { id: "ai", tab: "AI · Czemu myli litery", data: { domain: "AI & CS", difficulty: "Intro", title: "Czemu AI źle liczy litery w 'strawberry'", sentences: ["Modele językowe czytają tekst jako tokeny, a nie pojedyncze litery.", "Dlatego AI potrafi pisać eseje, a myli się w liczbie liter 'r' w słowie 'strawberry'."], jargon: { "tokeny": "Sklejone kawałki wyrazów (np. ['str', 'aw', 'berry']) zapisane jako numery ID." }, gaps: [{ after_sentence: 0, gap_label: "Czemu sklejone kawałki oślepiają model", level1_bridge: "Tokenizer zamienia 'strawberry' na 3 liczby: [496, 675, 19772]. AI nie widzi 10 osobnych liter!", simple_text: "Jak numery szafek zamiast słów: widząc '#19772' wiesz co oznacza, ale nie policzysz liter 'r'!", check_question: "Dlaczego gdy każesz AI napisać słowo z myślnikami ('s-t-r-a-w-b-e-r-r-y'), nagle zaczyna dobrze liczyć litery 'r'?", options: [{ text: "Myślniki zmuszają tokenizer do pocięcia słowa na osobne tokeny-litery", correct: true }, { text: "Myślniki spowalniają model, dając mu czas na dokładne policzenie", correct: false }, { text: "Znak myślnika przełącza model na wbudowany tryb matematyczny", correct: false }], level2_deep: "Dopóki AI nie przeliteruje słowa znak po znaku, zgaduje wynik statystycznie.", root_cause: "Informatyka · Tokenizacja danych", root_tip: "Format danych na wejściu chowa przed modelem pojedyncze litery." }], prereq_lesson: { analogy: "Kody kreskowe zamiast nazw w menu — z kodu nie policzysz liter.", core_rule: "Kompresja przyspiesza, ale ukrywa szczegóły.", mini_example: "'playing' = ['play', 'ing'] (2 tokeny)." }, transfer_check: { question: "Format MP3 usuwa z piosenki ultradźwięki niesłyszalne dla ucha człowieka. Co się stanie, gdy aplikacja do badania nietoperzy przeanalizuje taki plik MP3?", options: [{ text: "Nie wykryje pisków, bo kompresja usunęła te częstotliwości na starcie", correct: true }, { text: "Odbuduje je automatycznie z cyfrowego zapisu fali dźwiękowej", correct: false }, { text: "Zwiększenie głośności odtwarzania przywróci brakujące wysokie tony", correct: false }], explanation: "Gdy kodowanie usunie detal na początku, program już go nie zobaczy." } } }
   ],
   es: [
-    { id: "bio", tab: "Biología · Energía", data: { domain: "Biology", difficulty: "Intermediate", title: "Cómo la sal crea electricidad cerebral", sentences: ["Las neuronas usan energía ATP para bombear iones de sodio hacia fuera.", "Esto genera un voltaje eléctrico que impulsa cada señal de tu cerebro."], jargon: { "ATP": "Mini batería celular.", "iones de sodio": "Átomos de sodio con carga (+1)." }, gaps: [{ after_sentence: 0, gap_label: "Por qué bombear sodio crea voltaje", level1_bridge: "Expulsar iones (+) deja fuera (+) y dentro (−).", simple_text: "Sacar 8 imanes (+) al pasillo genera fuerza para volver.", check_question: "¿Qué produce directamente el voltaje al bombear iones de sodio?", options: [{ text: "Acumular cargas (+) fuera y (−) dentro", correct: true }, { text: "Fricción térmica en la membrana", correct: false }, { text: "Formar un cable con agua y sal", correct: false }], level2_deep: "Al abrirse un canal, las cargas (+) entran de golpe.", root_cause: "Física · Carga y voltaje", root_tip: "Faltaba conectar cargas separadas con voltaje." }], prereq_lesson: { analogy: "Imanes tras una puerta.", core_rule: "Cargas separadas = voltaje.", mini_example: "Una pila AA." }, transfer_check: { question: "En una tormenta se separan (+) arriba y (−) abajo.", options: [{ text: "Voltaje hasta caer un rayo", correct: true }, { text: "Se cancelan en silencio con calor", correct: false }, { text: "La gravedad las baja igual", correct: false }], explanation: "El rayo es el retorno de cargas." } } },
-    { id: "eco", tab: "Economía · Inflación", data: { domain: "Economics", difficulty: "Intermediate", title: "Cómo las tasas frenan los precios", sentences: ["El banco central subió hoy los tipos de interés un 1%.", "En unos meses, los precios en tiendas dejan de subir tan rápido."], jargon: { "tipos de interés": "Precio de pedir prestado." }, gaps: [{ after_sentence: 0, gap_label: "Cómo una tasa afecta precios", level1_bridge: "Crédito más caro deja menos dinero para gastar.", simple_text: "Menos dinero en circulación frena los precios.", check_question: "¿Por qué subir los tipos frena los precios en tiendas?", options: [{ text: "Créditos caros reducen el gasto y la demanda", correct: true }, { text: "La ley obliga a bajar precios", correct: false }, { text: "Los bancos pagan a las tiendas", correct: false }], level2_deep: "Menor demanda enfría la inflación.", root_cause: "Economía · Demanda y dinero", root_tip: "Se omite la cadena intermedia." }], prereq_lesson: { analogy: "Entrada cara a subasta.", core_rule: "Menos dinero frena precios.", mini_example: "Hipotecas caras reducen ocio." }, transfer_check: { question: "Si hipotecas bajan de 7% a 2%, ¿qué pasa?", options: [{ text: "Más demanda → suben precios", correct: true }, { text: "Bajan con las cuotas", correct: false }, { text: "La oferta se duplica sola", correct: false }], explanation: "Más crédito presiona la misma oferta." } } },
-    { id: "ai", tab: "IA · Contar letras", data: { domain: "AI & CS", difficulty: "Intro", title: "Por qué la IA falla contando 'r'", sentences: ["Los modelos leen texto como tokens en vez de letras sueltas.", "Por eso la IA cuenta mal las 'r' en 'strawberry'."], jargon: { "tokens": "Bloques de letras como IDs." }, gaps: [{ after_sentence: 0, gap_label: "Por qué los bloques ocultan letras", level1_bridge: "'strawberry' pasa a 3 IDs numéricos.", simple_text: "Como un número de casillero en vez de la palabra.", check_question: "¿Por qué una IA falla contando letras en 'strawberry'?", options: [{ text: "Los tokens numéricos ocultan caracteres sueltos", correct: true }, { text: "Omite consonantes en frases largas", correct: false }, { text: "Evita tareas de conteo por diseño", correct: false }], level2_deep: "Sin deletrear, estima por estadística.", root_cause: "Computación · Tokenización", root_tip: "El formato oculta caracteres." }], prereq_lesson: { analogy: "Códigos de barras en un menú.", core_rule: "Comprimir oculta detalles.", mini_example: "'playing' = 2 tokens." }, transfer_check: { question: "Un MP3 quita ultrasonidos. ¿Qué pasa?", options: [{ text: "Falla — datos borrados", correct: true }, { text: "Los reconstruye de la onda", correct: false }, { text: "Subir el volumen los devuelve", correct: false }], explanation: "El detalle borrado no vuelve." } } }
+    { id: "bio", tab: "Biología · Energía", data: { domain: "Biology", difficulty: "Intermediate", title: "Cómo la sal crea electricidad cerebral", sentences: ["Las neuronas usan energía ATP para bombear iones de sodio hacia fuera.", "Esto genera un voltaje eléctrico que impulsa cada señal de tu cerebro."], jargon: { "ATP": "Mini batería celular para abrir bombas moleculares.", "iones de sodio": "Átomos de sodio con carga (+1)." }, gaps: [{ after_sentence: 0, gap_label: "Por qué bombear sodio crea voltaje", level1_bridge: "Expulsar iones (+) deja fuera (+) y dentro (−).", simple_text: "Sacar 8 imanes (+) al pasillo genera fuerza para volver.", check_question: "¿Qué pasaría con el voltaje si una neurona abriera canales anchos y dejara de gastar ATP?", options: [{ text: "Las cargas se igualarían y el voltaje caería a cero", correct: true }, { text: "El voltaje seguiría subiendo al acelerar los iones", correct: false }, { text: "El voltaje quedaría fijo tras separarse las cargas", correct: false }], level2_deep: "Al abrirse un canal, las cargas (+) entran de golpe.", root_cause: "Física · Carga y voltaje", root_tip: "Faltaba conectar cargas separadas con voltaje." }], prereq_lesson: { analogy: "Imanes tras una puerta.", core_rule: "Cargas separadas = voltaje.", mini_example: "Una pila AA." }, transfer_check: { question: "En una nube de tormenta se separan cargas (+) arriba y (−) abajo. ¿Qué ocurre cuando esta diferencia se vuelve enorme?", options: [{ text: "Aumenta el voltaje hasta descargar el aire en forma de rayo", correct: true }, { text: "Las cargas opuestas se anulan en silencio mediante calor", correct: false }, { text: "La gravedad atrae ambas capas por igual hacia el suelo", correct: false }], explanation: "El rayo es el retorno brusco de cargas separadas." } } },
+    { id: "eco", tab: "Economía · Inflación", data: { domain: "Economics", difficulty: "Intermediate", title: "Cómo las tasas frenan los precios", sentences: ["El banco central subió hoy los tipos de interés un 1%.", "En unos meses, los precios en tiendas dejan de subir tan rápido."], jargon: { "tipos de interés": "Precio de pedir prestado dinero." }, gaps: [{ after_sentence: 0, gap_label: "Cómo una tasa afecta precios", level1_bridge: "Crédito más caro deja menos dinero para gastar.", simple_text: "Menos dinero en circulación frena los precios.", check_question: "Si el banco mantiene tasas altas mientras caen las ventas en tiendas, ¿qué ocurre después con los precios?", options: [{ text: "La demanda se enfría más y los comercios frenan subidas o hacen rebajas", correct: true }, { text: "La gente gasta rápido sus ahorros antes de otra subida", correct: false }, { text: "Las tiendas suben precios para compensar menos clientes", correct: false }], level2_deep: "Menor demanda enfría la inflación.", root_cause: "Economía · Demanda y dinero", root_tip: "Se omite la cadena intermedia." }], prereq_lesson: { analogy: "Entrada cara a subasta.", core_rule: "Menos dinero frena precios.", mini_example: "Hipotecas caras reducen ocio." }, transfer_check: { question: "Imagina que las hipotecas bajan de repente del 7% al 2% sin cambiar el número de casas. ¿Qué pasará probablemente con los precios?", options: [{ text: "Más compradores pueden pedir crédito y los precios suben", correct: true }, { text: "Los precios bajan al reducirse las cuotas mensuales", correct: false }, { text: "Los precios no cambian porque el cemento cuesta lo mismo", correct: false }], explanation: "Más crédito barato presiona la misma oferta." } } },
+    { id: "ai", tab: "IA · Contar letras", data: { domain: "AI & CS", difficulty: "Intro", title: "Por qué la IA falla contando 'r'", sentences: ["Los modelos leen texto como tokens en vez de letras sueltas.", "Por eso la IA cuenta mal las 'r' en 'strawberry'."], jargon: { "tokens": "Bloques de letras como IDs." }, gaps: [{ after_sentence: 0, gap_label: "Por qué los bloques ocultan letras", level1_bridge: "'strawberry' pasa a 3 IDs numéricos.", simple_text: "Como un número de casillero en vez de la palabra.", check_question: "¿Por qué si pides a la IA escribir 's-t-r-a-w-b-e-r-r-y' con guiones de repente acierta contando las 'r'?", options: [{ text: "Los guiones fuerzan al tokenizador a separar cada letra en su propio token", correct: true }, { text: "Los guiones frenan la respuesta para revisar mejor", correct: false }, { text: "El guion activa un módulo interno de conteo matemático", correct: false }], level2_deep: "Sin deletrear, estima por estadística.", root_cause: "Computación · Tokenización", root_tip: "El formato oculta caracteres." }], prereq_lesson: { analogy: "Códigos de barras en un menú.", core_rule: "Comprimir oculta detalles.", mini_example: "'playing' = 2 tokens." }, transfer_check: { question: "Un archivo MP3 elimina frecuencias ultrasónicas inaudibles para humanos. ¿Qué pasa si una app que estudia murciélagos analiza ese MP3?", options: [{ text: "Falla al buscar chillidos porque la compresión borró esos datos al inicio", correct: true }, { text: "Los recupera limpiamente de la onda digital", correct: false }, { text: "Subir el volumen de reproducción devuelve las frecuencias perdidas", correct: false }], explanation: "El detalle borrado al inicio no se puede ver después." } } }
   ],
   de: [
-    { id: "bio", tab: "Biologie · Strom", data: { domain: "Biology", difficulty: "Intermediate", title: "Wie Salz Strom im Gehirn erzeugt", sentences: ["Neuronen nutzen ATP-Energie, um Natriumionen nach außen zu pumpen.", "Dadurch entsteht elektrische Spannung im Gehirn."], jargon: { "ATP": "Kleine Zellbatterie.", "Natriumionen": "Natriumatome mit Ladung (+1)." }, gaps: [{ after_sentence: 0, gap_label: "Warum Pumpen Spannung baut", level1_bridge: "Ionen (+) außen lassen innen (−) zurück.", simple_text: "8 von 10 Magneten (+) in den Flur werfen erzeugt Spannung.", check_question: "Was erzeugt direkt die elektrische Spannung an der Membran?", options: [{ text: "Ladungstrennung (+ außen, − innen)", correct: true }, { text: "Reibungswärme an der Zellwand", correct: false }, { text: "Salz bildet ein Kabel mit Wasser", correct: false }], level2_deep: "Der Rückstrom ist der Nervenimpuls.", root_cause: "Physik · Ladung & Spannung", root_tip: "Ladungstrennung fehlte als Brücke." }], prereq_lesson: { analogy: "Magnete hinter einer Tür.", core_rule: "Getrennte Ladungen = Spannung.", mini_example: "Eine AA-Batterie." }, transfer_check: { question: "In Wolken ist (+) oben und (−) unten. Folge?", options: [{ text: "Spannung → Blitz", correct: true }, { text: "Stille Auflösung durch Wärme", correct: false }, { text: "Schwerkraft zieht beide gleich", correct: false }], explanation: "Ein Blitz gleicht Ladungen aus." } } },
-    { id: "eco", tab: "Wirtschaft · Inflation", data: { domain: "Economics", difficulty: "Intermediate", title: "Wie Zinsen Preise bremsen", sentences: ["Die Zentralbank erhöhte die Leitzinsen um 1 %.", "Bald steigen Alltagspreise langsamer."], jargon: { "Leitzinsen": "Preis fürs Geldleihen." }, gaps: [{ after_sentence: 0, gap_label: "Wie Zinsen Preise bremsen", level1_bridge: "Teure Kredite lassen weniger Geld für Konsum.", simple_text: "Weniger Geld bremst Preiserhöhungen.", check_question: "Warum bremsen höhere Zinsen irgendwann Ladenpreise?", options: [{ text: "Teure Kredite senken Konsum und Nachfrage", correct: true }, { text: "Gesetz zwingt Läden zu Rabatten", correct: false }, { text: "Banken senken Lieferkosten", correct: false }], level2_deep: "Weniger Nachfrage kühlt die Inflation.", root_cause: "Wirtschaft · Nachfrage & Geld", root_tip: "Die Mittelkette fehlt oft." }], prereq_lesson: { analogy: "Hoher Auktionseintritt.", core_rule: "Weniger Geld bremst Preise.", mini_example: "Höhere Raten = weniger Konsum." }, transfer_check: { question: "Fallen Bauzinsen von 7 % auf 2 %?", options: [{ text: "Mehr Käufer → Preise steigen", correct: true }, { text: "Preise fallen mit den Zinsen", correct: false }, { text: "Angebot verdoppelt sich", correct: false }], explanation: "Billige Kredite steigern Nachfrage." } } },
-    { id: "ai", tab: "KI · Buchstaben", data: { domain: "AI & CS", difficulty: "Intro", title: "Warum KI 'r' verzählt", sentences: ["Sprachmodelle lesen Tokens statt einzelne Buchstaben.", "Darum verzählt KI die 'r' in 'strawberry'."], jargon: { "Tokens": "Wortblöcke als Zahlen-IDs." }, gaps: [{ after_sentence: 0, gap_label: "Warum Blöcke stören", level1_bridge: "'strawberry' wird zu 3 IDs statt 10 Zeichen.", simple_text: "Wie Schließfachnummern statt Wörtern.", check_question: "Warum verzählt sich ein Sprachmodell bei 'strawberry'?", options: [{ text: "Zahlen-IDs von Blöcken verstecken Einzelzeichen", correct: true }, { text: "Es lässt Konsonanten in langen Sätzen weg", correct: false }, { text: "Zählaufgaben fehlen im Training", correct: false }], level2_deep: "Ohne Buchstabieren schätzt KI nur.", root_cause: "Informatik · Tokenisierung", root_tip: "Einzelzeichen sind versteckt." }], prereq_lesson: { analogy: "Barcodes auf Speisekarte.", core_rule: "Kompression versteckt Details.", mini_example: "'playing' = 2 Tokens." }, transfer_check: { question: "MP3 löscht Ultraschall. Was passiert?", options: [{ text: "Scheitert — Details weg", correct: true }, { text: "Aus der Welle rekonstruiert", correct: false }, { text: "Lauter machen hilft", correct: false }], explanation: "Verworfene Details sind weg." } } }
+    { id: "bio", tab: "Biologie · Strom", data: { domain: "Biology", difficulty: "Intermediate", title: "Wie Salz Strom im Gehirn erzeugt", sentences: ["Neuronen nutzen ATP-Energie, um Natriumionen nach außen zu pumpen.", "Dadurch entsteht elektrische Spannung im Gehirn."], jargon: { "ATP": "Kleine Zellbatterie.", "Natriumionen": "Natriumatome mit Ladung (+1)." }, gaps: [{ after_sentence: 0, gap_label: "Warum Pumpen Spannung baut", level1_bridge: "Ionen (+) außen lassen innen (−) zurück.", simple_text: "8 von 10 Magneten (+) in den Flur werfen erzeugt Spannung.", check_question: "Was würde mit der Membranspannung passieren, wenn die Zelle breite Kanäle öffnet und plötzlich kein ATP mehr verbraucht?", options: [{ text: "Ladungen gleichen sich aus und die Spannung fällt auf null", correct: true }, { text: "Die Spannung steigt weiter, weil Ionen schneller strömen", correct: false }, { text: "Die Spannung bleibt bestehen, da getrennte Ionen stabil sind", correct: false }], level2_deep: "Der Rückstrom ist der Nervenimpuls.", root_cause: "Physik · Ladung & Spannung", root_tip: "Ladungstrennung fehlte als Brücke." }], prereq_lesson: { analogy: "Magnete hinter einer Tür.", core_rule: "Getrennte Ladungen = Spannung.", mini_example: "Eine AA-Batterie." }, transfer_check: { question: "In einer Gewitterwolke sammeln sich (+) oben und (−) unten. Was passiert, wenn diese Trennung extrem groß wird?", options: [{ text: "Die Spannung steigt, bis sich ein Blitz durch die Luft entlädt", correct: true }, { text: "Beide Ladungen heben sich leise durch Wärme auf", correct: false }, { text: "Die Schwerkraft zieht beide Schichten gleichmäßig zu Boden", correct: false }], explanation: "Ein Blitz ist genau derselbe schnelle Ladungsausgleich." } } },
+    { id: "eco", tab: "Wirtschaft · Inflation", data: { domain: "Economics", difficulty: "Intermediate", title: "Wie Zinsen Preise bremsen", sentences: ["Die Zentralbank erhöhte die Leitzinsen um 1 %.", "Bald steigen Alltagspreise langsamer."], jargon: { "Leitzinsen": "Preis fürs Geldleihen." }, gaps: [{ after_sentence: 0, gap_label: "Wie Zinsen Preise bremsen", level1_bridge: "Teure Kredite lassen weniger Geld für Konsum.", simple_text: "Weniger Geld bremst Preiserhöhungen.", check_question: "Was passiert mit den Preisen, wenn die Zentralbank die Zinsen trotz sinkender Verkäufe ein Jahr lang hoch hält?", options: [{ text: "Die Nachfrage kühlt weiter ab und Läden bremsen Erhöhungen oder geben Rabatte", correct: true }, { text: "Käufer geben Ersparnisse schnell aus, bevor Kredite noch teurer werden", correct: false }, { text: "Läden erhöhen Preise weiter, um weniger Kunden auszugleichen", correct: false }], level2_deep: "Weniger Nachfrage kühlt die Inflation.", root_cause: "Wirtschaft · Nachfrage & Geld", root_tip: "Die Mittelkette fehlt oft." }], prereq_lesson: { analogy: "Hoher Auktionseintritt.", core_rule: "Weniger Geld bremst Preise.", mini_example: "Höhere Raten = weniger Konsum." }, transfer_check: { question: "Angenommen, Bauzinsen fallen plötzlich von 7 % auf 2 %, während das Wohnungsangebot gleich bleibt. Was passiert meist mit den Hauspreisen?", options: [{ text: "Mehr Käufer können günstig leihen, sodass die Preise steigen", correct: true }, { text: "Preise sinken zusammen mit den niedrigeren Kreditraten", correct: false }, { text: "Preise bleiben gleich, da Baukosten unverändert sind", correct: false }], explanation: "Billige Kredite lenken mehr Kaufkraft auf dasselbe Angebot." } } },
+    { id: "ai", tab: "KI · Buchstaben", data: { domain: "AI & CS", difficulty: "Intro", title: "Warum KI 'r' verzählt", sentences: ["Sprachmodelle lesen Tokens statt einzelne Buchstaben.", "Darum verzählt KI die 'r' in 'strawberry'."], jargon: { "Tokens": "Wortblöcke als Zahlen-IDs." }, gaps: [{ after_sentence: 0, gap_label: "Warum Blöcke stören", level1_bridge: "'strawberry' wird zu 3 IDs statt 10 Zeichen.", simple_text: "Wie Schließfachnummern statt Wörtern.", check_question: "Warum zählt eine KI die 'r' plötzlich richtig, wenn man sie bittet, zuerst 's-t-r-a-w-b-e-r-r-y' mit Bindestrichen zu schreiben?", options: [{ text: "Bindestriche zwingen den Tokenizer, jeden Buchstaben als eigenen Token zu trennen", correct: true }, { text: "Bindestriche verlangsamen die Ausgabe zum genauen Nachzählen", correct: false }, { text: "Das Zeichen schaltet ein verstecktes Rechenmodul ein", correct: false }], level2_deep: "Ohne Buchstabieren schätzt KI nur.", root_cause: "Informatik · Tokenisierung", root_tip: "Einzelzeichen sind versteckt." }], prereq_lesson: { analogy: "Barcodes auf Speisekarte.", core_rule: "Kompression versteckt Details.", mini_example: "'playing' = 2 Tokens." }, transfer_check: { question: "Eine MP3-Datei entfernt unhörbaren Ultraschall. Was passiert, wenn eine Fledermaus-App diese MP3 nach hohen Lauten durchsucht?", options: [{ text: "Sie findet nichts, weil die Kompression diese Töne am Anfang gelöscht hat", correct: true }, { text: "Sie stellt die Töne sauber aus der digitalen Welle wieder her", correct: false }, { text: "Höhere Lautstärke bringt die fehlenden Frequenzen zurück", correct: false }], explanation: "Einmal entfernte Rohdaten sind für spätere Tools verloren." } } }
   ]
 };
 
@@ -355,7 +370,8 @@ function defaultProfile() {
   return {
     xp: 0, streak: 0, lastDay: "", firstTryRight: 0, firstTryTotal: 0,
     earnedKeys: [], completedDocs: [], reviewDocs: [], customBridges: [],
-    badges: [], langsUsed: [], pdfUsed: false, clarityDeltas: [], docStates: {}, blockers: {}, history: []
+    badges: [], langsUsed: [], pdfUsed: false, hintDismissed: false,
+    clarityDeltas: [], docStates: {}, blockers: {}, history: []
   };
 }
 function loadProfile() {
@@ -408,8 +424,7 @@ function restoreDocState(key) {
 function getLevelInfo(xp) {
   let lvl = 1;
   for (let i = 0; i < LEVELS.length; i++) if (xp >= LEVELS[i].min) lvl = i + 1;
-  const curMin = LEVELS[lvl - 1].min;
-  const nextMin = LEVELS[lvl]?.min || null;
+  const curMin = LEVELS[lvl - 1].min, nextMin = LEVELS[lvl]?.min || null;
   const pct = nextMin ? Math.min(100, Math.round(((xp - curMin) / (nextMin - curMin)) * 100)) : 100;
   return { lvl, name: LEVELS[lvl - 1].label[lang] || LEVELS[lvl - 1].label.en, nextMin, pct };
 }
@@ -467,8 +482,6 @@ function recordClarityDelta(key, delta) {
   else profile.clarityDeltas.push({ key, delta });
   saveProfile();
 }
-
-// TRUE mastery vs Needs Review!
 function updateDocMastery(key, trDone, trPassed, anyMissed) {
   if (!trDone) return;
   if (trPassed && !anyMissed) {
@@ -481,13 +494,11 @@ function updateDocMastery(key, trDone, trPassed, anyMissed) {
   }
   saveProfile();
 }
-
 function docStatusOf(key) {
   if (profile.completedDocs.includes(key)) return "done";
   if (profile.reviewDocs.includes(key)) return "review";
   return "open";
 }
-
 function saveHistory(id, title, data, sourceText) {
   profile.history = profile.history.filter(h => h.id !== id);
   profile.history.unshift({ id, title: title || "Custom map", date: todayStr(), lang, data, sourceText: sourceText || "" });
@@ -501,26 +512,65 @@ function deleteHistoryItem(id) {
   profile.reviewDocs = profile.reviewDocs.filter(x => x !== id);
   profile.customBridges = profile.customBridges.filter(b => b.source !== `hist:${id}` && b.target !== `hist:${id}`);
   saveProfile();
-  if (curId === "custom" && currentCustomId === id) {
-    curId = "bio"; currentCustomId = ""; currentSourceText = ""; st = restoreDocState("bio");
-  }
+  if (curId === "custom" && currentCustomId === id) { curId = "bio"; currentCustomId = ""; currentSourceText = ""; st = restoreDocState("bio"); }
   render();
+}
+function dismissHint() {
+  if (!profile.hintDismissed) { profile.hintDismissed = true; saveProfile(); }
+}
+
+// Rich Study Notes Generator (#2)
+function buildStudySheetMarkdown(cur, sObj) {
+  const lines = [`# ${cur.title}`];
+  const meta = [cur.domain, cur.difficulty].filter(Boolean).join(" · ");
+  if (meta) lines.push(`*${meta}*`);
+  lines.push("");
+
+  const jargonEntries = Object.entries(cur.jargon || {});
+  if (jargonEntries.length) {
+    lines.push("## Key Terms");
+    jargonEntries.forEach(([k, v]) => lines.push(`- **${k}:** ${v}`));
+    lines.push("");
+  }
+
+  if ((cur.gaps || []).length) {
+    lines.push("## Skipped Steps Unfolded");
+    cur.gaps.forEach((g, idx) => {
+      lines.push(`### ${idx + 1}. ${g.gap_label || "Reasoning Bridge"}`);
+      lines.push(g.level1_bridge);
+      if (g.level2_deep) lines.push(`- **Mechanism:** ${g.level2_deep}`);
+      if (sObj.simplified?.[idx]) lines.push(`- **Simple Analogy:** ${sObj.simplified[idx]}`);
+      lines.push("");
+    });
+  }
+
+  const primary = cur.gaps?.[0];
+  if (primary?.root_cause || sObj.brief) {
+    lines.push("## Root Prerequisite & Rule");
+    if (primary?.root_cause) lines.push(`- **Prerequisite:** ${primary.root_cause}`);
+    if (primary?.root_tip) lines.push(`- **Why it mattered:** ${primary.root_tip}`);
+    if (sObj.brief) {
+      lines.push(`- **Core Rule:** ${sObj.brief.core_rule || sObj.brief.rule}`);
+      lines.push(`- **Analogy:** ${sObj.brief.analogy}`);
+      lines.push(`- **Example:** ${sObj.brief.mini_example || sObj.brief.example}`);
+    }
+    lines.push("");
+  }
+
+  if (cur.transfer_check) {
+    lines.push("## Transfer Takeaway");
+    lines.push(`- **Scenario:** ${cur.transfer_check.question}`);
+    lines.push(`- **Takeaway:** ${cur.transfer_check.explanation}`);
+  }
+  return lines.join("\n");
 }
 
 // ---------------- KNOWLEDGE GRAPH (#1 BRIDGES, #2 REAL DOMAINS, #3 PATH, #4 WEIGHT) ---------------- //
-let graphInstance = null;
-let graphFilterType = "all";
-let graphQuery = "";
-let bridgeStartNode = null;
-let bridgeLoading = false;
+let graphInstance = null, graphFilterType = "all", graphQuery = "", bridgeStartNode = null, bridgeLoading = false;
 let currentGraphData = { nodes: [], edges: [] };
 
 function buildGraphData() {
-  const nodes = [];
-  const edges = [];
-  const addedNodes = new Set();
-  const prereqWeight = {};
-
+  const nodes = [], edges = [], addedNodes = new Set(), prereqWeight = {};
   const addNode = (n) => { if (!addedNodes.has(n.id)) { addedNodes.add(n.id); nodes.push(n); } };
   const addEdge = (source, target, label = "", isBridge = false) => { edges.push({ source, target, label, isBridge }); };
   const ensureDomain = (domKey) => {
@@ -529,14 +579,9 @@ function buildGraphData() {
     addNode({ id: meta.id, kind: "domain", code: meta.code, label, desc: `${label} concepts and prerequisites.` });
     return { id: meta.id, label };
   };
-  const bumpWeight = (preId, docStatus) => {
-    prereqWeight[preId] = (prereqWeight[preId] || 0) + (docStatus === "review" ? 2 : 1);
-  };
+  const bumpWeight = (preId, status) => { prereqWeight[preId] = (prereqWeight[preId] || 0) + (status === "review" ? 2 : 1); };
 
-  const phy = ensureDomain("Physics");
-  const eco = ensureDomain("Economics");
-  const cs = ensureDomain("AI & CS");
-  const bio = ensureDomain("Biology");
+  const phy = ensureDomain("Physics"), eco = ensureDomain("Economics"), cs = ensureDomain("AI & CS"), bio = ensureDomain("Biology");
 
   addNode({ id: "pre:charge", kind: "prereq", label: lang === "pl" ? "Ładunek (+/−) i napięcie" : "Charge (+/−) & Voltage", desc: "Separating opposing charges across a barrier creates stored voltage.", domain: phy.label });
   addNode({ id: "pre:demand", kind: "prereq", label: lang === "pl" ? "Popyt i koszt pieniądza" : "Supply, Demand & Money", desc: "When less money chases the same supply, price pressure eases.", domain: eco.label });
@@ -545,9 +590,7 @@ function buildGraphData() {
   addEdge(phy.id, "pre:charge"); addEdge(eco.id, "pre:demand"); addEdge(cs.id, "pre:abs");
 
   const list = PRESETS[lang] || PRESETS.en;
-  const bioP = list.find(x => x.id === "bio");
-  const ecoP = list.find(x => x.id === "eco");
-  const aiP = list.find(x => x.id === "ai");
+  const bioP = list.find(x => x.id === "bio"), ecoP = list.find(x => x.id === "eco"), aiP = list.find(x => x.id === "ai");
 
   const sBio = docStatusOf("bio"), sEco = docStatusOf("eco"), sAi = docStatusOf("ai");
   addNode({ id: "top:bio", kind: "topic", docId: "bio", label: bioP.data.title, desc: bioP.data.gaps[0].root_tip, status: sBio, domain: bio.label });
@@ -565,54 +608,37 @@ function buildGraphData() {
   addEdge(cs.id, "top:ai"); addEdge("top:ai", "pre:abs"); bumpWeight("pre:abs", sAi);
   addEdge(cs.id, "top:mp3"); addEdge("top:mp3", "pre:abs");
 
-  // #2 User's custom AI maps attach to REAL academic domains!
   profile.history.forEach((h) => {
     const domKey = resolveDomainKey(h.data?.domain || h.data?.gaps?.[0]?.root_cause || "Other");
     const dom = ensureDomain(domKey);
-    const nodeId = `hist:${h.id}`;
-    const status = docStatusOf(h.id);
+    const nodeId = `hist:${h.id}`, status = docStatusOf(h.id);
     addNode({ id: nodeId, kind: "topic", histId: h.id, label: h.title, desc: h.data?.gaps?.[0]?.root_tip || "Custom AI reasoning map.", status, domain: dom.label });
     addEdge(dom.id, nodeId);
-
     const rc = h.data?.gaps?.[0]?.root_cause || "";
     if (rc) {
       const preId = `pre:c:${rc.toLowerCase().slice(0, 26)}`;
       addNode({ id: preId, kind: "prereq", label: rc, desc: `Prerequisite detected in "${h.title}".`, domain: dom.label });
-      addEdge(nodeId, preId);
-      bumpWeight(preId, status);
+      addEdge(nodeId, preId); bumpWeight(preId, status);
     }
   });
 
-  // Apply dynamic weight (#4)
   nodes.forEach(n => { if (n.kind === "prereq") n.weight = prereqWeight[n.id] || 1; });
-
-  // #1 Add saved AI Bridges!
-  profile.customBridges.forEach(br => {
-    addEdge(br.source, br.target, br.principle, true);
-  });
-
+  profile.customBridges.forEach(br => addEdge(br.source, br.target, br.principle, true));
   return { nodes, edges };
 }
 
 function renderInspector(node, nodes, edges) {
   const t = UI[lang] || UI.en;
   const panel = document.getElementById("graph-inspector");
-
   if (bridgeStartNode && bridgeLoading) {
-    panel.innerHTML = `<span class="kicker">${esc(t.gBridgeLoading)}</span><h3>${esc(bridgeStartNode.label)} → …</h3><p class="side-muted">${esc(t.gBridgeLoading)}</p>`;
+    panel.innerHTML = `<span class="kicker">${esc(t.gBridgeLoading)}</span><h3>${esc(bridgeStartNode.label)} → …</h3>`;
     return;
   }
   if (bridgeStartNode) {
-    panel.innerHTML = `
-      <span class="kicker">${esc(t.gBridgeStart)}</span>
-      <h3>${esc(bridgeStartNode.label)}</h3>
-      <p class="side-muted">${esc(t.gBridgePrompt)}</p>
-      <button id="cancel-bridge-btn" class="top-btn" style="width:100%;">${esc(t.gBridgeCancel)}</button>
-    `;
+    panel.innerHTML = `<span class="kicker">${esc(t.gBridgeStart)}</span><h3>${esc(bridgeStartNode.label)}</h3><p class="side-muted">${esc(t.gBridgePrompt)}</p><button id="cancel-bridge-btn" class="top-btn" style="width:100%;">${esc(t.gBridgeCancel)}</button>`;
     document.getElementById("cancel-bridge-btn").onclick = () => { bridgeStartNode = null; renderInspector(node, nodes, edges); };
     return;
   }
-
   if (!node) {
     const bridgeListHtml = profile.customBridges.length
       ? `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);"><span class="kicker ink">${esc(t.gBridgesList)} (${profile.customBridges.length})</span>${profile.customBridges.slice(0, 4).map(b => `<div class="hist-item" style="flex-direction:column;align-items:flex-start;gap:3px;"><strong>${esc(b.principle)}</strong><span class="side-muted" style="margin:0;font-size:0.8rem;">${esc(b.explanation)}</span></div>`).join("")}</div>`
@@ -620,12 +646,8 @@ function renderInspector(node, nodes, edges) {
     panel.innerHTML = `<span class="kicker ink">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="prog-sub" style="margin-top:6px;">${nodes.length} nodes · ${edges.length} links</div>${bridgeListHtml}`;
     return;
   }
-
   const neighborIds = new Set();
-  edges.forEach(e => {
-    if (e.source === node.id) neighborIds.add(e.target);
-    if (e.target === node.id) neighborIds.add(e.source);
-  });
+  edges.forEach(e => { if (e.source === node.id) neighborIds.add(e.target); if (e.target === node.id) neighborIds.add(e.source); });
   const neighbors = Array.from(neighborIds).map(id => nodes.find(n => n.id === id)).filter(Boolean);
   const kindTag = node.kind === "domain" ? t.lgDomain : node.kind === "prereq" ? `${t.lgPrereq} (×${node.weight || 1})` : (node.status === "done" ? t.statusMastered : node.status === "review" ? t.statusReview : t.lgOpen);
   const canOpen = !!(node.docId || node.histId);
@@ -637,10 +659,7 @@ function renderInspector(node, nodes, edges) {
     ${canOpen ? `<button id="insp-open-btn" class="btn-burg" style="width:100%;margin-bottom:8px;">${esc(t.gOpenMap)}</button>` : ""}
     ${node.kind !== "domain" ? `<button id="start-bridge-btn" class="top-btn" style="width:100%;margin-bottom:14px;">⟁ ${esc(t.gBridgeStart)}</button>` : ""}
     <span class="kicker ink">${esc(t.gConnected)} (${neighbors.length})</span>
-    <div class="conn-list">
-      ${neighbors.map(nb => `<button class="conn-btn" data-jump-node="${esc(nb.id)}">${esc(nb.label)}</button>`).join("")}
-    </div>
-  `;
+    <div class="conn-list">${neighbors.map(nb => `<button class="conn-btn" data-jump-node="${esc(nb.id)}">${esc(nb.label)}</button>`).join("")}</div>`;
 
   const openBtn = document.getElementById("insp-open-btn");
   if (openBtn) openBtn.onclick = () => {
@@ -655,34 +674,18 @@ function renderInspector(node, nodes, edges) {
 async function handleGraphNodeSelect(node) {
   const { nodes, edges } = currentGraphData;
   if (bridgeStartNode && node && node.id !== bridgeStartNode.id && node.kind !== "domain") {
-    const first = bridgeStartNode;
-    bridgeLoading = true;
-    renderInspector(node, nodes, edges);
+    const first = bridgeStartNode; bridgeLoading = true; renderInspector(node, nodes, edges);
     try {
       const res = await fetch("/api/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode: "bridge", lang, nodeA: first.label, descA: first.desc || "", nodeB: node.label, descB: node.desc || "" })
       });
       if (res.status === 404) throw new Error((UI[lang] || UI.en).errLocal);
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || "Could not create bridge.");
-      profile.customBridges.unshift({
-        source: first.id, target: node.id,
-        principle: json.data.principle,
-        explanation: json.data.explanation,
-        example: json.data.example || ""
-      });
-      saveProfile();
-      awardXp(`br:${first.id}:${node.id}`, 50, "toastBridge");
-      unlockBadge("bridge_builder");
-      bridgeStartNode = null; bridgeLoading = false;
-      initGraphView();
-      return;
-    } catch (err) {
-      alert(err.message);
-      bridgeStartNode = null; bridgeLoading = false;
-    }
+      const json = await res.json(); if (!json.ok) throw new Error(json.error || "Could not create bridge.");
+      profile.customBridges.unshift({ source: first.id, target: node.id, principle: json.data.principle, explanation: json.data.explanation, example: json.data.example || "" });
+      saveProfile(); awardXp(`br:${first.id}:${node.id}`, 50, "toastBridge"); unlockBadge("bridge_builder");
+      bridgeStartNode = null; bridgeLoading = false; initGraphView(); return;
+    } catch (err) { alert(err.message); bridgeStartNode = null; bridgeLoading = false; }
   }
   renderInspector(node, nodes, edges);
 }
@@ -692,15 +695,14 @@ function initGraphView() {
   if (graphInstance) graphInstance.destroy();
   renderInspector(null, currentGraphData.nodes, currentGraphData.edges);
   graphInstance = mountKnowledgeGraph(document.getElementById("graph-canvas-wrap"), {
-    nodes: currentGraphData.nodes,
-    edges: currentGraphData.edges,
+    nodes: currentGraphData.nodes, edges: currentGraphData.edges,
     getFilter: () => ({ type: graphFilterType, query: graphQuery.toLowerCase(), bridgeStartId: bridgeStartNode?.id || null }),
     onSelectNode: handleGraphNodeSelect
   });
 }
 
-// ---------------- COMPARE SOURCE VS NOTES / AI ---------------- //
-let cmpState = { source: "", notes: "", result: null, loading: false, error: "" };
+// ---------------- COMPARE SOURCE VS NOTES / AI (WITH LIVE COUNTERS & PDF OK) ---------------- //
+let cmpState = { source: "", notes: "", result: null, loading: false, error: "", fileMsg: "" };
 
 function renderCompareView() {
   const c = COMPARE_I18N[lang] || COMPARE_I18N.en;
@@ -711,47 +713,91 @@ function renderCompareView() {
     const r = cmpState.result;
     resultsHtml = `
       <div class="coverage-banner">
-        <div><span class="sub-label">${esc(c.scoreLbl)}</span><div class="coverage-score">${Number(r.coverage_score || 0)}%</div></div>
-        <p style="flex:1;margin:0;min-width:220px;font-size:0.94rem;">${esc(r.summary || "")}</p>
+        <div><span class="kicker sec">${esc(c.scoreLbl)}</span><div class="coverage-score">${Number(r.coverage_score || 0)}%</div></div>
+        <p style="flex:1;margin:0;min-width:220px;font-size:0.95rem;">${esc(r.summary || "")}</p>
         <button id="cmp-to-zoom-btn" class="btn-burg">${esc(c.toZoomBtn)}</button>
       </div>
       <div class="compare-cols">
-        <div class="cmp-col blind"><h4>${esc(c.blindTitle)}</h4>${(r.blind_spots || []).length ? r.blind_spots.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.why_it_matters)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
-        <div class="cmp-col conflict"><h4>${esc(c.confTitle)}</h4>${(r.conflicts || []).length ? r.conflicts.map(x => `<div class="cmp-item"><strong>${esc(x.claim)}</strong><span>${esc(x.correction)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
-        <div class="cmp-col solid"><h4>${esc(c.solidTitle)}</h4>${(r.solid || []).length ? r.solid.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.note)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
+        <div class="cmp-col blind"><span class="kicker">${esc(c.blindTitle)}</span>${(r.blind_spots || []).length ? r.blind_spots.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.why_it_matters)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
+        <div class="cmp-col conflict"><span class="kicker sec">${esc(c.confTitle)}</span>${(r.conflicts || []).length ? r.conflicts.map(x => `<div class="cmp-item"><strong>${esc(x.claim)}</strong><span>${esc(x.correction)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
+        <div class="cmp-col solid"><span class="kicker ok">${esc(c.solidTitle)}</span>${(r.solid || []).length ? r.solid.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.note)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
       </div>`;
   }
 
   root.innerHTML = `
-    <div class="compare-header"><div><h2>${esc(c.title)}</h2></div><button id="cmp-sample-btn" class="top-btn">${esc(c.loadSample)}</button></div>
+    <div class="compare-header">
+      <div><span class="kicker sec">${esc(c.kicker)}</span><h2>${esc(c.title)}</h2></div>
+      <button id="cmp-sample-btn" class="top-btn">${esc(c.loadSample)}</button>
+    </div>
     <div class="compare-inputs">
-      <div class="compare-box"><div class="compare-box-head"><h3>${esc(c.srcTitle)}</h3><label class="link-btn" style="cursor:pointer;">${esc(c.attach)}<input id="cmp-file-input" type="file" accept=".txt,.md,.pdf" hidden /></label></div><textarea id="cmp-source" rows="7" placeholder="${esc(c.srcPh)}">${esc(cmpState.source)}</textarea></div>
-      <div class="compare-box"><div class="compare-box-head"><h3>${esc(c.notesTitle)}</h3></div><textarea id="cmp-notes" rows="7" placeholder="${esc(c.notesPh)}">${esc(cmpState.notes)}</textarea></div>
+      <div class="compare-box">
+        <div class="compare-box-head">
+          <h3>${esc(c.srcTitle)}</h3>
+          <label class="link-btn" style="cursor:pointer;">${esc(c.attach)}<input id="cmp-file-input" type="file" accept=".txt,.md,.pdf" hidden /></label>
+        </div>
+        <textarea id="cmp-source" rows="7" placeholder="${esc(c.srcPh)}">${esc(cmpState.source)}</textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px;flex-wrap:wrap;">
+          <span class="msg ok" style="margin:0;font-size:0.78rem;">${esc(cmpState.fileMsg)}</span>
+          <span id="cmp-src-count" class="char-count ${cmpState.source.length > 3500 ? "over" : ""}">${cmpState.source.length} / 3500</span>
+        </div>
+      </div>
+      <div class="compare-box">
+        <div class="compare-box-head"><h3>${esc(c.notesTitle)}</h3></div>
+        <textarea id="cmp-notes" rows="7" placeholder="${esc(c.notesPh)}">${esc(cmpState.notes)}</textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+          <span id="cmp-notes-count" class="char-count ${cmpState.notes.length > 2500 ? "over" : ""}">${cmpState.notes.length} / 2500</span>
+        </div>
+      </div>
     </div>
     <div class="compare-actions"><span id="cmp-status" class="msg" style="margin:0;">${esc(cmpState.error)}</span><button id="cmp-run-btn" class="btn-burg" ${cmpState.loading ? "disabled" : ""}>${esc(cmpState.loading ? c.running : c.runBtn)}</button></div>
     <div id="cmp-results">${resultsHtml}</div>`;
 
   const srcEl = document.getElementById("cmp-source"), notesEl = document.getElementById("cmp-notes");
-  srcEl.oninput = () => { cmpState.source = srcEl.value; };
-  notesEl.oninput = () => { cmpState.notes = notesEl.value; };
+  const srcCnt = document.getElementById("cmp-src-count"), notesCnt = document.getElementById("cmp-notes-count");
+  srcEl.oninput = () => {
+    cmpState.source = srcEl.value;
+    srcCnt.textContent = `${srcEl.value.length} / 3500`;
+    srcCnt.classList.toggle("over", srcEl.value.length > 3500);
+  };
+  notesEl.oninput = () => {
+    cmpState.notes = notesEl.value;
+    notesCnt.textContent = `${notesEl.value.length} / 2500`;
+    notesCnt.classList.toggle("over", notesEl.value.length > 2500);
+  };
+
   document.getElementById("cmp-sample-btn").onclick = () => {
     cmpState.source = c.sampleSrc; cmpState.notes = c.sampleNotes;
-    cmpState.result = COMPARE_SAMPLE_RESULT[lang] || COMPARE_SAMPLE_RESULT.en; cmpState.error = "";
+    cmpState.result = COMPARE_SAMPLE_RESULT[lang] || COMPARE_SAMPLE_RESULT.en; cmpState.error = ""; cmpState.fileMsg = "";
     awardXp(`cmp:sample:${lang}`, 40, "toastCompare"); render();
   };
   document.getElementById("cmp-file-input").onchange = async (e) => {
     const f = e.target.files?.[0]; if (!f) return;
+    const t = UI[lang] || UI.en;
     try {
-      let txt = f.name.toLowerCase().endsWith(".pdf") ? await (async () => { const lib = await loadPdfJs(); const doc = await lib.getDocument({ data: await f.arrayBuffer() }).promise; const out = await readPdfPageText(doc, "auto"); if (out.length < 25) throw new Error((UI[lang] || UI.en).pdfScanned); return out; })() : (await f.text()).trim();
-      cmpState.source = txt.slice(0, 3500); cmpState.error = ""; renderCompareView();
-    } catch (err) { cmpState.error = err.message; renderCompareView(); }
+      let txt = "";
+      if (f.name.toLowerCase().endsWith(".pdf")) {
+        const lib = await loadPdfJs();
+        const doc = await lib.getDocument({ data: await f.arrayBuffer() }).promise;
+        txt = await readPdfPageText(doc, "auto");
+        if (txt.length < 25) throw new Error(t.pdfScanned);
+        const usedPages = Math.min(doc.numPages, 8);
+        cmpState.source = txt.slice(0, 3500);
+        cmpState.fileMsg = t.pdfReadOk(usedPages, f.name, cmpState.source.length);
+      } else {
+        txt = (await f.text()).trim();
+        cmpState.source = txt.slice(0, 3500);
+        cmpState.fileMsg = `✓ ${f.name} (${cmpState.source.length} chars)`;
+      }
+      cmpState.error = ""; renderCompareView();
+    } catch (err) { cmpState.error = err.message; cmpState.fileMsg = ""; renderCompareView(); }
   };
   document.getElementById("cmp-run-btn").onclick = async () => {
     cmpState.error = "";
     if (cmpState.source.trim().length < 25 || cmpState.notes.trim().length < 15) { cmpState.error = c.errShort; renderCompareView(); return; }
+    if (cmpState.source.trim().length > 3500 || cmpState.notes.trim().length > 2500) { cmpState.error = "Text exceeds 3500 / 2500 char limit."; renderCompareView(); return; }
     cmpState.loading = true; renderCompareView();
     try {
-      const res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "compare", lang, sourceText: cmpState.source.slice(0, 3500), notesText: cmpState.notes.slice(0, 2500) }) });
+      const res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "compare", lang, sourceText: cmpState.source.trim(), notesText: cmpState.notes.trim() }) });
       if (res.status === 404) throw new Error((UI[lang] || UI.en).errLocal);
       const json = await res.json(); if (!json.ok) throw new Error(json.error || "Compare failed.");
       cmpState.result = json.data; awardXp(`cmp:${Date.now()}`, 40, "toastCompare");
@@ -771,61 +817,52 @@ function renderProgressView() {
   const avgGain = avgNum !== null ? `${avgNum >= 0 ? "+" : ""}${avgNum.toFixed(1)}` : "—";
   const nextText = info.nextMin ? `${profile.xp} / ${info.nextMin} XP` : `${profile.xp} XP (MAX)`;
   const blockers = Object.entries(profile.blockers).sort((a, b) => b[1] - a[1]);
-  const maxBlk = blockers.length ? blockers[0][1] : 1;
 
   document.getElementById("progress-dashboard").innerHTML = `
-    <div class="prog-hero">
-      <div class="prog-top">
-        <div class="prog-identity">
-          <div class="lvl-box">${info.lvl}</div>
-          <div>
-            <div class="prog-title">${esc(info.name)}</div>
-            <div class="prog-sub">${esc(nextText)} · ${profile.badges.length}/${BADGE_DEFS.length} ${esc(t.dBadges.toLowerCase())}</div>
-            <div class="xp-track"><div class="xp-fill" style="width:${info.pct}%"></div></div>
-          </div>
-        </div>
-        <div class="dash-actions">
-          <button id="copy-eval-btn" class="top-btn active">${esc(t.dCopyEval)}</button>
-          <button id="export-prof-btn" class="top-btn">${esc(t.dExport)}</button>
-          <label class="top-btn" style="cursor:pointer;">${esc(t.dImport)}<input id="import-prof-input" type="file" accept=".json,application/json" hidden /></label>
-          <button id="reset-prof-btn" class="top-btn" style="color:var(--burg);">${esc(t.dReset)}</button>
+    <div class="dash-hero">
+      <div class="rank-hero">
+        <div class="rank-ring">${info.lvl}</div>
+        <div class="rank-meta">
+          <span class="kicker sec">${esc(t.dKicker)}</span>
+          <h2>LVL ${info.lvl} · ${esc(info.name)}</h2>
+          <div class="rank-sub">${esc(nextText)} · ${profile.badges.length}/${BADGE_DEFS.length} ${esc(t.dBadges.toLowerCase())}</div>
+          <div class="xp-bar"><div class="xp-fill" style="width:${info.pct}%"></div></div>
         </div>
       </div>
-      <div class="prog-metrics">
-        <div class="prog-tile"><span>${esc(t.dStreak)}</span><strong>${profile.streak || 0}d</strong></div>
-        <div class="prog-tile"><span>${esc(t.dAcc)}</span><strong>${acc}</strong></div>
-        <div class="prog-tile"><span>${esc(t.dGain)}</span><strong>${avgGain}</strong></div>
-        <div class="prog-tile"><span>${esc(t.dDone)}</span><strong>${profile.completedDocs.length}</strong></div>
+      <div class="dash-actions">
+        <button id="copy-eval-btn" class="top-btn active">${esc(t.dCopyEval)}</button>
+        <button id="export-prof-btn" class="top-btn">${esc(t.dExport)}</button>
+        <label class="top-btn" style="cursor:pointer;">${esc(t.dImport)}<input id="import-prof-input" type="file" accept=".json,application/json" hidden /></label>
+        <button id="reset-prof-btn" class="top-btn" style="color:var(--burg);">${esc(t.dReset)}</button>
       </div>
     </div>
-
-    <div class="prog-grid">
-      <div class="prog-stack">
-        <div class="side-card">
-          <h3>${esc(t.dBlockers)}</h3>
-          ${blockers.length
-            ? blockers.slice(0, 6).map(([name, cnt]) => `<div class="blocker-row"><div class="blocker-top"><button class="hist-btn" data-open-graph-q="${esc(name)}">${esc(name)}</button><span class="count-tag">×${cnt}</span></div><div class="blocker-bar"><div class="blocker-fill" style="width:${Math.round((cnt / maxBlk) * 100)}%"></div></div></div>`).join("")
-            : `<p class="side-muted" style="margin:0;">${esc(t.dEmptyBlockers)}</p>`}
-        </div>
-        <div class="side-card">
-          <h3>${esc(t.dHistory)}</h3>
-          ${profile.history.length
-            ? profile.history.map((h, i) => {
-                const s = docStatusOf(h.id);
-                const mark = s === "done" ? '<span class="tab-check">✓</span>' : (s === "review" ? '<span style="color:var(--burg);font-weight:700;">!</span>' : "");
-                return `<div class="hist-item"><button class="hist-btn" data-dhist="${i}">${esc(h.title)} ${mark}</button><button class="hist-del" data-ddel="${esc(h.id)}">×</button></div>`;
-              }).join("")
-            : `<p class="side-muted" style="margin:0;">${esc(t.dEmptyHist)}</p>`}
-        </div>
+    <div class="kpi-grid">
+      <div class="kpi-card burg"><span class="kicker ink">${esc(t.dStreak)}</span><div class="kpi-val">${profile.streak || 0}d</div></div>
+      <div class="kpi-card teal"><span class="kicker ink">${esc(t.dAcc)}</span><div class="kpi-val">${acc}</div></div>
+      <div class="kpi-card ok"><span class="kicker ink">${esc(t.dGain)}</span><div class="kpi-val">${avgGain}</div></div>
+      <div class="kpi-card ink"><span class="kicker ink">${esc(t.dDone)}</span><div class="kpi-val">${profile.completedDocs.length}</div></div>
+    </div>
+    <div class="dash-grid">
+      <div class="side-card">
+        <span class="kicker">${esc(t.dBlockers)}</span><h3>${esc(t.dBlockers)}</h3>
+        ${blockers.length ? blockers.map(([name, cnt]) => `<div class="hist-item"><button class="hist-btn" data-open-graph-q="${esc(name)}">${esc(name)}</button><span class="count-tag">×${cnt}</span></div>`).join("") : `<p class="side-muted">${esc(t.dEmptyBlockers)}</p>`}
       </div>
       <div class="side-card">
-        <h3>${esc(t.dBadges)} (${profile.badges.length}/${BADGE_DEFS.length})</h3>
+        <span class="kicker ok">${esc(t.dBadges)}</span><h3>${profile.badges.length} / ${BADGE_DEFS.length}</h3>
         <div class="badge-grid">${BADGE_DEFS.map(b => {
           const earned = profile.badges.includes(b.id);
           const [bn, bd] = b[lang] || b.en;
-          return `<div class="badge-tile ${earned ? "earned" : ""}"><span class="badge-status">${earned ? "✓" : "—"}</span><div><strong>${esc(bn)}</strong><span>${esc(bd)}</span></div></div>`;
+          return `<div class="badge-tile ${earned ? "earned" : ""}"><strong>${b.icon} ${esc(bn)}</strong><span>${esc(bd)}</span></div>`;
         }).join("")}</div>
       </div>
+    </div>
+    <div class="side-card">
+      <span class="kicker sec">${esc(t.dHistory)}</span><h3>${esc(t.dHistory)}</h3>
+      ${profile.history.length ? profile.history.map((h, i) => {
+        const s = docStatusOf(h.id);
+        const mark = s === "done" ? '<span class="tab-check">✓</span>' : (s === "review" ? '<span style="color:var(--burg);font-weight:800;">!</span>' : "");
+        return `<div class="hist-item"><button class="hist-btn" data-dhist="${i}">${esc(h.title)} ${mark}</button><button class="hist-del" data-ddel="${esc(h.id)}">×</button></div>`;
+      }).join("") : `<p class="side-muted">${esc(t.dEmptyHist)}</p>`}
     </div>`;
 
   document.getElementById("copy-eval-btn").onclick = async () => {
@@ -838,10 +875,7 @@ function renderProgressView() {
   };
   document.getElementById("import-prof-input").onchange = async (e) => {
     const f = e.target.files?.[0]; if (!f) return;
-    try {
-      const parsed = JSON.parse(await f.text()); if (typeof parsed.xp !== "number") throw new Error("Invalid profile JSON.");
-      profile = { ...defaultProfile(), ...parsed }; saveProfile(); render(); showToast("Profile imported");
-    } catch (err) { alert(err.message); }
+    try { const parsed = JSON.parse(await f.text()); if (typeof parsed.xp !== "number") throw new Error("Invalid JSON."); profile = { ...defaultProfile(), ...parsed }; saveProfile(); render(); showToast("Profile imported ✓"); } catch (err) { alert(err.message); }
   };
   document.getElementById("reset-prof-btn").onclick = () => { if (!confirm(t.dResetConfirm)) return; profile = defaultProfile(); saveProfile(); st = emptyDocState(); render(); };
   document.querySelectorAll("[data-dhist]").forEach(b => b.onclick = () => { openHistoryItem(profile.history[Number(b.dataset.dhist)]); switchView("read"); });
@@ -864,7 +898,7 @@ function switchView(v) {
 }
 
 // ---------------- PDF PAGE PICKER ---------------- //
-let pdfJsPromise = null, loadedPdf = null, activePdfPage = "auto";
+let pdfJsPromise = null, loadedPdf = null, loadedPdfName = "", activePdfPage = "auto";
 function loadPdfJs() {
   if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
   if (pdfJsPromise) return pdfJsPromise;
@@ -876,12 +910,21 @@ function loadPdfJs() {
   return pdfJsPromise;
 }
 async function readPdfPageText(pdfDoc, pageSelection) {
-  let text = "";
+  let text = "", pagesRead = 0;
   if (pageSelection === "auto") {
-    const pages = Math.min(pdfDoc.numPages, 8);
-    for (let i = 1; i <= pages; i++) { const p = await pdfDoc.getPage(i); const c = await p.getTextContent(); text += c.items.map(it => it.str).join(" ") + " "; if (text.length >= MAX_CHARS) break; }
-  } else { const p = await pdfDoc.getPage(Number(pageSelection)); const c = await p.getTextContent(); text = c.items.map(it => it.str).join(" "); }
-  return text.replace(/\s+/g, " ").trim();
+    const maxP = Math.min(pdfDoc.numPages, 8);
+    for (let i = 1; i <= maxP; i++) {
+      const p = await pdfDoc.getPage(i); const c = await p.getTextContent();
+      text += c.items.map(it => it.str).join(" ") + " ";
+      pagesRead = i;
+      if (text.length >= MAX_CHARS) break;
+    }
+  } else {
+    const p = await pdfDoc.getPage(Number(pageSelection)); const c = await p.getTextContent();
+    text = c.items.map(it => it.str).join(" ");
+    pagesRead = 1;
+  }
+  return { text: text.replace(/\s+/g, " ").trim(), pagesRead };
 }
 function renderPdfPicker() {
   const box = document.getElementById("pdf-pages");
@@ -891,11 +934,14 @@ function renderPdfPicker() {
   for (let i = 1; i <= Math.min(loadedPdf.numPages, 12); i++) html += `<button type="button" class="pdf-page-btn ${String(activePdfPage) === String(i) ? "active" : ""}" data-pdfp="${i}">P${i}</button>`;
   box.innerHTML = html; box.classList.remove("hidden");
   box.querySelectorAll("[data-pdfp]").forEach(btn => btn.onclick = async () => {
-    activePdfPage = btn.dataset.pdfp; renderPdfPicker(); analyzeStatus.textContent = t.pdfReading;
-    const raw = await readPdfPageText(loadedPdf, activePdfPage);
-    if (raw.length < 25) { customText.value = ""; updateCharCount(); analyzeStatus.textContent = t.pdfScanned; return; }
-    const trimmed = raw.length > MAX_CHARS; customText.value = trimmed ? raw.slice(0, MAX_CHARS) : raw;
-    updateCharCount(); analyzeStatus.textContent = trimmed ? t.fileTrimmed : "";
+    activePdfPage = btn.dataset.pdfp; renderPdfPicker();
+    analyzeStatus.className = "msg"; analyzeStatus.textContent = t.pdfReading;
+    const { text, pagesRead } = await readPdfPageText(loadedPdf, activePdfPage);
+    if (text.length < 25) { customText.value = ""; updateCharCount(); analyzeStatus.textContent = t.pdfScanned; return; }
+    const trimmed = text.length > MAX_CHARS; customText.value = trimmed ? text.slice(0, MAX_CHARS) : text;
+    updateCharCount();
+    analyzeStatus.className = "msg ok";
+    analyzeStatus.textContent = trimmed ? t.fileTrimmed : t.pdfReadOk(pagesRead, loadedPdfName, customText.value.length);
   });
 }
 
@@ -911,24 +957,24 @@ function getStage(id, openCount, deepCount, totalGaps, lang, isCustom, curData) 
       const gapTarget = totalGaps > 0 ? Math.min(totalGaps - 1, Math.floor((i / n) * totalGaps)) : 0;
       return `<button type="button" class="flow-card ${isDone ? "done" : (isAct ? "active" : "")}" data-flow-jump="${gapTarget}" title="${esc(lbl)}"><span class="flow-num">0${i + 1}</span><span>${esc(lbl)}</span></button>${i < n - 1 ? `<span class="flow-sep">→</span>` : ""}`;
     }).join("")}</div>`;
-    return { html, cap: deepCount === totalGaps && totalGaps > 0 ? (lang === "pl" ? "Cały łańcuch odblokowany." : "Full causal chain unlocked.") : (lang === "pl" ? `Kliknij ogniwo lub bordowy pasek (${deepCount}/${totalGaps})` : `Click any step or gap bar (${deepCount}/${totalGaps})`) };
+    return { html, cap: deepCount === totalGaps && totalGaps > 0 ? (lang === "pl" ? "Cały łańcuch odblokowany!" : "Full causal chain unlocked!") : (lang === "pl" ? `Kliknij ogniwo lub pasek niżej (${deepCount}/${totalGaps})` : `Click any step or gap bar (${deepCount}/${totalGaps})`) };
   }
   const open = openCount > 0, unlocked = deepCount > 0;
   if (id === "bio") {
     const rightL = lang === "pl" ? "ZEWNĄTRZ (+)" : "OUTSIDE (+)", leftL = lang === "pl" ? "ŚRODEK (−)" : "INSIDE (−)";
     const vTxt = unlocked ? (lang === "pl" ? "NAPIĘCIE!" : "VOLTAGE!") : (open ? "+ / −" : "ATP → ?");
-    return { html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="10" fill="none" stroke="var(--line)" stroke-width="1.4"/><rect x="242" y="14" width="16" height="92" rx="4" fill="var(--line)"/><text x="115" y="32" font-size="11" fill="var(--muted)" text-anchor="middle">${open ? leftL : "CELL"}</text><text x="385" y="32" font-size="11" fill="var(--muted)" text-anchor="middle">${open ? rightL : "OUT"}</text><g fill="${unlocked ? "var(--burg)" : "var(--ink)"}"><circle cx="${unlocked ? 320 : 120}" cy="62" r="14"/><text x="${unlocked ? 320 : 120}" y="66" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="${unlocked ? 368 : 165}" cy="80" r="14"/><text x="${unlocked ? 368 : 165}" y="84" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="${unlocked ? 415 : 85}" cy="58" r="14"/><text x="${unlocked ? 415 : 85}" y="62" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text></g>${unlocked ? `<text x="115" y="75" font-size="22" font-weight="700" fill="var(--muted)" text-anchor="middle">−  −  −</text>` : ""}<rect x="206" y="45" width="88" height="28" rx="6" fill="${unlocked ? "var(--ok)" : "var(--card)"}" stroke="${unlocked ? "var(--ok)" : "var(--ink)"}" stroke-width="1.6"/><text x="250" y="63" font-size="10.5" font-weight="700" fill="${unlocked ? "#fff" : "var(--ink)"}" text-anchor="middle">${vTxt}</text></svg>`, cap: unlocked ? (lang === "pl" ? "Rozdzielone jony (+) i (−) tworzą różnicę napięć" : "Separated (+) and (−) ions build voltage") : (lang === "pl" ? "Odpowiedz w luce poniżej, aby zobaczyć ruch jonów" : "Answer the prediction below to pump the ions") };
+    return { html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="242" y="14" width="16" height="92" rx="4" fill="var(--teal)"/><text x="115" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? leftL : "CELL"}</text><text x="385" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? rightL : "OUT"}</text><g fill="${open ? "var(--burg)" : "var(--teal)"}"><circle cx="${open ? 320 : 120}" cy="62" r="14"/><text x="${open ? 320 : 120}" y="66" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="${open ? 368 : 165}" cy="80" r="14"/><text x="${open ? 368 : 165}" y="84" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="${open ? 415 : 85}" cy="58" r="14"/><text x="${open ? 415 : 85}" y="62" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text></g>${open ? `<text x="115" y="75" font-size="22" font-weight="800" fill="var(--teal)" text-anchor="middle">−  −  −</text>` : ""}<rect x="206" y="45" width="88" height="28" rx="7" fill="${unlocked ? "var(--ok)" : "var(--card)"}" stroke="${unlocked ? "var(--ok)" : "var(--ink)"}" stroke-width="1.8"/><text x="250" y="63" font-size="11" font-family="IBM Plex Mono" font-weight="600" fill="${unlocked ? "#fff" : "var(--ink)"}" text-anchor="middle">${vTxt}</text></svg>`, cap: open ? (lang === "pl" ? "Rozdzielone jony (+) i (−) tworzą różnicę napięć" : "Separated (+) and (−) ions build voltage") : (lang === "pl" ? "Kliknij pasek niżej, żeby wypompować jony!" : "Click the gap bar below to pump the ions!") };
   }
   if (id === "eco") {
-    const h1 = unlocked ? 76 : 36, h2 = unlocked ? 28 : 66, h3 = unlocked ? 26 : 74;
-    return { html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="10" fill="none" stroke="var(--line)" stroke-width="1.4"/><rect x="82" y="${94 - h1}" width="72" height="${h1}" rx="4" fill="var(--burg)"/><rect x="214" y="${94 - h2}" width="72" height="${h2}" rx="4" fill="var(--muted)"/><rect x="346" y="${94 - h3}" width="72" height="${h3}" rx="4" fill="${unlocked ? "var(--ok)" : "var(--line)"}"/><text x="118" y="106" font-size="10" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"STOPY ↑":"RATES ↑"}</text><text x="250" y="106" font-size="10" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"ZAKUPY":"SPENDING"}</text><text x="382" y="106" font-size="10" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"INFLACJA":"INFLATION"}</text><text x="184" y="64" font-size="16" fill="var(--muted)" text-anchor="middle">→</text><text x="316" y="64" font-size="16" fill="var(--muted)" text-anchor="middle">→</text></svg>`, cap: unlocked ? (lang === "pl" ? "Wyższe stopy → mniejszy popyt → wolniejsze ceny" : "Higher rates → lower spending → cooler inflation") : (lang === "pl" ? "Przewidź mechanizm, aby zobaczyć zmianę słupków" : "Predict the mechanism to see the bars shift") };
+    const h1 = open ? 76 : 36, h2 = open ? 28 : 66, h3 = unlocked ? 26 : (open ? 48 : 74);
+    return { html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="82" y="${94 - h1}" width="72" height="${h1}" rx="6" fill="var(--burg)"/><rect x="214" y="${94 - h2}" width="72" height="${h2}" rx="6" fill="var(--teal)"/><rect x="346" y="${94 - h3}" width="72" height="${h3}" rx="6" fill="${unlocked ? "var(--ok)" : "var(--muted)"}"/><text x="118" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"STOPY ↑":"RATES ↑"}</text><text x="250" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"ZAKUPY":"SPENDING"}</text><text x="382" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"INFLACJA":"INFLATION"}</text><text x="184" y="64" font-size="18" fill="var(--burg)" text-anchor="middle">→</text><text x="316" y="64" font-size="18" fill="var(--teal)" text-anchor="middle">→</text></svg>`, cap: unlocked ? (lang === "pl" ? "Wyższe stopy → mniejszy popyt → wolniejsze ceny" : "Higher rates → lower spending → cooler inflation") : (lang === "pl" ? "Otwórz lukę, żeby zobaczyć jak przesuwają się słupki" : "Open the gap to watch the chain move") };
   }
-  return { html: `<svg viewBox="0 0 500 116" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="96" rx="10" fill="none" stroke="var(--line)" stroke-width="1.4"/>${!unlocked ? `<text x="250" y="56" font-size="26" font-weight="600" fill="var(--ink)" letter-spacing="6" text-anchor="middle">strawberry</text><text x="250" y="84" font-size="11" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzisz to słowo TY (10 liter)":"How YOU see it (10 letters)"}</text>` : `<rect x="46" y="28" width="118" height="44" rx="6" fill="var(--burg)"/><rect x="178" y="28" width="102" height="44" rx="6" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.4"/><rect x="294" y="28" width="160" height="44" rx="6" fill="var(--ok)"/><text x="105" y="55" font-size="16" font-weight="600" fill="#fff" text-anchor="middle">"str" #496</text><text x="229" y="55" font-size="16" font-weight="600" fill="var(--ink)" text-anchor="middle">"aw" #675</text><text x="374" y="55" font-size="15" font-weight="600" fill="#fff" text-anchor="middle">"berry" #19772</text><text x="250" y="92" font-size="11" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzi to AI (3 sklejone ID)":"How AI sees it (3 numeric IDs)"}</text>`}</svg>`, cap: unlocked ? (lang === "pl" ? "AI dostaje 3 kody zamiast 10 liter" : "AI receives 3 chunk IDs, not 10 letters") : (lang === "pl" ? "Odpowiedz w luce, żeby rozciąć słowo na tokeny" : "Answer the check to slice the word into tokens") };
+  return { html: `<svg viewBox="0 0 500 116" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="96" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>${!open ? `<text x="250" y="56" font-size="28" font-family="IBM Plex Mono" font-weight="600" fill="var(--ink)" letter-spacing="6" text-anchor="middle">strawberry</text><text x="250" y="84" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzisz to słowo TY (10 liter)":"How YOU see it (10 letters)"}</text>` : `<rect x="46" y="28" width="118" height="44" rx="10" fill="var(--burg)"/><rect x="178" y="28" width="102" height="44" rx="10" fill="var(--teal)"/><rect x="294" y="28" width="160" height="44" rx="10" fill="${unlocked ? "var(--ok)" : "var(--ink)"}"/><text x="105" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"str" #496</text><text x="229" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"aw" #675</text><text x="374" y="55" font-size="16" font-family="IBM Plex Mono" font-weight="600" fill="var(--bg)" text-anchor="middle">"berry" #19772</text><text x="250" y="92" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzi to AI (3 sklejone liczby ID!)":"How AI sees it (3 numeric chunk IDs!)"}</text>`}</svg>`, cap: open ? (lang === "pl" ? "AI nie dostaje osobnych liter — dostaje 3 kody" : "AI doesn't get 10 letters — only 3 IDs") : (lang === "pl" ? "Rozwiń lukę, żeby zobaczyć co widzi AI" : "Zoom in to see how AI actually slices this word") };
 }
 
 // ---------------- APP STATE & RENDER ---------------- //
 let lang = localStorage.getItem("gz_lang") || "en";
-let theme = localStorage.getItem("gz_theme") || "dark";
+let theme = localStorage.getItem("gz_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 let curId = "bio";
 let currentCustomId = "";
 let currentSourceText = "";
@@ -997,7 +1043,6 @@ function render() {
   document.getElementById("nav-compare").textContent = t.navCompare;
   document.getElementById("nav-progress").textContent = t.navProgress;
 
-  // Ensure Needs Review filter pill exists in Graph toolbar
   const gfWrap = document.querySelector(".graph-filters");
   if (gfWrap && !document.getElementById("gf-review")) {
     const rb = document.createElement("button");
@@ -1071,6 +1116,12 @@ function render() {
     gapsByAfter.get(pos).push({ ...g, idx });
   });
 
+  // First-time plain-language hint (#5)
+  let hintHtml = "";
+  if (!profile.hintDismissed && viewMode === "zoom") {
+    hintHtml = `<div class="clarity-bar" style="border-style:dashed;"><span>${esc(t.firstHint)}</span><button id="dismiss-hint-btn" class="top-btn" style="padding:2px 8px;">×</button></div>`;
+  }
+
   let clarityHtml = "";
   if (!anyOpen && viewMode === "zoom") {
     clarityHtml = `<div class="clarity-bar"><span>${esc(t.beforeClarity)}</span><div class="rating-btns">${[1,2,3,4,5].map(n => `<button class="rate-btn ${st.beforeRating===n?"active":""}" data-brate="${n}">${n}</button>`).join("")}</div></div>`;
@@ -1078,7 +1129,7 @@ function render() {
     const deltaText = (st.beforeRating && st.afterRating) ? ` (${st.beforeRating}/5 → ${st.afterRating}/5)` : "";
     clarityHtml = `<div class="clarity-bar done"><span>${esc(t.afterClarity)}${st.afterRating ? ` <strong>${esc(t.claritySaved)} ${deltaText}</strong>` : ""}</span><div class="rating-btns">${[1,2,3,4,5].map(n => `<button class="rate-btn ${st.afterRating===n?"active":""}" data-arate="${n}">${n}</button>`).join("")}</div></div>`;
     if (st.afterRating && st.afterRating <= 3) {
-      clarityHtml += `<div class="followup-box"><span class="kicker">${esc(t.followupTitle)}</span><div class="followup-row"><input id="followup-input" class="text-input" type="text" placeholder="${esc(t.followupPh)}" value="${esc(st.followupQ)}" /><button id="followup-btn" class="btn-burg" style="white-space:nowrap;" ${st.followupLoading ? "disabled" : ""}>${esc(st.followupLoading ? t.followupLoading : t.followupBtn)}</button></div>${st.followupA ? `<div class="followup-ans">${esc(st.followupA)}</div>` : ""}</div>`;
+      clarityHtml += `<div class="followup-box"><span class="kicker sec">${esc(t.followupTitle)}</span><div class="followup-row"><input id="followup-input" class="text-input" type="text" placeholder="${esc(t.followupPh)}" value="${esc(st.followupQ)}" /><button id="followup-btn" class="btn-burg" style="white-space:nowrap;" ${st.followupLoading ? "disabled" : ""}>${esc(st.followupLoading ? t.followupLoading : t.followupBtn)}</button></div>${st.followupA ? `<div class="followup-ans">${esc(st.followupA)}</div>` : ""}</div>`;
     }
   }
 
@@ -1093,7 +1144,7 @@ function render() {
       });
       (gapsByAfter.get(sIdx) || []).forEach(g => {
         if (!st.openGaps.has(g.idx)) {
-          bodyHtml += `<button class="gap-btn" data-open-gap="${g.idx}"><span>${esc(g.gap_label || t.gapBtn)}</span><span class="zoom-tag">${esc(t.openTag)}</span></button>`;
+          bodyHtml += `<button class="gap-btn" data-open-gap="${g.idx}"><span>⊕ ${esc(g.gap_label || t.gapBtn)}</span><span class="zoom-tag">${esc(t.openTag)}</span></button>`;
         } else {
           const isDeep = st.deepGaps.has(g.idx);
           const wrongs = st.wrongSet[g.idx] || [];
@@ -1107,7 +1158,7 @@ function render() {
               <div class="simplify-row">
                 ${!simpText
                   ? `<button type="button" class="link-btn" data-simplify="${g.idx}" ${simpLoading ? "disabled" : ""}>${esc(simpLoading ? t.simplifyLoading : t.simplifyBtn)}</button>`
-                  : `<div class="simplify-box"><span class="kicker ink">${esc(t.simplifyTag)}</span><p style="margin:4px 0 0;">${esc(simpText)}</p></div>`}
+                  : `<div class="simplify-box"><span class="kicker sec">${esc(t.simplifyTag)}</span><p style="margin:4px 0 0;">${esc(simpText)}</p></div>`}
               </div>
               <div class="check">
                 <strong>${esc(t.check)}</strong> ${esc(g.check_question)}
@@ -1133,7 +1184,7 @@ function render() {
   document.getElementById("main-card").innerHTML = `
     <div class="tag-row">
       <div style="display:flex;align-items:center;flex-wrap:wrap;">
-        <span class="kicker ink" style="margin:0;">${esc(isCustom ? t.kickerAI : t.kickerSample)}</span>${diffTag}${statusTag}
+        <span class="kicker ${isCustom ? "sec" : ""}" style="margin:0;">${esc(isCustom ? t.kickerAI : t.kickerSample)}</span>${diffTag}${statusTag}
       </div>
       <div class="tag-actions">
         ${needsRemap ? `<button id="remap-lang-btn" class="link-btn">${esc(t.remapBtn)}</button>` : ""}
@@ -1146,6 +1197,7 @@ function render() {
     </div>
     <h1>${esc(cur.title)}</h1>
     ${viewMode === "zoom" ? `<div class="stage">${stage.html}<div class="stage-caption">${esc(stage.cap)}</div></div>` : ""}
+    ${hintHtml}
     ${clarityHtml}
     ${bodyHtml}
   `;
@@ -1158,22 +1210,25 @@ function render() {
         <div class="pdot ${anyDeep ? (anyMissed ? "active" : "done") : ""}"></div>
         <div class="pdot ${trDone ? (trPassed && !anyMissed ? "done" : "active") : ""}"></div>
       </div>
-      <span class="kicker ${anyDeep && !anyMissed ? "ok" : "ink"}">${esc(t.radar)}</span>
+      <span class="kicker ${anyDeep && !anyMissed ? "ok" : (anyOpen ? "sec" : "ink")}">${esc(t.radar)}</span>
       <h3>${esc(primaryGap ? primaryGap.root_cause : t.waitTitle)}</h3>
       <p class="side-muted">${esc(primaryGap ? primaryGap.root_tip : t.waitDesc)}</p>
-      ${primaryGap && !st.brief ? `<button class="top-btn" style="width:100%;padding:9px 12px;" id="open-brief" ${st.briefLoading ? "disabled" : ""}>${esc(st.briefLoading ? t.briefLoading : t.briefBtn)}</button>` : ""}
-      ${st.brief ? `<div class="brief-box"><span class="kicker ink">${esc(t.briefTag)}</span><p><strong>${esc(t.analogy)}:</strong> ${esc(st.brief.analogy)}</p><p><strong>${esc(t.rule)}:</strong> ${esc(st.brief.core_rule || st.brief.rule)}</p><p><strong>${esc(t.example)}:</strong> ${esc(st.brief.mini_example || st.brief.example)}</p></div>` : ""}
+      ${primaryGap && !st.brief ? `<button class="sec-outline-btn" id="open-brief" ${st.briefLoading ? "disabled" : ""}>${esc(st.briefLoading ? t.briefLoading : t.briefBtn)}</button>` : ""}
+      ${st.brief ? `<div class="brief-box"><span class="kicker sec">${esc(t.briefTag)}</span><p><strong>${esc(t.analogy)}:</strong> ${esc(st.brief.analogy)}</p><p><strong>${esc(t.rule)}:</strong> ${esc(st.brief.core_rule || st.brief.rule)}</p><p><strong>${esc(t.example)}:</strong> ${esc(st.brief.mini_example || st.brief.example)}</p></div>` : ""}
     </div>
 
     <div id="transfer-card" class="side-card ${anyDeep && tc ? "" : "locked"} ${justUnlockedTransfer ? "transfer-pulse" : ""}">
-      <span class="kicker ink">${esc(t.trTag)}</span>
+      <span class="kicker sec">${esc(t.trTag)}</span>
       ${!(anyDeep && tc) ? `<p class="side-muted" style="margin:6px 0 0">${esc(t.trLock)}</p>` : `
         <h3>${esc(t.trTitle)}</h3>
         <p class="side-muted">${esc(tc.question)}</p>
         <div class="opt-stack">
           ${tc.options.map((o, i) => `<button class="opt ${st.tr!==null ? (o.correct ? "right" : (st.tr===i ? "wrong" : "")) : ""}" data-tr="${i}" ${st.tr!==null ? "disabled" : ""}>${esc(o.text)}</button>`).join("")}
         </div>
-        ${st.tr!==null ? `<div class="msg ${trPassed ? "ok" : ""}">${esc(trPassed ? t.trOk : t.trBad)} ${esc(tc.explanation)}</div>` : ""}
+        ${st.tr!==null ? `
+          <div class="msg ${trPassed ? "ok" : ""}">${esc(trPassed ? t.trOk : t.trBad)} ${esc(tc.explanation)}</div>
+          <button id="copy-notes-btn" class="top-btn" style="width:100%;margin-top:12px;">${esc(t.copyNotesBtn)}</button>
+        ` : ""}
       `}
     </div>
   `;
@@ -1183,6 +1238,19 @@ function render() {
     const tcEl = document.getElementById("transfer-card");
     if (tcEl && window.innerWidth <= 880) tcEl.scrollIntoView({ behavior: "smooth", block: "center" });
   }
+
+  const dh = document.getElementById("dismiss-hint-btn");
+  if (dh) dh.onclick = () => { dismissHint(); render(); };
+
+  const cnBtn = document.getElementById("copy-notes-btn");
+  if (cnBtn) cnBtn.onclick = async () => {
+    const md = buildStudySheetMarkdown(cur, st);
+    try {
+      await navigator.clipboard.writeText(md);
+      cnBtn.textContent = t.copyNotesOk;
+      setTimeout(() => (cnBtn.textContent = t.copyNotesBtn), 2000);
+    } catch { prompt("Copy notes:", md); }
+  };
 
   const remapBtn = document.getElementById("remap-lang-btn");
   if (remapBtn) remapBtn.onclick = () => runAnalyze(currentSourceText, currentCustomId);
@@ -1198,16 +1266,19 @@ function render() {
   if (fBtn && fInp) { fBtn.onclick = () => sendFollowup(fInp.value.trim()); fInp.onkeydown = (e) => { if (e.key === "Enter") sendFollowup(fInp.value.trim()); }; }
   document.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { curId = b.dataset.id; viewMode = "zoom"; st = restoreDocState(curId); drawer.classList.add("hidden"); render(); });
   document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+    dismissHint();
     const k = b.dataset.t; if (st.terms.has(k)) st.terms.delete(k); else { st.terms.add(k); awardXp(`term:${docKey()}:${k}`, 10, "toastTerm"); }
     persistDocState(docKey(), st); render();
   });
   document.querySelectorAll("[data-open-gap]").forEach(b => b.onclick = () => {
+    dismissHint();
     const idx = Number(b.dataset.openGap); st.openGaps.add(idx);
     awardXp(`gap:${docKey()}:${idx}`, 20, "toastGap"); unlockBadge("first_gap");
     recordBlocker(`${docKey()}:${idx}`, cur.gaps[idx]?.root_cause);
     persistDocState(docKey(), st); render();
   });
   document.querySelectorAll("[data-flow-jump]").forEach(b => b.onclick = () => {
+    dismissHint();
     const gIdx = Number(b.dataset.flowJump); st.openGaps.add(gIdx);
     awardXp(`gap:${docKey()}:${gIdx}`, 20, "toastGap"); unlockBadge("first_gap");
     recordBlocker(`${docKey()}:${gIdx}`, cur.gaps[gIdx]?.root_cause);
@@ -1288,7 +1359,7 @@ function renderScanStepper(activeIdx) {
   scanStepper.innerHTML = steps.map((label, i) => `<div class="scan-step ${i < activeIdx ? "done" : (i === activeIdx ? "active" : "")}">${i < activeIdx ? "✓" : (i === activeIdx ? `<span class="spin-dot"></span>` : `${i + 1}.`)} ${esc(label)}</div>`).join("");
 }
 async function runAnalyze(text, reuseId) {
-  const t = UI[lang] || UI.en; analyzeStatus.textContent = "";
+  const t = UI[lang] || UI.en; analyzeStatus.className = "msg"; analyzeStatus.textContent = "";
   if (text.length < 25) { analyzeStatus.textContent = t.errShort; return; }
   if (text.length > MAX_CHARS) { analyzeStatus.textContent = t.errLong; return; }
   drawer.classList.remove("hidden"); analyzeBtn.disabled = true; analyzeBtn.textContent = t.scanning;
@@ -1306,12 +1377,14 @@ async function runAnalyze(text, reuseId) {
     st = emptyDocState(); persistDocState(currentCustomId, st);
     if (loadedPdf) { profile.pdfUsed = true; saveProfile(); unlockBadge("pdf_diver"); }
     drawer.classList.add("hidden"); scanStepper.classList.add("hidden"); render();
-  } catch (err) { clearInterval(stepTimer); scanStepper.classList.add("hidden"); analyzeStatus.textContent = err.message; }
+  } catch (err) { clearInterval(stepTimer); scanStepper.classList.add("hidden"); analyzeStatus.className = "msg"; analyzeStatus.textContent = err.message; }
   finally { analyzeBtn.disabled = false; analyzeBtn.textContent = t.scanBtn; }
 }
 
 async function handleFile(file) {
-  const t = UI[lang] || UI.en; analyzeStatus.textContent = ""; fileChip.classList.add("hidden"); loadedPdf = null; renderPdfPicker();
+  const t = UI[lang] || UI.en;
+  analyzeStatus.className = "msg"; analyzeStatus.textContent = "";
+  fileChip.classList.add("hidden"); loadedPdf = null; loadedPdfName = ""; renderPdfPicker();
   if (!file) return;
   const lower = file.name.toLowerCase();
   const isPdf = lower.endsWith(".pdf") || file.type === "application/pdf";
@@ -1319,17 +1392,23 @@ async function handleFile(file) {
   if (!isPdf && !isTxt) { analyzeStatus.textContent = t.fileErrType; return; }
   if ((isPdf && file.size > MAX_PDF_BYTES) || (isTxt && file.size > MAX_TXT_BYTES)) { analyzeStatus.textContent = t.fileErrSize; return; }
   try {
-    let text = "";
+    let text = "", pagesRead = 1;
     if (isPdf) {
       analyzeStatus.textContent = t.pdfReading;
       const lib = await loadPdfJs(); loadedPdf = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
-      activePdfPage = "auto"; renderPdfPicker(); text = await readPdfPageText(loadedPdf, "auto");
+      loadedPdfName = file.name; activePdfPage = "auto"; renderPdfPicker();
+      const out = await readPdfPageText(loadedPdf, "auto");
+      text = out.text; pagesRead = out.pagesRead;
     } else text = (await file.text()).trim();
     if (isPdf && text.length < 25) { customText.value = ""; updateCharCount(); analyzeStatus.textContent = t.pdfScanned; return; }
-    const trimmed = text.length > MAX_CHARS; customText.value = trimmed ? text.slice(0, MAX_CHARS) : text;
-    updateCharCount(); fileChip.textContent = `${file.name} · ${Math.max(1, Math.round(file.size / 1024))} KB`;
-    fileChip.classList.remove("hidden"); analyzeStatus.textContent = trimmed ? t.fileTrimmed : "";
-  } catch (err) { analyzeStatus.textContent = err.message || t.fileErrType; }
+    const trimmed = text.length > MAX_CHARS;
+    customText.value = trimmed ? text.slice(0, MAX_CHARS) : text;
+    updateCharCount();
+    fileChip.textContent = `${file.name} · ${Math.max(1, Math.round(file.size / 1024))} KB`;
+    fileChip.classList.remove("hidden");
+    analyzeStatus.className = "msg ok";
+    analyzeStatus.textContent = trimmed ? t.fileTrimmed : (isPdf ? t.pdfReadOk(pagesRead, file.name, customText.value.length) : `✓ ${file.name} (${customText.value.length} chars)`);
+  } catch (err) { analyzeStatus.className = "msg"; analyzeStatus.textContent = err.message || t.fileErrType; }
 }
 
 // ---------------- EVENT WIRING ---------------- //
@@ -1351,7 +1430,7 @@ document.getElementById("theme-btn").onclick = () => { theme = theme === "dark" 
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") drawer.classList.add("hidden"); });
 document.getElementById("paste-btn").onclick = () => drawer.classList.toggle("hidden");
 document.getElementById("cancel-custom-btn").onclick = () => drawer.classList.add("hidden");
-document.getElementById("sample-fill-btn").onclick = () => { customText.value = (UI[lang] || UI.en).sampleText; loadedPdf = null; renderPdfPicker(); fileChip.classList.add("hidden"); analyzeStatus.textContent = ""; updateCharCount(); };
+document.getElementById("sample-fill-btn").onclick = () => { customText.value = (UI[lang] || UI.en).sampleText; loadedPdf = null; loadedPdfName = ""; renderPdfPicker(); fileChip.classList.add("hidden"); analyzeStatus.textContent = ""; updateCharCount(); };
 analyzeBtn.onclick = () => runAnalyze(customText.value.trim(), null);
 
 render();

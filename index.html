@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GapZoom — Unfold Skipped Steps</title>
+  <title>GapZoom — Google Maps for Dense Knowledge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&family=Manrope:wght@700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,9 +14,9 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <rect x="2" y="4" width="20" height="3.2" rx="1.6" fill="currentColor" opacity="0.9"/>
-          <rect x="2" y="16.8" width="20" height="3.2" rx="1.6" fill="currentColor" opacity="0.5"/>
-          <path d="M12 9.2V14.8M9.2 12H14.8" stroke="var(--burg)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="10.5" cy="10.5" r="6.5" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M15.4 15.4L20.5 20.5" stroke="var(--burg)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M10.5 7.8V13.2M7.8 10.5H13.2" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </div>
       <div class="brand-text">
@@ -33,7 +33,7 @@
     </nav>
 
     <div class="controls">
-      <button id="profile-btn" class="profile-chip" type="button" title="Open Progress">
+      <button id="profile-btn" class="profile-chip" type="button" title="Open Progress Dashboard">
         <span id="profile-lvl">LVL 1</span>
         <strong id="profile-xp">0 XP</strong>
       </button>
@@ -64,7 +64,7 @@
       <div class="drawer-card">
         <div class="drawer-head">
           <div>
-            <span id="drawer-kicker" class="kicker sec"></span>
+            <span id="drawer-kicker" class="kicker teal"></span>
             <h2 id="drawer-title"></h2>
           </div>
           <button id="cancel-custom-btn" class="top-btn"></button>
@@ -112,9 +112,11 @@
         <button class="filter-pill" data-gfilter="topics" id="gf-topics">Topics</button>
         <button class="filter-pill" data-gfilter="prereqs" id="gf-prereqs">Prerequisites</button>
         <button class="filter-pill" data-gfilter="mastered" id="gf-mastered">Mastered</button>
+        <button class="filter-pill" data-gfilter="review" id="gf-review">Needs review</button>
       </div>
       <div class="graph-tools">
         <input id="graph-search" class="text-input search-input" type="text" placeholder="Search nodes..." />
+        <button id="graph-clear-btn" class="top-btn hidden" title="Clear search">✕</button>
         <button id="graph-zoom-in" class="top-btn" title="Zoom in">+</button>
         <button id="graph-zoom-out" class="top-btn" title="Zoom out">−</button>
         <button id="graph-reset-btn" class="top-btn" title="Reset view">⟲</button>
@@ -128,7 +130,7 @@
           <span><i class="dot domain"></i> <em id="lg-domain">Domain</em></span>
           <span><i class="dot prereq"></i> <em id="lg-prereq">Shared Prerequisite</em></span>
           <span><i class="dot open"></i> <em id="lg-open">Topic</em></span>
-          <span><i class="dot done"></i> <em id="lg-done">Mastered (3/3)</em></span>
+          <span><i class="dot done"></i> <em id="lg-done">Mastered</em></span>
         </div>
       </div>
       <aside id="graph-inspector" class="side-card graph-inspector"></aside>

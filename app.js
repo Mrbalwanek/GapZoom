@@ -1,6 +1,8 @@
 import { mountKnowledgeGraph } from "./graph.js";
 
 const MAX_CHARS = 5000;
+const MAX_CMP_SRC = 5000;
+const MAX_CMP_NOTES = 4000;
 const MAX_TXT_BYTES = 300 * 1024;
 const MAX_PDF_BYTES = 3 * 1024 * 1024;
 const PROFILE_KEY = "gz_profile_v1";
@@ -38,19 +40,43 @@ function resolveDomainKey(raw) {
   if (!raw) return "Other";
   const r = String(raw).toLowerCase();
   if (r.includes("bio") || r.includes("neuro") || r.includes("med")) return "Biology";
-  if (r.includes("phy") || r.includes("quant") || r.includes("chem") || r.includes("astro")) return "Physics";
-  if (r.includes("eco") || r.includes("fin") || r.includes("market")) return "Economics";
-  if (r.includes("hist") || r.includes("egypt") || r.includes("pol")) return "History";
-  if (r.includes("ai") || r.includes("cs") || r.includes("comp") || r.includes("code") || r.includes("tech")) return "AI & CS";
-  if (r.includes("math") || r.includes("stat") || r.includes("alg")) return "Math";
+  if (r.includes("phy") || r.includes("fiz") || r.includes("quant") || r.includes("chem") || r.includes("astro")) return "Physics";
+  if (r.includes("eco") || r.includes("eko") || r.includes("fin") || r.includes("market")) return "Economics";
+  if (r.includes("hist") || r.includes("egypt") || r.includes("egipt") || r.includes("pol")) return "History";
+  if (r.includes("ai") || r.includes("cs") || r.includes("comp") || r.includes("info") || r.includes("code")) return "AI & CS";
+  if (r.includes("math") || r.includes("mat") || r.includes("stat") || r.includes("alg")) return "Math";
   if (r.includes("psy") || r.includes("behav") || r.includes("mind")) return "Psychology";
-  if (r.includes("lit") || r.includes("phil") || r.includes("lang")) return "Literature";
+  if (r.includes("lit") || r.includes("phil") || r.includes("lang") || r.includes("kultur")) return "Literature";
   return "Other";
+}
+
+// Automatically translate subject prefixes like "History:" -> "Historia:" for active language
+const PREFIX_MAP = [
+  { match: /^history\s*([:·])/i, en: "History$1", pl: "Historia$1", es: "Historia$1", de: "Geschichte$1" },
+  { match: /^physics\s*([:·])/i, en: "Physics$1", pl: "Fizyka$1", es: "Física$1", de: "Physik$1" },
+  { match: /^biology\s*([:·])/i, en: "Biology$1", pl: "Biologia$1", es: "Biología$1", de: "Biologie$1" },
+  { match: /^economics\s*([:·])/i, en: "Economics$1", pl: "Ekonomia$1", es: "Economía$1", de: "Wirtschaft$1" },
+  { match: /^psychology\s*([:·])/i, en: "Psychology$1", pl: "Psychologia$1", es: "Psicología$1", de: "Psychologie$1" },
+  { match: /^math(?:ematics)?\s*([:·])/i, en: "Math$1", pl: "Matematyka$1", es: "Matemáticas$1", de: "Mathe$1" },
+  { match: /^literature\s*([:·])/i, en: "Literature$1", pl: "Literatura$1", es: "Literatura$1", de: "Literatur$1" },
+  { match: /^(?:cs|computer science)\s*([:·])/i, en: "CS$1", pl: "Informatyka$1", es: "Computación$1", de: "Informatik$1" },
+  { match: /^cultural studies\s*([:·])/i, en: "Cultural Studies$1", pl: "Kulturoznawstwo$1", es: "Estudios Culturales$1", de: "Kulturwissenschaft$1" }
+];
+function localizeRootCause(text) {
+  if (!text) return "";
+  let out = String(text);
+  for (const rule of PREFIX_MAP) {
+    if (rule.match.test(out)) {
+      out = out.replace(rule.match, rule[lang] || rule.en);
+      break;
+    }
+  }
+  return out;
 }
 
 const UI = {
   en: {
-    sub: "Unfold skipped steps",
+    sub: "Google Maps for dense knowledge",
     navRead: "Read & Zoom", navGraph: "Knowledge Graph", navCompare: "Compare", navProgress: "Progress",
     recent: "RECENT",
     paste: "+ Paste or upload",
@@ -90,7 +116,8 @@ const UI = {
     l2: "Level 2 · Full mechanism",
     radar: "Root blocker",
     waitTitle: "Click a gap bar",
-    waitDesc: "Unfold a gap between sentences to see which missing prerequisite actually blocked you.",
+    waitDesc: "Unfold a gap in the text to see which missing prerequisite actually blocked you.",
+    noGapsWait: "No gaps found in this short snippet — try regenerating or pasting 2+ sentences.",
     briefBtn: "Teach this prerequisite (30s) →", briefLoading: "Preparing brief...", briefTag: "30-second brief",
     analogy: "Analogy", rule: "Rule", example: "Example",
     trTag: "Transfer Check", trLock: "Unlocks once you pass an intuition check.",
@@ -98,7 +125,7 @@ const UI = {
     trOk: "Mastered! Transfer verified —", trBad: "Needs review —",
     copyNotesBtn: "Copy study notes (Markdown)", copyNotesOk: "Study notes copied ✓",
     statusMastered: "Mastered", statusReview: "Needs review",
-    errShort: "Paste at least 2 sentences (25+ characters).",
+    errShort: "Paste at least 18 characters (a full claim or sentence).",
     errLong: "Please trim your text to max 5000 characters before mapping.",
     errLocal: "Live AI runs on Vercel. The 3 built-in examples work offline too.",
     gfAll: "All", gfTopics: "Topics", gfPrereqs: "Prerequisites", gfMastered: "Mastered", gfReview: "Needs review",
@@ -125,7 +152,7 @@ const UI = {
     toastLvl: "Level up!", toastBadge: "Badge unlocked:", toastCopied: "Test summary copied ✓"
   },
   pl: {
-    sub: "Rozwiń pominięte kroki",
+    sub: "Google Maps dla trudnej wiedzy",
     navRead: "Czytnik", navGraph: "Graf Wiedzy", navCompare: "Porównaj", navProgress: "Postęp",
     recent: "OSTATNIE",
     paste: "+ Wklej lub dodaj plik",
@@ -165,7 +192,8 @@ const UI = {
     l2: "Poziom 2 · Pełne zrozumienie",
     radar: "Prawdziwa blokada",
     waitTitle: "Kliknij lukę w tekście",
-    waitDesc: "Gdy rozwiniesz lukę między zdaniami, tutaj zobaczysz, której podstawy naprawdę brakuje.",
+    waitDesc: "Gdy rozwiniesz lukę w tekście, tutaj zobaczysz, której podstawy naprawdę brakuje.",
+    noGapsWait: "W tym krótkim wpisie nie wykryto luki — kliknij Wygeneruj ponownie albo wklej 2 zdania.",
     briefBtn: "Wyjaśnij tę podstawę (30s) →", briefLoading: "Przygotowuję...", briefTag: "Skrót w 30 sekund",
     analogy: "Analogia", rule: "Zasada", example: "Przykład",
     trTag: "Sprawdź w nowej sytuacji", trLock: "Odblokuje się po zaliczeniu sprawdzenia w luce.",
@@ -173,7 +201,7 @@ const UI = {
     trOk: "Opanowane! Zasada przeniesiona —", trBad: "Do powtórki —",
     copyNotesBtn: "Kopiuj gotową notatkę (Markdown)", copyNotesOk: "Notatka skopiowana ✓",
     statusMastered: "Opanowane", statusReview: "Do powtórki",
-    errShort: "Wklej przynajmniej 2 zdania (min. 25 znaków).",
+    errShort: "Wklej przynajmniej 18 znaków (pełne zdanie lub twierdzenie).",
     errLong: "Przytnij tekst do maksymalnie 5000 znaków.",
     errLocal: "Live AI działa po wdrożeniu na Vercel. 3 przykłady działają też lokalnie.",
     gfAll: "Wszystkie", gfTopics: "Tematy", gfPrereqs: "Podstawy", gfMastered: "Opanowane", gfReview: "Do powtórki",
@@ -200,7 +228,7 @@ const UI = {
     toastLvl: "Awans poziomu!", toastBadge: "Nowa odznaka:", toastCopied: "Wynik testu skopiowany ✓"
   },
   es: {
-    sub: "Despliega los pasos omitidos",
+    sub: "Google Maps para textos densos",
     navRead: "Leer y Zoom", navGraph: "Grafo", navCompare: "Comparar", navProgress: "Progreso",
     recent: "RECIENTES", paste: "+ Pegar o subir archivo",
     drawerKicker: "Análisis IA en vivo", drawerTitle: "Pega texto o adjunta apuntes",
@@ -228,13 +256,14 @@ const UI = {
     check: "Aplícalo:", wrong: "Para repasar — relee el paso arriba y reintenta (+10 XP).",
     l2: "Nivel 2 · Mecanismo completo",
     radar: "Bloqueo principal", waitTitle: "Pulsa un hueco", waitDesc: "Abre un hueco para ver qué base te faltaba.",
+    noGapsWait: "Sin huecos en este fragmento corto.",
     briefBtn: "Explicar base (30s) →", briefLoading: "Cargando...", briefTag: "Resumen 30s",
     analogy: "Analogía", rule: "Regla", example: "Ejemplo",
     trTag: "Nueva situación", trLock: "Se desbloquea tras superar el check.",
     trTitle: "Otro contexto, misma regla", trOk: "¡Dominado! —", trBad: "Para repasar —",
     copyNotesBtn: "Copiar apuntes (Markdown)", copyNotesOk: "Apuntes copiados ✓",
     statusMastered: "Dominado", statusReview: "Repasar",
-    errShort: "Pega al menos 2 frases (25+).", errLong: "Máx. 5000 caracteres.",
+    errShort: "Pega al menos 18 caracteres.", errLong: "Máx. 5000 caracteres.",
     errLocal: "La IA en vivo funciona en Vercel.",
     gfAll: "Todo", gfTopics: "Temas", gfPrereqs: "Bases", gfMastered: "Dominado", gfReview: "Repasar",
     gSearch: "Buscar nodos...", lgDomain: "Área", lgPrereq: "Base", lgOpen: "Tema", lgDone: "Dominado",
@@ -254,7 +283,7 @@ const UI = {
     toastLvl: "¡Nivel arriba!", toastBadge: "Insignia:", toastCopied: "Copiado ✓"
   },
   de: {
-    sub: "Verborgene Schritte",
+    sub: "Google Maps für komplexe Texte",
     navRead: "Lesen & Zoom", navGraph: "Wissensgraph", navCompare: "Vergleichen", navProgress: "Fortschritt",
     recent: "ZULETZT", paste: "+ Text oder Datei",
     drawerKicker: "Live KI-Analyse", drawerTitle: "Text einfügen oder Datei anhängen",
@@ -282,13 +311,14 @@ const UI = {
     check: "Anwenden:", wrong: "Zum Wiederholen — lies oben nach und versuch es erneut (+10 XP).",
     l2: "Stufe 2 · Voller Mechanismus",
     radar: "Kernblockade", waitTitle: "Lücke öffnen", waitDesc: "Öffne eine Lücke, um die fehlende Grundlage zu sehen.",
+    noGapsWait: "Keine Lücke in diesem kurzen Text gefunden.",
     briefBtn: "Grundlage (30s) →", briefLoading: "Lädt...", briefTag: "30s-Überblick",
     analogy: "Analogie", rule: "Regel", example: "Beispiel",
     trTag: "Neuer Kontext", trLock: "Nach dem Check freigeschaltet.",
     trTitle: "Neuer Kontext, gleiche Regel", trOk: "Gemeistert! —", trBad: "Wiederholen —",
     copyNotesBtn: "Lernnotiz kopieren (Markdown)", copyNotesOk: "Notiz kopiert ✓",
     statusMastered: "Gemeistert", statusReview: "Wiederholen",
-    errShort: "Mind. 2 Sätze (25+).", errLong: "Max. 5000 Zeichen.",
+    errShort: "Mind. 18 Zeichen.", errLong: "Max. 5000 Zeichen.",
     errLocal: "Live-KI läuft auf Vercel.",
     gfAll: "Alle", gfTopics: "Themen", gfPrereqs: "Grundlagen", gfMastered: "Gemeistert", gfReview: "Wiederholen",
     gSearch: "Knoten suchen...", lgDomain: "Bereich", lgPrereq: "Grundlage", lgOpen: "Thema", lgDone: "Gemeistert",
@@ -310,10 +340,10 @@ const UI = {
 };
 
 const COMPARE_I18N = {
-  en: { title: "Spot What Your Notes Missed", kicker: "Source vs. Notes / AI", loadSample: "Load Sample", srcTitle: "Source Material (Textbook / PDF)", srcPh: "Paste source text...", notesTitle: "Your Notes or AI Summary", notesPh: "Paste your notes or ChatGPT summary...", attach: "📎 Load .txt / .pdf", runBtn: "Compare & Find Blind Spots →", running: "Comparing...", scoreLbl: "Coverage Score", blindTitle: "Blind Spots", confTitle: "Oversimplified / Conflicts", solidTitle: "Solidly Covered", none: "None detected.", toZoomBtn: "Zoom Into Source →", errShort: "Paste both Source (25+) and Notes (15+).", sampleSrc: "Neurons burn ATP energy to actively pump positively charged sodium ions (+1) outside the cell membrane. Because positive charges accumulate outside while negative proteins remain inside, an electrical voltage builds up. When channels suddenly open, positive ions rush back in, creating an action potential.", sampleNotes: "Brain cells use ATP to move salt around and make electricity for signals." },
-  pl: { title: "Sprawdź, czego zabrakło w notatkach", kicker: "Źródło vs. Notatki / AI", loadSample: "Załaduj przykład", srcTitle: "Tekst źródłowy (Podręcznik / PDF)", srcPh: "Wklej źródło...", notesTitle: "Twoje notatki lub skrót z AI", notesPh: "Wklej notatki...", attach: "📎 Wgraj .txt / .pdf", runBtn: "Porównaj i znajdź braki →", running: "Porównuję...", scoreLbl: "Pokrycie", blindTitle: "Braki w notatkach", confTitle: "Uproszczenia / Błędy", solidTitle: "Dobrze opanowane", none: "Brak problemów.", toZoomBtn: "Rozwiń źródło w Czytniku →", errShort: "Wklej źródło (25+) i notatki (15+).", sampleSrc: "Komórki nerwowe zużywają energię ATP, aby wypompowywać dodatnie jony sodu (+1) na zewnątrz błony. Nagromadzenie plusów na zewnątrz i minusów wewnątrz tworzy napięcie. Gdy kanały się otwierają, jony wracają, tworząc potencjał czynnościowy.", sampleNotes: "Komórki w mózgu zużywają ATP do ruszania solą i robią prąd." },
-  es: { title: "Qué faltó en tus apuntes", kicker: "Fuente vs. Apuntes", loadSample: "Ejemplo", srcTitle: "Fuente", srcPh: "Pega la fuente...", notesTitle: "Apuntes / IA", notesPh: "Pega apuntes...", attach: "📎 .txt / .pdf", runBtn: "Comparar →", running: "Comparando...", scoreLbl: "Cobertura", blindTitle: "Puntos ciegos", confTitle: "Conflictos", solidTitle: "Cubierto", none: "Ninguno.", toZoomBtn: "Abrir en Lector →", errShort: "Pega fuente y apuntes.", sampleSrc: "Neurons pump sodium (+1) ions outside using ATP to build voltage.", sampleNotes: "Brain cells move salt to make signals." },
-  de: { title: "Finde Lücken in Notizen", kicker: "Quelle vs. Notizen", loadSample: "Beispiel", srcTitle: "Quelle", srcPh: "Quelle einfügen...", notesTitle: "Notizen / KI", notesPh: "Notizen einfügen...", attach: "📎 .txt / .pdf", runBtn: "Vergleichen →", running: "Vergleiche...", scoreLbl: "Abdeckung", blindTitle: "Fehlt", confTitle: "Konflikte", solidTitle: "Abgedeckt", none: "Keine.", toZoomBtn: "Im Leser öffnen →", errShort: "Quelle und Notizen nötig.", sampleSrc: "Neurons pump sodium (+1) ions outside using ATP to build voltage.", sampleNotes: "Brain cells move salt to make signals." }
+  en: { title: "Spot What Your Notes Missed", kicker: "Source vs. Notes / AI", loadSample: "Load Sample", srcTitle: "Source Material (Textbook / PDF)", srcPh: "Paste source text...", notesTitle: "Your Notes or AI Summary", notesPh: "Paste your notes or ChatGPT summary...", attach: "📎 Load .txt / .pdf", runBtn: "Compare & Find Blind Spots →", running: "Comparing...", scoreLbl: "Coverage Score", blindTitle: "Blind Spots", confTitle: "Oversimplified / Conflicts", solidTitle: "Solidly Covered", none: "None detected.", toZoomBtn: "Zoom Into Source →", errShort: "Paste both Source (25+) and Notes (15+).", errLimit: "Source max 5000 chars, Notes max 4000 chars.", sampleSrc: "Neurons burn ATP energy to actively pump positively charged sodium ions (+1) outside the cell membrane. Because positive charges accumulate outside while negative proteins remain inside, an electrical voltage builds up. When channels suddenly open, positive ions rush back in, creating an action potential.", sampleNotes: "Brain cells use ATP to move salt around and make electricity for signals." },
+  pl: { title: "Sprawdź, czego zabrakło w notatkach", kicker: "Źródło vs. Notatki / AI", loadSample: "Załaduj przykład", srcTitle: "Tekst źródłowy (Podręcznik / PDF)", srcPh: "Wklej źródło...", notesTitle: "Twoje notatki lub skrót z AI", notesPh: "Wklej notatki albo plik...", attach: "📎 Wgraj .txt / .pdf", runBtn: "Porównaj i znajdź braki →", running: "Porównuję...", scoreLbl: "Pokrycie", blindTitle: "Braki w notatkach", confTitle: "Uproszczenia / Błędy", solidTitle: "Dobrze opanowane", none: "Brak problemów.", toZoomBtn: "Rozwiń źródło w Czytniku →", errShort: "Wklej źródło (25+) i notatki (15+).", errLimit: "Maks. 5000 znaków źródła i 4000 notatek.", sampleSrc: "Komórki nerwowe zużywają energię ATP, aby wypompowywać dodatnie jony sodu (+1) na zewnątrz błony. Nagromadzenie plusów na zewnątrz i minusów wewnątrz tworzy napięcie. Gdy kanały się otwierają, jony wracają, tworząc potencjał czynnościowy.", sampleNotes: "Komórki w mózgu zużywają ATP do ruszania solą i robią prąd." },
+  es: { title: "Qué faltó en tus apuntes", kicker: "Fuente vs. Apuntes", loadSample: "Ejemplo", srcTitle: "Fuente", srcPh: "Pega la fuente...", notesTitle: "Apuntes / IA", notesPh: "Pega apuntes...", attach: "📎 .txt / .pdf", runBtn: "Comparar →", running: "Comparando...", scoreLbl: "Cobertura", blindTitle: "Puntos ciegos", confTitle: "Conflictos", solidTitle: "Cubierto", none: "Ninguno.", toZoomBtn: "Abrir en Lector →", errShort: "Pega fuente y apuntes.", errLimit: "Máx. 5000 fuente / 4000 apuntes.", sampleSrc: "Neurons pump sodium (+1) ions outside using ATP to build voltage.", sampleNotes: "Brain cells move salt to make signals." },
+  de: { title: "Finde Lücken in Notizen", kicker: "Quelle vs. Notizen", loadSample: "Beispiel", srcTitle: "Quelle", srcPh: "Quelle einfügen...", notesTitle: "Notizen / KI", notesPh: "Notizen einfügen...", attach: "📎 .txt / .pdf", runBtn: "Vergleichen →", running: "Vergleiche...", scoreLbl: "Abdeckung", blindTitle: "Fehlt", confTitle: "Konflikte", solidTitle: "Abgedeckt", none: "Keine.", toZoomBtn: "Im Leser öffnen →", errShort: "Quelle und Notizen nötig.", errLimit: "Max. 5000 Quelle / 4000 Notizen.", sampleSrc: "Neurons pump sodium (+1) ions outside using ATP to build voltage.", sampleNotes: "Brain cells move salt to make signals." }
 };
 
 const COMPARE_SAMPLE_RESULT = {
@@ -323,7 +353,6 @@ const COMPARE_SAMPLE_RESULT = {
   de: { coverage_score: 38, summary: "Überspringt Ladung und Spannung.", solid: [{ concept: "ATP", note: "Korrekt." }], blind_spots: [{ concept: "Ladung +1", why_it_matters: "Ohne Ladung kein Strom." }], conflicts: [{ claim: "'Salz'", correction: "Geladene Na+-Ionen." }] }
 };
 
-// Upgraded PRESETS with "What if?" consequence questions + natural Transfer Checks
 const PRESETS = {
   en: [
     { id: "bio", tab: "Biology · Brain Power", data: { domain: "Biology", difficulty: "Intermediate", title: "How salt creates electricity in your brain", sentences: ["Neurons burn ATP energy to pump sodium ions outside.", "This creates an electrical voltage that powers every signal in your brain."], jargon: { "ATP": "A tiny cellular battery that spends energy to open a molecular pump.", "sodium ions": "Sodium atoms (like table salt) carrying a +1 electric charge." }, gaps: [{ after_sentence: 0, gap_label: "Why pumping sodium ions builds voltage", level1_bridge: "Every sodium ion carries a (+) charge. Pushing many outside leaves (+) outside and (−) inside.", simple_text: "Toss 8 of 10 (+) magnets from your room into the hallway. Now the hallway is positive and your room feels negative—that urge to rush back is electricity.", check_question: "What would happen to the membrane voltage if a neuron opened wide channels and suddenly stopped burning ATP?", options: [{ text: "Charges would equalize across both sides and voltage would drop to zero", correct: true }, { text: "Voltage would keep climbing as ions accelerated through the channels", correct: false }, { text: "Voltage would stay unchanged because separated charges remain stable", correct: false }], level2_deep: "When a channel suddenly opens, (+) ions rush back in—that burst of moving charge is a nerve impulse!", root_cause: "Physics · Charge (+ / −) & Voltage", root_tip: "Biology wasn't the blocker—the textbook skipped linking separated charges to voltage." }], prereq_lesson: { analogy: "50 positive magnets behind a door build tension to rush back.", core_rule: "Separated (+) and (−) = voltage.", mini_example: "An AA battery works the same way." }, transfer_check: { question: "Inside a storm cloud, ice crystals push (+) charges to the top and (−) to the bottom. What happens once that separation becomes extreme?", options: [{ text: "Voltage builds until air breaks down and discharges as lightning", correct: true }, { text: "Opposing charges slowly cancel out silently through thermal drift", correct: false }, { text: "Gravity pulls both charge layers straight down together", correct: false }], explanation: "Lightning is the exact same sudden rush of separated charges recombining." } } },
@@ -519,7 +548,6 @@ function dismissHint() {
   if (!profile.hintDismissed) { profile.hintDismissed = true; saveProfile(); }
 }
 
-// Rich Study Notes Generator (#2)
 function buildStudySheetMarkdown(cur, sObj) {
   const lines = [`# ${cur.title}`];
   const meta = [cur.domain, cur.difficulty].filter(Boolean).join(" · ");
@@ -547,7 +575,7 @@ function buildStudySheetMarkdown(cur, sObj) {
   const primary = cur.gaps?.[0];
   if (primary?.root_cause || sObj.brief) {
     lines.push("## Root Prerequisite & Rule");
-    if (primary?.root_cause) lines.push(`- **Prerequisite:** ${primary.root_cause}`);
+    if (primary?.root_cause) lines.push(`- **Prerequisite:** ${localizeRootCause(primary.root_cause)}`);
     if (primary?.root_tip) lines.push(`- **Why it mattered:** ${primary.root_tip}`);
     if (sObj.brief) {
       lines.push(`- **Core Rule:** ${sObj.brief.core_rule || sObj.brief.rule}`);
@@ -565,9 +593,19 @@ function buildStudySheetMarkdown(cur, sObj) {
   return lines.join("\n");
 }
 
-// ---------------- KNOWLEDGE GRAPH (#1 BRIDGES, #2 REAL DOMAINS, #3 PATH, #4 WEIGHT) ---------------- //
+// ---------------- KNOWLEDGE GRAPH ---------------- //
 let graphInstance = null, graphFilterType = "all", graphQuery = "", bridgeStartNode = null, bridgeLoading = false;
 let currentGraphData = { nodes: [], edges: [] };
+
+function clearGraphFilter() {
+  graphFilterType = "all";
+  graphQuery = "";
+  const searchEl = document.getElementById("graph-search");
+  if (searchEl) searchEl.value = "";
+  const clearBtn = document.getElementById("graph-clear-btn");
+  if (clearBtn) clearBtn.classList.add("hidden");
+  document.querySelectorAll("[data-gfilter]").forEach(x => x.classList.toggle("active", x.dataset.gfilter === "all"));
+}
 
 function buildGraphData() {
   const nodes = [], edges = [], addedNodes = new Set(), prereqWeight = {};
@@ -614,9 +652,10 @@ function buildGraphData() {
     const nodeId = `hist:${h.id}`, status = docStatusOf(h.id);
     addNode({ id: nodeId, kind: "topic", histId: h.id, label: h.title, desc: h.data?.gaps?.[0]?.root_tip || "Custom AI reasoning map.", status, domain: dom.label });
     addEdge(dom.id, nodeId);
-    const rc = h.data?.gaps?.[0]?.root_cause || "";
+    const rcRaw = h.data?.gaps?.[0]?.root_cause || "";
+    const rc = localizeRootCause(rcRaw);
     if (rc) {
-      const preId = `pre:c:${rc.toLowerCase().slice(0, 26)}`;
+      const preId = `pre:c:${rcRaw.toLowerCase().slice(0, 26)}`;
       addNode({ id: preId, kind: "prereq", label: rc, desc: `Prerequisite detected in "${h.title}".`, domain: dom.label });
       addEdge(nodeId, preId); bumpWeight(preId, status);
     }
@@ -694,6 +733,8 @@ function initGraphView() {
   currentGraphData = buildGraphData();
   if (graphInstance) graphInstance.destroy();
   renderInspector(null, currentGraphData.nodes, currentGraphData.edges);
+  const cBtn = document.getElementById("graph-clear-btn");
+  if (cBtn) cBtn.classList.toggle("hidden", !graphQuery);
   graphInstance = mountKnowledgeGraph(document.getElementById("graph-canvas-wrap"), {
     nodes: currentGraphData.nodes, edges: currentGraphData.edges,
     getFilter: () => ({ type: graphFilterType, query: graphQuery.toLowerCase(), bridgeStartId: bridgeStartNode?.id || null }),
@@ -701,8 +742,8 @@ function initGraphView() {
   });
 }
 
-// ---------------- COMPARE SOURCE VS NOTES / AI (WITH LIVE COUNTERS & PDF OK) ---------------- //
-let cmpState = { source: "", notes: "", result: null, loading: false, error: "", fileMsg: "" };
+// ---------------- COMPARE (FILES ON BOTH PANELS + 5000/4000 LIMITS) ---------------- //
+let cmpState = { source: "", notes: "", result: null, loading: false, error: "", srcMsg: "", notesMsg: "" };
 
 function renderCompareView() {
   const c = COMPARE_I18N[lang] || COMPARE_I18N.en;
@@ -737,15 +778,19 @@ function renderCompareView() {
         </div>
         <textarea id="cmp-source" rows="7" placeholder="${esc(c.srcPh)}">${esc(cmpState.source)}</textarea>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px;flex-wrap:wrap;">
-          <span class="msg ok" style="margin:0;font-size:0.78rem;">${esc(cmpState.fileMsg)}</span>
-          <span id="cmp-src-count" class="char-count ${cmpState.source.length > 3500 ? "over" : ""}">${cmpState.source.length} / 3500</span>
+          <span class="msg ok" style="margin:0;font-size:0.78rem;">${esc(cmpState.srcMsg)}</span>
+          <span id="cmp-src-count" class="char-count ${cmpState.source.length > MAX_CMP_SRC ? "over" : ""}">${cmpState.source.length} / ${MAX_CMP_SRC}</span>
         </div>
       </div>
       <div class="compare-box">
-        <div class="compare-box-head"><h3>${esc(c.notesTitle)}</h3></div>
+        <div class="compare-box-head">
+          <h3>${esc(c.notesTitle)}</h3>
+          <label class="link-btn" style="cursor:pointer;">${esc(c.attach)}<input id="cmp-notes-file-input" type="file" accept=".txt,.md,.pdf" hidden /></label>
+        </div>
         <textarea id="cmp-notes" rows="7" placeholder="${esc(c.notesPh)}">${esc(cmpState.notes)}</textarea>
-        <div style="display:flex;justify-content:flex-end;margin-top:6px;">
-          <span id="cmp-notes-count" class="char-count ${cmpState.notes.length > 2500 ? "over" : ""}">${cmpState.notes.length} / 2500</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px;flex-wrap:wrap;">
+          <span class="msg ok" style="margin:0;font-size:0.78rem;">${esc(cmpState.notesMsg)}</span>
+          <span id="cmp-notes-count" class="char-count ${cmpState.notes.length > MAX_CMP_NOTES ? "over" : ""}">${cmpState.notes.length} / ${MAX_CMP_NOTES}</span>
         </div>
       </div>
     </div>
@@ -756,45 +801,50 @@ function renderCompareView() {
   const srcCnt = document.getElementById("cmp-src-count"), notesCnt = document.getElementById("cmp-notes-count");
   srcEl.oninput = () => {
     cmpState.source = srcEl.value;
-    srcCnt.textContent = `${srcEl.value.length} / 3500`;
-    srcCnt.classList.toggle("over", srcEl.value.length > 3500);
+    srcCnt.textContent = `${srcEl.value.length} / ${MAX_CMP_SRC}`;
+    srcCnt.classList.toggle("over", srcEl.value.length > MAX_CMP_SRC);
   };
   notesEl.oninput = () => {
     cmpState.notes = notesEl.value;
-    notesCnt.textContent = `${notesEl.value.length} / 2500`;
-    notesCnt.classList.toggle("over", notesEl.value.length > 2500);
+    notesCnt.textContent = `${notesEl.value.length} / ${MAX_CMP_NOTES}`;
+    notesCnt.classList.toggle("over", notesEl.value.length > MAX_CMP_NOTES);
   };
+
+  async function readCompareFile(file, maxLen, fieldKey, msgKey) {
+    if (!file) return;
+    const t = UI[lang] || UI.en;
+    try {
+      let txt = "", msg = "";
+      if (file.name.toLowerCase().endsWith(".pdf")) {
+        const lib = await loadPdfJs();
+        const doc = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+        const out = await readPdfPageText(doc, "auto");
+        if (out.text.length < 25) throw new Error(t.pdfScanned);
+        txt = out.text.slice(0, maxLen);
+        msg = t.pdfReadOk(out.pagesRead, file.name, txt.length);
+      } else {
+        txt = (await file.text()).trim().slice(0, maxLen);
+        msg = `✓ ${file.name} (${txt.length} chars)`;
+      }
+      cmpState[fieldKey] = txt;
+      cmpState[msgKey] = msg;
+      cmpState.error = "";
+      renderCompareView();
+    } catch (err) { cmpState.error = err.message || "File error"; cmpState[msgKey] = ""; renderCompareView(); }
+  }
+
+  document.getElementById("cmp-file-input").onchange = (e) => readCompareFile(e.target.files?.[0], MAX_CMP_SRC, "source", "srcMsg");
+  document.getElementById("cmp-notes-file-input").onchange = (e) => readCompareFile(e.target.files?.[0], MAX_CMP_NOTES, "notes", "notesMsg");
 
   document.getElementById("cmp-sample-btn").onclick = () => {
     cmpState.source = c.sampleSrc; cmpState.notes = c.sampleNotes;
-    cmpState.result = COMPARE_SAMPLE_RESULT[lang] || COMPARE_SAMPLE_RESULT.en; cmpState.error = ""; cmpState.fileMsg = "";
+    cmpState.result = COMPARE_SAMPLE_RESULT[lang] || COMPARE_SAMPLE_RESULT.en; cmpState.error = ""; cmpState.srcMsg = ""; cmpState.notesMsg = "";
     awardXp(`cmp:sample:${lang}`, 40, "toastCompare"); render();
-  };
-  document.getElementById("cmp-file-input").onchange = async (e) => {
-    const f = e.target.files?.[0]; if (!f) return;
-    const t = UI[lang] || UI.en;
-    try {
-      let txt = "";
-      if (f.name.toLowerCase().endsWith(".pdf")) {
-        const lib = await loadPdfJs();
-        const doc = await lib.getDocument({ data: await f.arrayBuffer() }).promise;
-        txt = await readPdfPageText(doc, "auto");
-        if (txt.length < 25) throw new Error(t.pdfScanned);
-        const usedPages = Math.min(doc.numPages, 8);
-        cmpState.source = txt.slice(0, 3500);
-        cmpState.fileMsg = t.pdfReadOk(usedPages, f.name, cmpState.source.length);
-      } else {
-        txt = (await f.text()).trim();
-        cmpState.source = txt.slice(0, 3500);
-        cmpState.fileMsg = `✓ ${f.name} (${cmpState.source.length} chars)`;
-      }
-      cmpState.error = ""; renderCompareView();
-    } catch (err) { cmpState.error = err.message; cmpState.fileMsg = ""; renderCompareView(); }
   };
   document.getElementById("cmp-run-btn").onclick = async () => {
     cmpState.error = "";
     if (cmpState.source.trim().length < 25 || cmpState.notes.trim().length < 15) { cmpState.error = c.errShort; renderCompareView(); return; }
-    if (cmpState.source.trim().length > 3500 || cmpState.notes.trim().length > 2500) { cmpState.error = "Text exceeds 3500 / 2500 char limit."; renderCompareView(); return; }
+    if (cmpState.source.trim().length > MAX_CMP_SRC || cmpState.notes.trim().length > MAX_CMP_NOTES) { cmpState.error = c.errLimit; renderCompareView(); return; }
     cmpState.loading = true; renderCompareView();
     try {
       const res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "compare", lang, sourceText: cmpState.source.trim(), notesText: cmpState.notes.trim() }) });
@@ -808,7 +858,7 @@ function renderCompareView() {
   if (toZoom) toZoom.onclick = () => { switchView("read"); runAnalyze(cmpState.source.slice(0, MAX_CHARS), null); };
 }
 
-// ---------------- PROGRESS VIEW ---------------- //
+// ---------------- PROGRESS VIEW (100% SYNCED WITH STYLE.CSS) ---------------- //
 function renderProgressView() {
   const t = UI[lang] || UI.en;
   const info = getLevelInfo(profile.xp);
@@ -845,7 +895,10 @@ function renderProgressView() {
     <div class="dash-grid">
       <div class="side-card">
         <span class="kicker">${esc(t.dBlockers)}</span><h3>${esc(t.dBlockers)}</h3>
-        ${blockers.length ? blockers.map(([name, cnt]) => `<div class="hist-item"><button class="hist-btn" data-open-graph-q="${esc(name)}">${esc(name)}</button><span class="count-tag">×${cnt}</span></div>`).join("") : `<p class="side-muted">${esc(t.dEmptyBlockers)}</p>`}
+        ${blockers.length ? blockers.map(([name, cnt]) => {
+          const disp = localizeRootCause(name);
+          return `<div class="hist-item"><button class="hist-btn" data-open-graph-q="${esc(disp)}">${esc(disp)}</button><span class="count-tag">×${cnt}</span></div>`;
+        }).join("") : `<p class="side-muted">${esc(t.dEmptyBlockers)}</p>`}
       </div>
       <div class="side-card">
         <span class="kicker ok">${esc(t.dBadges)}</span><h3>${profile.badges.length} / ${BADGE_DEFS.length}</h3>
@@ -880,7 +933,12 @@ function renderProgressView() {
   document.getElementById("reset-prof-btn").onclick = () => { if (!confirm(t.dResetConfirm)) return; profile = defaultProfile(); saveProfile(); st = emptyDocState(); render(); };
   document.querySelectorAll("[data-dhist]").forEach(b => b.onclick = () => { openHistoryItem(profile.history[Number(b.dataset.dhist)]); switchView("read"); });
   document.querySelectorAll("[data-ddel]").forEach(b => b.onclick = () => deleteHistoryItem(b.dataset.ddel));
-  document.querySelectorAll("[data-open-graph-q]").forEach(b => b.onclick = () => { graphQuery = b.dataset.openGraphQ.split("·")[0].trim(); document.getElementById("graph-search").value = graphQuery; switchView("graph"); });
+  document.querySelectorAll("[data-open-graph-q]").forEach(b => b.onclick = () => {
+    graphQuery = b.dataset.openGraphQ.split(/[:·]/)[0].trim();
+    const sInp = document.getElementById("graph-search");
+    if (sInp) sInp.value = graphQuery;
+    switchView("graph");
+  });
 }
 
 // ---------------- VIEW SWITCHER ---------------- //
@@ -957,13 +1015,13 @@ function getStage(id, openCount, deepCount, totalGaps, lang, isCustom, curData) 
       const gapTarget = totalGaps > 0 ? Math.min(totalGaps - 1, Math.floor((i / n) * totalGaps)) : 0;
       return `<button type="button" class="flow-card ${isDone ? "done" : (isAct ? "active" : "")}" data-flow-jump="${gapTarget}" title="${esc(lbl)}"><span class="flow-num">0${i + 1}</span><span>${esc(lbl)}</span></button>${i < n - 1 ? `<span class="flow-sep">→</span>` : ""}`;
     }).join("")}</div>`;
-    return { html, cap: deepCount === totalGaps && totalGaps > 0 ? (lang === "pl" ? "Cały łańcuch odblokowany!" : "Full causal chain unlocked!") : (lang === "pl" ? `Kliknij ogniwo lub pasek niżej (${deepCount}/${totalGaps})` : `Click any step or gap bar (${deepCount}/${totalGaps})`) };
+    return { html, cap: totalGaps === 0 ? (UI[lang] || UI.en).noGapsWait : (deepCount === totalGaps ? (lang === "pl" ? "Cały łańcuch odblokowany!" : "Full causal chain unlocked!") : (lang === "pl" ? `Kliknij ogniwo lub bordowy pasek (${deepCount}/${totalGaps})` : `Click any step or gap bar (${deepCount}/${totalGaps})`)) };
   }
   const open = openCount > 0, unlocked = deepCount > 0;
   if (id === "bio") {
     const rightL = lang === "pl" ? "ZEWNĄTRZ (+)" : "OUTSIDE (+)", leftL = lang === "pl" ? "ŚRODEK (−)" : "INSIDE (−)";
     const vTxt = unlocked ? (lang === "pl" ? "NAPIĘCIE!" : "VOLTAGE!") : (open ? "+ / −" : "ATP → ?");
-    return { html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="242" y="14" width="16" height="92" rx="4" fill="var(--teal)"/><text x="115" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? leftL : "CELL"}</text><text x="385" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? rightL : "OUT"}</text><g fill="${open ? "var(--burg)" : "var(--teal)"}"><circle cx="${open ? 320 : 120}" cy="62" r="14"/><text x="${open ? 320 : 120}" y="66" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="${open ? 368 : 165}" cy="80" r="14"/><text x="${open ? 368 : 165}" y="84" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="${open ? 415 : 85}" cy="58" r="14"/><text x="${open ? 415 : 85}" y="62" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text></g>${open ? `<text x="115" y="75" font-size="22" font-weight="800" fill="var(--teal)" text-anchor="middle">−  −  −</text>` : ""}<rect x="206" y="45" width="88" height="28" rx="7" fill="${unlocked ? "var(--ok)" : "var(--card)"}" stroke="${unlocked ? "var(--ok)" : "var(--ink)"}" stroke-width="1.8"/><text x="250" y="63" font-size="11" font-family="IBM Plex Mono" font-weight="600" fill="${unlocked ? "#fff" : "var(--ink)"}" text-anchor="middle">${vTxt}</text></svg>`, cap: open ? (lang === "pl" ? "Rozdzielone jony (+) i (−) tworzą różnicę napięć" : "Separated (+) and (−) ions build voltage") : (lang === "pl" ? "Kliknij pasek niżej, żeby wypompować jony!" : "Click the gap bar below to pump the ions!") };
+    return { html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="242" y="14" width="16" height="92" rx="4" fill="var(--teal)"/><text x="115" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? leftL : "CELL"}</text><text x="385" y="32" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${open ? rightL : "OUT"}</text><g fill="${open ? "var(--burg)" : "var(--teal)"}"><circle cx="${open ? 320 : 120}" cy="62" r="14"/><text x="${open ? 320 : 120}" y="66" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="${open ? 368 : 165}" cy="80" r="14"/><text x="${open ? 368 : 165}" y="84" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="${open ? 415 : 85}" cy="58" r="14"/><text x="${open ? 415 : 85}" y="62" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">+</text></g>${open ? `<text x="115" y="75" font-size="22" font-weight="800" fill="var(--teal)" text-anchor="middle">−  −  −</text>` : ""}<rect x="206" y="45" width="88" height="28" rx="7" fill="${unlocked ? "var(--ok)" : "var(--card)"}" stroke="${unlocked ? "var(--ok)" : "var(--ink)"}" stroke-width="1.8"/><text x="250" y="63" font-size="11" font-family="IBM Plex Mono" font-weight="600" fill="${unlocked ? "#fff" : "var(--ink)"}" text-anchor="middle">${vTxt}</text></svg>`, cap: open ? (lang === "pl" ? "Rozdzielone jony (+) i (−) tworzą różnicę napięć" : "Separated (+) and (−) ions build voltage") : (lang === "pl" ? "Kliknij bordowy pasek niżej, żeby wypompować jony!" : "Click the gap bar below to pump the ions!") };
   }
   if (id === "eco") {
     const h1 = open ? 76 : 36, h2 = open ? 28 : 66, h3 = unlocked ? 26 : (open ? 48 : 74);
@@ -972,7 +1030,7 @@ function getStage(id, openCount, deepCount, totalGaps, lang, isCustom, curData) 
   return { html: `<svg viewBox="0 0 500 116" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="96" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>${!open ? `<text x="250" y="56" font-size="28" font-family="IBM Plex Mono" font-weight="600" fill="var(--ink)" letter-spacing="6" text-anchor="middle">strawberry</text><text x="250" y="84" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzisz to słowo TY (10 liter)":"How YOU see it (10 letters)"}</text>` : `<rect x="46" y="28" width="118" height="44" rx="10" fill="var(--burg)"/><rect x="178" y="28" width="102" height="44" rx="10" fill="var(--teal)"/><rect x="294" y="28" width="160" height="44" rx="10" fill="${unlocked ? "var(--ok)" : "var(--ink)"}"/><text x="105" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"str" #496</text><text x="229" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"aw" #675</text><text x="374" y="55" font-size="16" font-family="IBM Plex Mono" font-weight="600" fill="var(--bg)" text-anchor="middle">"berry" #19772</text><text x="250" y="92" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzi to AI (3 sklejone liczby ID!)":"How AI sees it (3 numeric chunk IDs!)"}</text>`}</svg>`, cap: open ? (lang === "pl" ? "AI nie dostaje osobnych liter — dostaje 3 kody" : "AI doesn't get 10 letters — only 3 IDs") : (lang === "pl" ? "Rozwiń lukę, żeby zobaczyć co widzi AI" : "Zoom in to see how AI actually slices this word") };
 }
 
-// ---------------- APP STATE & RENDER ---------------- //
+// ---------------- APP STATE & MAIN RENDER ---------------- //
 let lang = localStorage.getItem("gz_lang") || "en";
 let theme = localStorage.getItem("gz_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 let curId = "bio";
@@ -1116,14 +1174,13 @@ function render() {
     gapsByAfter.get(pos).push({ ...g, idx });
   });
 
-  // First-time plain-language hint (#5)
   let hintHtml = "";
   if (!profile.hintDismissed && viewMode === "zoom") {
     hintHtml = `<div class="clarity-bar" style="border-style:dashed;"><span>${esc(t.firstHint)}</span><button id="dismiss-hint-btn" class="top-btn" style="padding:2px 8px;">×</button></div>`;
   }
 
   let clarityHtml = "";
-  if (!anyOpen && viewMode === "zoom") {
+  if (!anyOpen && totalGaps > 0 && viewMode === "zoom") {
     clarityHtml = `<div class="clarity-bar"><span>${esc(t.beforeClarity)}</span><div class="rating-btns">${[1,2,3,4,5].map(n => `<button class="rate-btn ${st.beforeRating===n?"active":""}" data-brate="${n}">${n}</button>`).join("")}</div></div>`;
   } else if (trDone && viewMode === "zoom") {
     const deltaText = (st.beforeRating && st.afterRating) ? ` (${st.beforeRating}/5 → ${st.afterRating}/5)` : "";
@@ -1146,11 +1203,7 @@ function render() {
         if (!st.openGaps.has(g.idx)) {
           bodyHtml += `<button class="gap-btn" data-open-gap="${g.idx}"><span>⊕ ${esc(g.gap_label || t.gapBtn)}</span><span class="zoom-tag">${esc(t.openTag)}</span></button>`;
         } else {
-          const isDeep = st.deepGaps.has(g.idx);
-          const wrongs = st.wrongSet[g.idx] || [];
-          const simpText = st.simplified[g.idx];
-          const simpLoading = !!st.simpLoading[g.idx];
-
+          const isDeep = st.deepGaps.has(g.idx), wrongs = st.wrongSet[g.idx] || [], simpText = st.simplified[g.idx], simpLoading = !!st.simpLoading[g.idx];
           bodyHtml += `
             <div class="zoom-box">
               <span class="kicker">${esc(t.l1)}</span>
@@ -1211,8 +1264,8 @@ function render() {
         <div class="pdot ${trDone ? (trPassed && !anyMissed ? "done" : "active") : ""}"></div>
       </div>
       <span class="kicker ${anyDeep && !anyMissed ? "ok" : (anyOpen ? "sec" : "ink")}">${esc(t.radar)}</span>
-      <h3>${esc(primaryGap ? primaryGap.root_cause : t.waitTitle)}</h3>
-      <p class="side-muted">${esc(primaryGap ? primaryGap.root_tip : t.waitDesc)}</p>
+      <h3>${esc(primaryGap ? localizeRootCause(primaryGap.root_cause) : t.waitTitle)}</h3>
+      <p class="side-muted">${esc(primaryGap ? primaryGap.root_tip : (totalGaps === 0 ? t.noGapsWait : t.waitDesc))}</p>
       ${primaryGap && !st.brief ? `<button class="sec-outline-btn" id="open-brief" ${st.briefLoading ? "disabled" : ""}>${esc(st.briefLoading ? t.briefLoading : t.briefBtn)}</button>` : ""}
       ${st.brief ? `<div class="brief-box"><span class="kicker sec">${esc(t.briefTag)}</span><p><strong>${esc(t.analogy)}:</strong> ${esc(st.brief.analogy)}</p><p><strong>${esc(t.rule)}:</strong> ${esc(st.brief.core_rule || st.brief.rule)}</p><p><strong>${esc(t.example)}:</strong> ${esc(st.brief.mini_example || st.brief.example)}</p></div>` : ""}
     </div>
@@ -1245,11 +1298,8 @@ function render() {
   const cnBtn = document.getElementById("copy-notes-btn");
   if (cnBtn) cnBtn.onclick = async () => {
     const md = buildStudySheetMarkdown(cur, st);
-    try {
-      await navigator.clipboard.writeText(md);
-      cnBtn.textContent = t.copyNotesOk;
-      setTimeout(() => (cnBtn.textContent = t.copyNotesBtn), 2000);
-    } catch { prompt("Copy notes:", md); }
+    try { await navigator.clipboard.writeText(md); cnBtn.textContent = t.copyNotesOk; setTimeout(() => (cnBtn.textContent = t.copyNotesBtn), 2000); }
+    catch { prompt("Copy notes:", md); }
   };
 
   const remapBtn = document.getElementById("remap-lang-btn");
@@ -1360,7 +1410,7 @@ function renderScanStepper(activeIdx) {
 }
 async function runAnalyze(text, reuseId) {
   const t = UI[lang] || UI.en; analyzeStatus.className = "msg"; analyzeStatus.textContent = "";
-  if (text.length < 25) { analyzeStatus.textContent = t.errShort; return; }
+  if (text.length < 18) { analyzeStatus.textContent = t.errShort; return; }
   if (text.length > MAX_CHARS) { analyzeStatus.textContent = t.errLong; return; }
   drawer.classList.remove("hidden"); analyzeBtn.disabled = true; analyzeBtn.textContent = t.scanning;
   let stepIdx = 0; renderScanStepper(stepIdx);
@@ -1414,11 +1464,27 @@ async function handleFile(file) {
 // ---------------- EVENT WIRING ---------------- //
 document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => switchView(b.dataset.nav));
 document.getElementById("profile-btn").onclick = () => switchView("progress");
-document.querySelectorAll("[data-gfilter]").forEach(b => b.onclick = () => { graphFilterType = b.dataset.gfilter; document.querySelectorAll("[data-gfilter]").forEach(x => x.classList.toggle("active", x === b)); });
-document.getElementById("graph-search").oninput = (e) => { graphQuery = e.target.value.trim(); };
+
+document.querySelectorAll("[data-gfilter]").forEach(b => b.onclick = () => {
+  if (b.dataset.gfilter === "all") clearGraphFilter();
+  else {
+    graphFilterType = b.dataset.gfilter;
+    document.querySelectorAll("[data-gfilter]").forEach(x => x.classList.toggle("active", x === b));
+  }
+});
+
+const graphSearchEl = document.getElementById("graph-search");
+const graphClearBtn = document.getElementById("graph-clear-btn");
+graphSearchEl.oninput = (e) => {
+  graphQuery = e.target.value.trim();
+  if (graphClearBtn) graphClearBtn.classList.toggle("hidden", !graphQuery);
+};
+if (graphClearBtn) graphClearBtn.onclick = () => clearGraphFilter();
+
 document.getElementById("graph-zoom-in").onclick = () => graphInstance?.zoomBy(1.2);
 document.getElementById("graph-zoom-out").onclick = () => graphInstance?.zoomBy(0.82);
-document.getElementById("graph-reset-btn").onclick = () => graphInstance?.resetView();
+document.getElementById("graph-reset-btn").onclick = () => { clearGraphFilter(); graphInstance?.resetView(); };
+
 dropzone.onclick = () => fileInput.click();
 fileInput.onchange = () => handleFile(fileInput.files?.[0]);
 dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add("drag"); };

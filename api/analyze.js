@@ -10,12 +10,12 @@ const ALLOWED_LANGS = {
 function getTargetsForLength(len) {
   if (len >= 2200) return { minS: 6, maxS: 8, minG: 3, maxG: 4, minJ: 4, maxJ: 6, nodes: 5 };
   if (len >= 800)  return { minS: 4, maxS: 6, minG: 2, maxG: 3, minJ: 3, maxJ: 5, nodes: 4 };
-  return { minS: 2, maxS: 4, minG: 1, maxG: 2, minJ: 2, maxJ: 4, nodes: 4 };
+  return { minS: 1, maxS: 4, minG: 1, maxG: 2, minJ: 1, maxJ: 4, nodes: 4 };
 }
 
 function buildAnalyzePrompt(targets, targetLang) {
   return `
-You are an expert educator building an inline "Zoomable Explanation" for a student who gets stuck between sentences.
+You are an expert educator building an inline "Zoomable Explanation" for a student who gets stuck on a dense sentence or jumps between sentences.
 Break the input text into sequential key sentences and expose the hidden mental bridges, jargon, causal flow nodes, domain, difficulty, and missing prerequisites.
 
 Return ONLY valid JSON matching this exact structure:
@@ -25,8 +25,7 @@ Return ONLY valid JSON matching this exact structure:
   "difficulty": "One of: Intro | Intermediate | Dense",
   "flow_nodes": ["Step 1", "Step 2", "Step 3", "Step 4"],
   "sentences": [
-    "Sentence 1 copied verbatim character-for-character from INPUT TEXT.",
-    "Sentence 2 copied verbatim character-for-character from INPUT TEXT."
+    "Sentence 1 copied verbatim character-for-character from INPUT TEXT."
   ],
   "jargon": {
     "exact_word_or_phrase_from_sentences": "1-sentence everyday analogy without academic jargon"
@@ -34,8 +33,8 @@ Return ONLY valid JSON matching this exact structure:
   "gaps": [
     {
       "after_sentence": 0,
-      "gap_label": "Short 4-7 word hook explaining the jump",
-      "level1_bridge": "The missing causal step between sentence 0 and 1 (2-3 crisp sentences, plain language).",
+      "gap_label": "Short 4-7 word hook explaining the hidden mechanism",
+      "level1_bridge": "The missing causal step explaining HOW/WHY this works (2-3 crisp sentences, plain language).",
       "check_question": "1 'What happens if X changes, stops, or reverses?' consequence question that forces applying level1_bridge instead of matching words from it.",
       "options": [
         { "text": "Correct causal consequence", "correct": true },
@@ -43,7 +42,7 @@ Return ONLY valid JSON matching this exact structure:
         { "text": "Second plausible misconception of similar length and tone", "correct": false }
       ],
       "level2_deep": "Clear deeper 'aha!' mechanism showing the full cause-and-effect (2 sentences).",
-      "root_cause": "Domain: Specific Missing Prerequisite",
+      "root_cause": "TranslatedSubject: Specific Missing Prerequisite (strictly in TARGET_LANG)",
       "root_tip": "1 sentence explaining why this prerequisite—not the current topic—caused the block."
     }
   ],
@@ -59,15 +58,16 @@ Return ONLY valid JSON matching this exact structure:
 }
 
 STRICT QUANTITY, QUALITY & LANGUAGE RULES:
-- Select ${targets.minS} to ${targets.maxS} key sequential sentences spanning the ENTIRE input passage.
+- Select ${targets.minS} to ${targets.maxS} key sequential sentences spanning the input passage. Even if INPUT TEXT is only 1 short sentence or claim, keep that 1 sentence AND ALWAYS create at least 1 gap ("after_sentence": 0) explaining the hidden causal mechanism behind that claim!
+- NEVER return an empty "gaps" array! ("gaps.length" MUST be between ${targets.minG} and ${targets.maxG}, minimum 1).
 - Copy every string in "sentences" EXACTLY character-for-character from INPUT TEXT. Do NOT translate, paraphrase, fix, or invent words.
-- Create ${targets.minG} to ${targets.maxG} DISTINCT gaps spread across different sentence transitions ("after_sentence" is 0-based index).
 - Extract ${targets.minJ} to ${targets.maxJ} exact terms/phrases present inside "sentences" for "jargon".
 - Provide ${targets.nodes - 1} to ${targets.nodes} short labels (1-2 concise words, max 22 chars each) in "flow_nodes".
-- For "check_question", NEVER ask the student to repeat or match keywords from "level1_bridge". Always ask a causal consequence ("What happens if...?") where ALL 3 options sound realistic and plausible (no joke or absurd options).
-- For "transfer_check", write natural, idiomatic ${targetLang} phrasing (never clunky literal translation) so the scenario is crystal clear.
-- Keep "domain" and "difficulty" in English from the allowed lists above.
-- Write "title", "flow_nodes", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in ${targetLang}.
+- For "check_question", NEVER ask the student to repeat or match keywords from "level1_bridge". Always ask a causal consequence ("What happens if...?") where ALL 3 options sound realistic and plausible.
+- For "transfer_check", write natural, idiomatic TARGET_LANG phrasing (never clunky literal translation).
+- Keep ONLY "domain" and "difficulty" in English from the allowed lists above.
+- For "root_cause", write BOTH the subject prefix AND the prerequisite strictly in TARGET_LANG (for example in Polish: "Fizyka: ...", "Historia: ...", "Biologia: ...", NEVER English "History: ...").
+- Write "title", "flow_nodes", all "jargon" VALUES, "gap_label", "level1_bridge", "check_question", all "options" text, "level2_deep", "root_cause", "root_tip", and all of "transfer_check" STRICTLY in TARGET_LANG.
 `;
 }
 
@@ -175,7 +175,7 @@ module.exports = async (req, res) => {
       const sourceText = String(body.sourceText || "").trim();
       const notesText = String(body.notesText || "").trim();
       if (sourceText.length < 25 || notesText.length < 15) return res.status(400).json({ ok: false, error: "Provide both Source text (25+ chars) and Notes (15+ chars)." });
-      if (sourceText.length > 3500 || notesText.length > 2500) return res.status(400).json({ ok: false, error: "Texts exceed limit (max 3500 Source, 2500 Notes)." });
+      if (sourceText.length > 5000 || notesText.length > 4000) return res.status(400).json({ ok: false, error: "Texts exceed limit (max 5000 Source, 4000 Notes)." });
       userPrompt = `${COMPARE_PROMPT}\n\nSOURCE TEXT:\n"""\n${sourceText}\n"""\n\nNOTES / AI SUMMARY:\n"""\n${notesText}\n"""\n\nCRITICAL: Write ALL JSON values strictly in ${targetLang}.`;
     } else if (mode === "bridge") {
       const a = String(body.nodeA || "").slice(0, 160), b = String(body.nodeB || "").slice(0, 160);
@@ -184,10 +184,10 @@ module.exports = async (req, res) => {
       userPrompt = `${BRIDGE_PROMPT}\n\nConcept A: ${a} (${da})\nConcept B: ${b} (${db})\n\nCRITICAL: Write ALL JSON values strictly in ${targetLang}.`;
     } else {
       const text = String(body.text || "").trim();
-      if (text.length < 25) return res.status(400).json({ ok: false, error: "Paste at least 25 characters (2+ sentences work best)." });
+      if (text.length < 18) return res.status(400).json({ ok: false, error: "Paste at least 18 characters (a full claim or sentence)." });
       if (text.length > 5000) return res.status(400).json({ ok: false, error: "Text is too long (max 5000 characters)." });
       const targets = getTargetsForLength(text.length);
-      userPrompt = `${buildAnalyzePrompt(targets, targetLang).replaceAll("TARGET_LANG", targetLang)}\n\nINPUT TEXT (${text.length} chars):\n"""\n${text}\n"""\n\nREMINDER: Copy "sentences" EXACTLY verbatim from INPUT TEXT. Write all explanations and questions strictly in ${targetLang}.`;
+      userPrompt = `${buildAnalyzePrompt(targets, targetLang).replaceAll("TARGET_LANG", targetLang)}\n\nINPUT TEXT (${text.length} chars):\n"""\n${text}\n"""\n\nREMINDER: Copy "sentences" EXACTLY verbatim from INPUT TEXT. Create at least 1 gap even for short text. Write all explanations, root_cause, and questions strictly in ${targetLang}.`;
     }
 
     const apiRes = await callGeminiWithFallback(apiKey, userPrompt);

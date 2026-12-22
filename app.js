@@ -123,7 +123,7 @@ const UI = {
     trTag: "Transfer Check", trLock: "Unlocks once you pass an intuition check.",
     trTitle: "New context, same rule",
     trOk: "Mastered! Transfer verified —", trBad: "Needs review —",
-    copyNotesBtn: "Copy study notes (Markdown)", copyNotesOk: "Study notes copied ✓",
+    copyNotesBtn: "Copy study notes", copyNotesOk: "Study notes copied ✓",
     statusMastered: "Mastered", statusReview: "Needs review",
     errShort: "Paste at least 18 characters (a full claim or sentence).",
     errLong: "Please trim your text to max 5000 characters before mapping.",
@@ -199,7 +199,7 @@ const UI = {
     trTag: "Sprawdź w nowej sytuacji", trLock: "Odblokuje się po zaliczeniu sprawdzenia w luce.",
     trTitle: "Nowa sytuacja, ta sama zasada",
     trOk: "Opanowane! Zasada przeniesiona —", trBad: "Do powtórki —",
-    copyNotesBtn: "Kopiuj gotową notatkę (Markdown)", copyNotesOk: "Notatka skopiowana ✓",
+    copyNotesBtn: "Kopiuj gotową notatkę", copyNotesOk: "Notatka skopiowana ✓",
     statusMastered: "Opanowane", statusReview: "Do powtórki",
     errShort: "Wklej przynajmniej 18 znaków (pełne zdanie lub twierdzenie).",
     errLong: "Przytnij tekst do maksymalnie 5000 znaków.",
@@ -261,7 +261,7 @@ const UI = {
     analogy: "Analogía", rule: "Regla", example: "Ejemplo",
     trTag: "Nueva situación", trLock: "Se desbloquea tras superar el check.",
     trTitle: "Otro contexto, misma regla", trOk: "¡Dominado! —", trBad: "Para repasar —",
-    copyNotesBtn: "Copiar apuntes (Markdown)", copyNotesOk: "Apuntes copiados ✓",
+    copyNotesBtn: "Copiar apuntes", copyNotesOk: "Apuntes copiados ✓",
     statusMastered: "Dominado", statusReview: "Repasar",
     errShort: "Pega al menos 18 caracteres.", errLong: "Máx. 5000 caracteres.",
     errLocal: "La IA en vivo funciona en Vercel.",
@@ -316,7 +316,7 @@ const UI = {
     analogy: "Analogie", rule: "Regel", example: "Beispiel",
     trTag: "Neuer Kontext", trLock: "Nach dem Check freigeschaltet.",
     trTitle: "Neuer Kontext, gleiche Regel", trOk: "Gemeistert! —", trBad: "Wiederholen —",
-    copyNotesBtn: "Lernnotiz kopieren (Markdown)", copyNotesOk: "Notiz kopiert ✓",
+    copyNotesBtn: "Lernnotiz kopieren", copyNotesOk: "Notiz kopiert ✓",
     statusMastered: "Gemeistert", statusReview: "Wiederholen",
     errShort: "Mind. 18 Zeichen.", errLong: "Max. 5000 Zeichen.",
     errLocal: "Live-KI läuft auf Vercel.",
@@ -548,49 +548,89 @@ function dismissHint() {
   if (!profile.hintDismissed) { profile.hintDismissed = true; saveProfile(); }
 }
 
-function buildStudySheetMarkdown(cur, sObj) {
-  const lines = [`# ${cur.title}`];
-  const meta = [cur.domain, cur.difficulty].filter(Boolean).join(" · ");
-  if (meta) lines.push(`*${meta}*`);
-  lines.push("");
+const DIFF_LABELS = {
+  Intro: { en: "Intro", pl: "Podstawowy", es: "Básico", de: "Einstieg" },
+  Intermediate: { en: "Intermediate", pl: "Średni", es: "Intermedio", de: "Mittel" },
+  Dense: { en: "Dense", pl: "Gęsty tekst", es: "Denso", de: "Komplex" }
+};
+const NOTES_I18N = {
+  en: { terms: "Key Terms", steps: "Hidden Steps", mech: "Mechanism", simple: "Simple Analogy", root: "Root Prerequisite & Rule", pre: "Prerequisite", why: "Why it mattered", rule: "Core Rule", ex: "Example", tr: "Transfer Takeaway", scen: "Scenario", take: "Takeaway" },
+  pl: { terms: "Kluczowe pojęcia", steps: "Odkryte kroki", mech: "Pełny mechanizm", simple: "Prosta analogia", root: "Brakująca podstawa i zasada", pre: "Podstawa", why: "Dlaczego to blokowało", rule: "Złota zasada", ex: "Przykład", tr: "Nowa sytuacja", scen: "Sytuacja", take: "Wniosek" },
+  es: { terms: "Términos clave", steps: "Pasos ocultos", mech: "Mecanismo", simple: "Analogía simple", root: "Base y regla clave", pre: "Base", why: "Por qué importaba", rule: "Regla clave", ex: "Ejemplo", tr: "Aplicación", scen: "Situación", take: "Conclusión" },
+  de: { terms: "Schlüsselbegriffe", steps: "Verborgene Schritte", mech: "Mechanismus", simple: "Einfache Analogie", root: "Grundlage & Regel", pre: "Grundlage", why: "Warum wichtig", rule: "Kernregel", ex: "Beispiel", tr: "Transfer", scen: "Kontext", take: "Erkenntnis" }
+};
+
+function buildStudySheet(cur, sObj) {
+  const n = NOTES_I18N[lang] || NOTES_I18N.en;
+  const domKey = resolveDomainKey(cur.domain);
+  const domText = cur.domain ? ((DOMAIN_META[domKey] && (DOMAIN_META[domKey][lang] || DOMAIN_META[domKey].en)) || cur.domain) : "";
+  const diffText = cur.difficulty ? ((DIFF_LABELS[cur.difficulty] && (DIFF_LABELS[cur.difficulty][lang] || DIFF_LABELS[cur.difficulty].en)) || cur.difficulty) : "";
+  const meta = [domText, diffText].filter(Boolean).join(" · ");
+
+  const plain = [cur.title, meta ? `(${meta})` : "", ""];
+  const html = [`<h1>${esc(cur.title)}</h1>`, meta ? `<p><em>${esc(meta)}</em></p>` : ""];
 
   const jargonEntries = Object.entries(cur.jargon || {});
   if (jargonEntries.length) {
-    lines.push("## Key Terms");
-    jargonEntries.forEach(([k, v]) => lines.push(`- **${k}:** ${v}`));
-    lines.push("");
+    plain.push(n.terms.toUpperCase());
+    html.push(`<h2>${esc(n.terms)}</h2><ul>`);
+    jargonEntries.forEach(([k, v]) => {
+      plain.push(`• ${k}: ${v}`);
+      html.push(`<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`);
+    });
+    plain.push("");
+    html.push("</ul>");
   }
 
   if ((cur.gaps || []).length) {
-    lines.push("## Skipped Steps Unfolded");
+    plain.push(n.steps.toUpperCase());
+    html.push(`<h2>${esc(n.steps)}</h2>`);
     cur.gaps.forEach((g, idx) => {
-      lines.push(`### ${idx + 1}. ${g.gap_label || "Reasoning Bridge"}`);
-      lines.push(g.level1_bridge);
-      if (g.level2_deep) lines.push(`- **Mechanism:** ${g.level2_deep}`);
-      if (sObj.simplified?.[idx]) lines.push(`- **Simple Analogy:** ${sObj.simplified[idx]}`);
-      lines.push("");
+      const lbl = g.gap_label || `${idx + 1}`;
+      plain.push(`${idx + 1}. ${lbl}`, g.level1_bridge);
+      html.push(`<h3>${idx + 1}. ${esc(lbl)}</h3><p>${esc(g.level1_bridge)}</p><ul>`);
+      if (g.level2_deep) {
+        plain.push(`• ${n.mech}: ${g.level2_deep}`);
+        html.push(`<li><strong>${esc(n.mech)}:</strong> ${esc(g.level2_deep)}</li>`);
+      }
+      if (sObj.simplified?.[idx]) {
+        plain.push(`• ${n.simple}: ${sObj.simplified[idx]}`);
+        html.push(`<li><strong>${esc(n.simple)}:</strong> ${esc(sObj.simplified[idx])}</li>`);
+      }
+      plain.push("");
+      html.push("</ul>");
     });
   }
 
   const primary = cur.gaps?.[0];
   if (primary?.root_cause || sObj.brief) {
-    lines.push("## Root Prerequisite & Rule");
-    if (primary?.root_cause) lines.push(`- **Prerequisite:** ${localizeRootCause(primary.root_cause)}`);
-    if (primary?.root_tip) lines.push(`- **Why it mattered:** ${primary.root_tip}`);
-    if (sObj.brief) {
-      lines.push(`- **Core Rule:** ${sObj.brief.core_rule || sObj.brief.rule}`);
-      lines.push(`- **Analogy:** ${sObj.brief.analogy}`);
-      lines.push(`- **Example:** ${sObj.brief.mini_example || sObj.brief.example}`);
+    plain.push(n.root.toUpperCase());
+    html.push(`<h2>${esc(n.root)}</h2><ul>`);
+    if (primary?.root_cause) {
+      const rc = localizeRootCause(primary.root_cause);
+      plain.push(`• ${n.pre}: ${rc}`);
+      html.push(`<li><strong>${esc(n.pre)}:</strong> ${esc(rc)}</li>`);
     }
-    lines.push("");
+    if (primary?.root_tip) {
+      plain.push(`• ${n.why}: ${primary.root_tip}`);
+      html.push(`<li><strong>${esc(n.why)}:</strong> ${esc(primary.root_tip)}</li>`);
+    }
+    if (sObj.brief) {
+      const r = sObj.brief.core_rule || sObj.brief.rule;
+      const ex = sObj.brief.mini_example || sObj.brief.example;
+      plain.push(`• ${n.rule}: ${r}`, `• ${n.analogy}: ${sObj.brief.analogy}`, `• ${n.ex}: ${ex}`);
+      html.push(`<li><strong>${esc(n.rule)}:</strong> ${esc(r)}</li><li><strong>${esc(n.analogy)}:</strong> ${esc(sObj.brief.analogy)}</li><li><strong>${esc(n.ex)}:</strong> ${esc(ex)}</li>`);
+    }
+    plain.push("");
+    html.push("</ul>");
   }
 
   if (cur.transfer_check) {
-    lines.push("## Transfer Takeaway");
-    lines.push(`- **Scenario:** ${cur.transfer_check.question}`);
-    lines.push(`- **Takeaway:** ${cur.transfer_check.explanation}`);
+    plain.push(n.tr.toUpperCase(), `• ${n.scen}: ${cur.transfer_check.question}`, `• ${n.take}: ${cur.transfer_check.explanation}`);
+    html.push(`<h2>${esc(n.tr)}</h2><ul><li><strong>${esc(n.scen)}:</strong> ${esc(cur.transfer_check.question)}</li><li><strong>${esc(n.take)}:</strong> ${esc(cur.transfer_check.explanation)}</li></ul>`);
   }
-  return lines.join("\n");
+
+  return { plain: plain.filter(Boolean).join("\n"), html: html.join("") };
 }
 
 // ---------------- KNOWLEDGE GRAPH ---------------- //
@@ -1297,9 +1337,21 @@ function render() {
 
   const cnBtn = document.getElementById("copy-notes-btn");
   if (cnBtn) cnBtn.onclick = async () => {
-    const md = buildStudySheetMarkdown(cur, st);
-    try { await navigator.clipboard.writeText(md); cnBtn.textContent = t.copyNotesOk; setTimeout(() => (cnBtn.textContent = t.copyNotesBtn), 2000); }
-    catch { prompt("Copy notes:", md); }
+    const { plain, html } = buildStudySheet(cur, st);
+    try {
+      if (window.ClipboardItem && navigator.clipboard?.write) {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([plain], { type: "text/plain" })
+          })
+        ]);
+      } else {
+        await navigator.clipboard.writeText(plain);
+      }
+      cnBtn.textContent = t.copyNotesOk;
+      setTimeout(() => (cnBtn.textContent = t.copyNotesBtn), 2000);
+    } catch { prompt("Copy notes:", plain); }
   };
 
   const remapBtn = document.getElementById("remap-lang-btn");

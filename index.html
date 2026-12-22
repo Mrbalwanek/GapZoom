@@ -44,7 +44,6 @@
         <button class="top-btn" data-lang="de">DE</button>
       </div>
       <button id="theme-btn" class="top-btn" aria-label="Toggle theme">☾</button>
-      <button id="help-btn" class="top-btn" aria-label="How it works" title="How it works">?</button>
     </div>
   </header>
 
@@ -116,7 +115,6 @@
         <button class="filter-pill" data-gfilter="review" id="gf-review">Needs review</button>
       </div>
       <div class="graph-tools">
-        <button id="graph-bridge-btn" class="top-btn active" type="button">⟁ Connect 2 Nodes</button>
         <input id="graph-search" class="text-input search-input" type="text" placeholder="Search nodes..." />
         <button id="graph-clear-btn" class="top-btn hidden" title="Clear search">✕</button>
         <button id="graph-zoom-in" class="top-btn" title="Zoom in">+</button>
@@ -124,8 +122,6 @@
         <button id="graph-reset-btn" class="top-btn" title="Reset view">⟲</button>
       </div>
     </div>
-
-    <div id="graph-banner" class="graph-banner hidden"></div>
 
     <div class="graph-layout">
       <div class="graph-stage">
@@ -148,17 +144,6 @@
   <section id="view-progress" class="dash-page hidden">
     <div id="progress-dashboard"></div>
   </section>
-
-  <!-- HELP MODAL (?) -->
-  <div id="help-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="help-title" style="margin:0;font-family:var(--logo);font-size:1.25rem;"></h2>
-        <button id="close-help-btn" class="top-btn">✕</button>
-      </div>
-      <div id="help-body"></div>
-    </div>
-  </div>
 
   <div id="xp-toast" class="xp-toast hidden" aria-live="polite"></div>
 

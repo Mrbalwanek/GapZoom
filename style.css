@@ -490,32 +490,3 @@ h1 { font-family: var(--display); font-size: 2.05rem; font-weight: 600; letter-s
   from { opacity: 0; transform: translateY(-5px); }
   to { opacity: 1; transform: translateY(0); }
 }
-/* GRAPH BRIDGE BANNER & HELP MODAL */
-.graph-banner {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  padding: 11px 16px; margin-bottom: 14px; border-radius: 12px;
-  background: var(--burg-soft); border: 1.5px solid var(--burg);
-  font-size: 0.9rem; font-weight: 600; animation: pop 0.16s ease;
-}
-.modal-overlay {
-  position: fixed; inset: 0; z-index: 60;
-  background: rgba(17, 13, 15, 0.6); backdrop-filter: blur(4px);
-  display: grid; place-items: center; padding: 20px; animation: pop 0.15s ease;
-}
-.modal-card {
-  width: 100%; max-width: 500px; background: var(--card);
-  border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px;
-}
-.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.help-step {
-  display: flex; gap: 12px; align-items: flex-start;
-  padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.91rem;
-}
-.help-step:last-child { border-bottom: none; }
-.help-num {
-  width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
-  background: var(--burg); color: #fff; font-family: var(--mono);
-  font-size: 0.78rem; font-weight: 700; display: grid; place-items: center;
-}
-.notes-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-@media (max-width: 480px) { .notes-actions { grid-template-columns: 1fr; } }

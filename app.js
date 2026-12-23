@@ -21,7 +21,7 @@ const BADGE_DEFS = [
   { id: "clean_sweep", icon: "★", en: ["Clean Sweep", "Master a map with zero misses"], pl: ["Bez Pomyłki", "Opanuj mapę bez błędu"], es: ["Sin Fallos", "Domina un mapa perfecto"], de: ["Fehlerfrei", "Karte ohne Fehler gemeistert"] },
   { id: "pdf_diver", icon: "▤", en: ["PDF Diver", "Analyze text from a PDF"], pl: ["Czytacz PDF", "Zanalizuj tekst z PDF"], es: ["Lector PDF", "Analiza un PDF"], de: ["PDF-Taucher", "PDF analysiert"] },
   { id: "polyglot", icon: "◎", en: ["Polyglot", "Use GapZoom in 2+ languages"], pl: ["Poliglota", "Użyj 2+ języków"], es: ["Políglota", "Usa 2+ idiomas"], de: ["Polyglott", "2+ Sprachen genutzt"] },
-  { id: "bridge_builder", icon: "⟁", en: ["Bridge Builder", "Link 2 concepts on the graph"], pl: ["Budowniczy Mostów", "Połącz 2 węzły na grafie"], es: ["Creador de Puentes", "Conecta 2 nodos"], de: ["Brückenbauer", "2 Knoten verbunden"] }
+  { id: "bridge_builder", icon: "↔", en: ["Bridge Builder", "Link 2 concepts on the graph"], pl: ["Budowniczy Mostów", "Połącz 2 węzły na grafie"], es: ["Creador de Puentes", "Conecta 2 nodos"], de: ["Brückenbauer", "2 Knoten verbunden"] }
 ];
 
 const DOMAIN_META = {
@@ -180,7 +180,7 @@ const UI = {
     gEmptyTitle: "Click any node on the graph",
     gEmptyDesc: "Click a topic to highlight its 1→2→3 path, or use 'Connect 2 Nodes' above to discover how two subjects relate.",
     gConnected: "Connected nodes", gOpenMap: "Open in Read & Zoom →",
-    gBridgeBtn: "⟁ Connect 2 Nodes", gBridgeStep1: "Step 1 of 2: Click ANY first topic or prerequisite node on the graph.",
+    gBridgeBtn: "↔ Connect 2 Nodes", gBridgeStep1: "Step 1 of 2: Click ANY first topic or prerequisite node on the graph.",
     gBridgeStep2: (lbl) => `Step 2 of 2: Now click a second node to connect with "${lbl}".`,
     gDemoTitle: "Example bridge (demo)", gHowTitle: "Make your own bridge",
     gHow1: "Click 'Connect 2 Nodes' in the toolbar above.", gHow2: "Click the first node on the graph.", gHow3: "Click a second node — AI finds the shared principle.",
@@ -263,7 +263,7 @@ const UI = {
     gEmptyTitle: "Kliknij dowolny węzeł na grafie",
     gEmptyDesc: "Kliknij temat, żeby podświetlić ścieżkę 1→2→3, albo kliknij 'Połącz 2 węzły' na pasku wyżej, żeby połączyć dwie dziedziny przez AI.",
     gConnected: "Powiązane węzły", gOpenMap: "Otwórz w Czytniku →",
-    gBridgeBtn: "⟁ Połącz 2 węzły", gBridgeStep1: "Krok 1 z 2: Kliknij PIERWSZY temat lub podstawę na grafie.",
+    gBridgeBtn: "↔ Połącz 2 węzły", gBridgeStep1: "Krok 1 z 2: Kliknij PIERWSZY temat lub podstawę na grafie.",
     gBridgeStep2: (lbl) => `Krok 2 z 2: Teraz kliknij DRUGI węzeł, aby połączyć go z „${lbl}”.`,
     gDemoTitle: "Przykładowy most (demo)", gHowTitle: "Zrób własny most",
     gHow1: "Kliknij 'Połącz 2 węzły' na pasku wyżej.", gHow2: "Kliknij pierwszy węzeł na grafie.", gHow3: "Kliknij drugi węzeł — AI znajdzie wspólną zasadę.",
@@ -329,7 +329,7 @@ const UI = {
     gSearch: "Buscar nodos...", lgDomain: "Área", lgPrereq: "Base", lgOpen: "Tema", lgDone: "Dominado",
     gEmptyTitle: "Pulsa un nodo", gEmptyDesc: "Pulsa un tema para ver la ruta 1→2→3 o conecta 2 nodos con IA.",
     gConnected: "Conectados", gOpenMap: "Abrir en Lector →",
-    gBridgeBtn: "⟁ Conectar 2 nodos", gBridgeStep1: "Paso 1 de 2: Pulsa el primer tema o base en el grafo.",
+    gBridgeBtn: "↔ Conectar 2 nodos", gBridgeStep1: "Paso 1 de 2: Pulsa el primer tema o base en el grafo.",
     gBridgeStep2: (lbl) => `Paso 2 de 2: Pulsa un segundo nodo para conectarlo con "${lbl}".`,
     gDemoTitle: "Puente de ejemplo", gHowTitle: "Crea tu puente",
     gHow1: "Pulsa 'Conectar 2 nodos' arriba.", gHow2: "Pulsa el primer nodo.", gHow3: "Pulsa un segundo nodo — la IA busca el principio.",
@@ -391,7 +391,7 @@ const UI = {
     gSearch: "Knoten suchen...", lgDomain: "Bereich", lgPrereq: "Grundlage", lgOpen: "Thema", lgDone: "Gemeistert",
     gEmptyTitle: "Knoten anklicken", gEmptyDesc: "Zeigt Lernpfad 1→2→3 oder verbindet 2 Knoten mit KI.",
     gConnected: "Verbunden", gOpenMap: "Im Leser öffnen →",
-    gBridgeBtn: "⟁ 2 Knoten verbinden", gBridgeStep1: "Schritt 1 von 2: Klicke auf den ersten Knoten im Graphen.",
+    gBridgeBtn: "↔ 2 Knoten verbinden", gBridgeStep1: "Schritt 1 von 2: Klicke auf den ersten Knoten im Graphen.",
     gBridgeStep2: (lbl) => `Schritt 2 von 2: Klicke auf einen zweiten Knoten für "${lbl}".`,
     gDemoTitle: "Beispielbrücke", gHowTitle: "Eigene Brücke bauen",
     gHow1: "Klicke oben auf '2 Knoten verbinden'.", gHow2: "Klicke den ersten Knoten an.", gHow3: "Klicke einen zweiten Knoten — KI findet das Prinzip.",
@@ -851,11 +851,18 @@ function renderInspector(node, nodes, edges) {
   }
   if (!node) {
     const bridgeListHtml = profile.customBridges.length
-      ? `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);"><span class="kicker ink">${esc(t.gBridgesList)} (${profile.customBridges.length})</span>${profile.customBridges.slice(0, 4).map(b => `<div class="hist-item" style="flex-direction:column;align-items:flex-start;gap:3px;"><strong>${esc(b.principle)}</strong><span class="side-muted" style="margin:0;font-size:0.8rem;">${esc(b.explanation)}</span></div>`).join("")}</div>`
+      ? `<details class="bridge-list"><summary>${esc(t.gBridgesList)} (${profile.customBridges.length})</summary><div class="bridge-list-items">${profile.customBridges.slice(0, 6).map(b => `<div class="bridge-item"><strong>${esc(b.principle)}</strong><span>${esc(b.explanation)}</span></div>`).join("")}</div></details>`
       : "";
     const demo = DEMO_BRIDGE_I18N[lang] || DEMO_BRIDGE_I18N.en;
-    const demoHtml = `<div class="demo-bridge-box"><span class="kicker">⟁ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span><div class="side-muted" style="margin:6px 0 0;font-size:0.8rem;">${esc(demo.example)}</div></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><ol><li>${esc(t.gHow1)}</li><li>${esc(t.gHow2)}</li><li>${esc(t.gHow3)}</li></ol></div>`;
+    const demoHtml = `<div class="demo-bridge-box"><span class="kicker">↔ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span><div class="side-muted" style="margin:6px 0 0;font-size:0.8rem;">${esc(demo.example)}</div></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><ol><li>${esc(t.gHow1)}</li><li>${esc(t.gHow2)}</li><li>${esc(t.gHow3)}</li></ol></div>`;
     panel.innerHTML = `<span class="kicker ink">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="prog-sub" style="margin-top:6px;">${nodes.length} nodes · ${edges.length} links</div>${demoHtml}${bridgeListHtml}`;
+    const bridgeDetails = panel.querySelector(".bridge-list");
+    if (bridgeDetails) {
+      bridgeDetails.querySelector("summary").onclick = (e) => {
+        e.preventDefault();
+        bridgeDetails.open = !bridgeDetails.open;
+      };
+    }
     return;
   }
   const neighborIds = new Set();
@@ -869,7 +876,7 @@ function renderInspector(node, nodes, edges) {
     <h3>${esc(node.label)}</h3>
     <p class="side-muted">${esc(node.desc || "")}</p>
     ${canOpen ? `<button id="insp-open-btn" class="btn-burg" style="width:100%;margin-bottom:8px;">${esc(t.gOpenMap)}</button>` : ""}
-    ${node.kind !== "domain" ? `<button id="start-bridge-btn" class="top-btn" style="width:100%;margin-bottom:14px;">⟁ ${esc(t.gBridgeStart)}</button>` : ""}
+    ${node.kind !== "domain" ? `<button id="start-bridge-btn" class="top-btn" style="width:100%;margin-bottom:14px;">↔ ${esc(t.gBridgeStart)}</button>` : ""}
     <span class="kicker ink">${esc(t.gConnected)} (${neighbors.length})</span>
     <div class="conn-list">${neighbors.map(nb => `<button class="conn-btn" data-jump-node="${esc(nb.id)}">${esc(nb.label)}</button>`).join("")}</div>`;
 
@@ -1363,7 +1370,8 @@ function render() {
   document.getElementById("tabs").innerHTML = list.map(x => {
     const s = docStatusOf(x.id);
     const badge = s === "done" ? '<span class="tab-check">✓</span>' : (s === "review" ? '<span style="color:var(--burg);font-weight:700;">!</span>' : "");
-    return `<button class="tab ${!isCustom && x.id===curId ? "active" : ""}" data-id="${x.id}">${esc(x.tab)}${badge}</button>`;
+    const longTab = x.tab.length > 20 ? "tab-long" : "";
+    return `<button class="tab ${!isCustom && x.id===curId ? "active" : ""} ${longTab}" data-id="${x.id}" title="${esc(x.tab)}">${esc(x.tab)}${badge}</button>`;
   }).join("");
 
   const recentWrap = document.getElementById("recent-wrap");

@@ -38,6 +38,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     .filter(e => e.source && e.target);
 
   let selectedId = null, keyboardId = null, hoveredId = null, dragged = null;
+  let interactionActive = false;
   let panning = false, panStartX = 0, panStartY = 0, camStartX = 0, camStartY = 0, pointerMoved = false;
   let rafId = null, alpha = 1;
 
@@ -225,7 +226,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       if (e.isBridge) ctx.setLineDash([6, 5]); else ctx.setLineDash([]);
       ctx.moveTo(e.source.x, e.source.y);
       ctx.lineTo(e.target.x, e.target.y);
-      ctx.strokeStyle = e.isBridge ? pal.burg : (isHot ? pal.teal : pal.line);
+      ctx.strokeStyle = e.isBridge ? pal.teal : (isHot ? pal.teal : pal.line);
       ctx.lineWidth = (e.isBridge ? 2.4 : (isHot ? 2.2 : 1.15)) / Math.sqrt(zoom);
       ctx.globalAlpha = activeId ? (isHot || e.isBridge ? 0.95 : 0.14) : (aVis && bVis ? 0.72 : 0.15);
       ctx.stroke();
@@ -236,12 +237,12 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
         const my = (e.source.y + e.target.y) / 2;
         ctx.font = `600 9.5px ${pal.body}`;
         const tw = ctx.measureText(e.label).width + 10;
-        ctx.fillStyle = pal.burg;
+        ctx.fillStyle = pal.teal;
         ctx.globalAlpha = 0.92;
         ctx.beginPath();
         ctx.roundRect(mx - tw / 2, my - 8, tw, 16, 4);
         ctx.fill();
-        ctx.fillStyle = "#fff";
+        ctx.fillStyle = pal.bg;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(e.label, mx, my);
@@ -356,6 +357,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
   loop();
 
   function onDown(e) {
+    interactionActive = true;
     const pt = e.touches ? e.touches[0] : e;
     const wp = worldPos(pt.clientX, pt.clientY);
     const hit = hitTest(wp.x, wp.y);
@@ -364,6 +366,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     else { panning = true; panStartX = pt.clientX; panStartY = pt.clientY; camStartX = camX; camStartY = camY; canvas.style.cursor = "grabbing"; }
   }
   function onMove(e) {
+    if (!interactionActive && e.target !== canvas) return;
     const pt = e.touches ? e.touches[0] : e;
     if (dragged) { const wp = worldPos(pt.clientX, pt.clientY); dragged.x = wp.x; dragged.y = wp.y; pointerMoved = true; return; }
     if (panning) {
@@ -377,6 +380,8 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     canvas.style.cursor = hit ? "pointer" : "grab";
   }
   function onUp(e) {
+    if (!interactionActive) return;
+    interactionActive = false;
     const pt = e.changedTouches ? e.changedTouches[0] : e;
     if (!pointerMoved) {
       const wp = worldPos(pt.clientX, pt.clientY);

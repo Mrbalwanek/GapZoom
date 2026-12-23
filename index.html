@@ -125,7 +125,7 @@
       </div>
     </div>
 
-    <div id="graph-banner" class="graph-banner hidden"></div>
+    <div id="graph-banner" class="graph-banner hidden" aria-live="polite"></div>
 
     <div class="graph-layout">
       <div class="graph-stage">
@@ -151,11 +151,11 @@
   </section>
 
   <!-- HELP MODAL (?) -->
-  <div id="help-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div id="help-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <div class="modal-card">
       <div class="modal-head">
         <h2 id="help-title" style="margin:0;font-family:var(--logo);font-size:1.25rem;"></h2>
-        <button id="close-help-btn" class="top-btn">✕</button>
+        <button id="close-help-btn" class="top-btn" aria-label="Close help">✕</button>
       </div>
       <div id="help-body"></div>
     </div>
@@ -164,5 +164,5 @@
   <div id="xp-toast" class="xp-toast hidden" aria-live="polite"></div>
 
   <script type="module" src="app.js"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e78acc0fb23540',t:'MTc5ODAzMDc1Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e78acc0fb23540',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e797febfbf3540',t:'MTc5ODAzMTI5Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e797febfbf3540',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

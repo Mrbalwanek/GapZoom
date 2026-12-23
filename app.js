@@ -185,6 +185,7 @@ const UI = {
     gDemoTitle: "Example bridge (demo)", gHowTitle: "Make your own bridge",
     gHow1: "Click 'Connect 2 Nodes' in the toolbar above.", gHow2: "Click the first node on the graph.", gHow3: "Click a second node — AI finds the shared principle.",
     lgBridge: "Bridge",
+    gKeyboardHelp: "Interactive knowledge graph. Focus the graph, use arrow keys to move between nodes, and press Enter to select.",
     gBridgeStart: "Find Hidden Connection with another node...",
     gBridgeCancel: "Cancel connection mode",
     gBridgePrompt: "Now click ANY second node on the graph to find the hidden principle linking them!",
@@ -267,6 +268,7 @@ const UI = {
     gDemoTitle: "Przykładowy most (demo)", gHowTitle: "Zrób własny most",
     gHow1: "Kliknij 'Połącz 2 węzły' na pasku wyżej.", gHow2: "Kliknij pierwszy węzeł na grafie.", gHow3: "Kliknij drugi węzeł — AI znajdzie wspólną zasadę.",
     lgBridge: "Most",
+    gKeyboardHelp: "Interaktywny graf wiedzy. Użyj strzałek, aby przechodzić między węzłami, i Enter, aby wybrać węzeł.",
     gBridgeStart: "Znajdź ukryte połączenie z innym węzłem...",
     gBridgeCancel: "Anuluj łączenie",
     gBridgePrompt: "Teraz kliknij DOWOLNY drugi węzeł na grafie, aby odkryć wspólną zasadę!",
@@ -332,6 +334,7 @@ const UI = {
     gDemoTitle: "Puente de ejemplo", gHowTitle: "Crea tu puente",
     gHow1: "Pulsa 'Conectar 2 nodos' arriba.", gHow2: "Pulsa el primer nodo.", gHow3: "Pulsa un segundo nodo — la IA busca el principio.",
     lgBridge: "Puente",
+    gKeyboardHelp: "Grafo interactivo. Usa las flechas para moverte entre nodos y Enter para seleccionar.",
     gBridgeStart: "Buscar conexión oculta con otro nodo...", gBridgeCancel: "Cancelar conexión",
     gBridgePrompt: "Ahora pulsa cualquier segundo nodo en el grafo.",
     gBridgeLoading: "Buscando principio común...", gBridgesList: "Puentes descubiertos",
@@ -393,6 +396,7 @@ const UI = {
     gDemoTitle: "Beispielbrücke", gHowTitle: "Eigene Brücke bauen",
     gHow1: "Klicke oben auf '2 Knoten verbinden'.", gHow2: "Klicke den ersten Knoten an.", gHow3: "Klicke einen zweiten Knoten — KI findet das Prinzip.",
     lgBridge: "Brücke",
+    gKeyboardHelp: "Interaktiver Wissensgraph. Nutze die Pfeiltasten zum Wechseln zwischen Knoten und Enter zur Auswahl.",
     gBridgeStart: "Verbindung zu anderem Knoten finden...", gBridgeCancel: "Abbrechen",
     gBridgePrompt: "Klicke jetzt auf einen zweiten Knoten im Graphen!",
     gBridgeLoading: "Suche Prinzip...", gBridgesList: "Entdeckte Brücken",
@@ -710,20 +714,30 @@ function openPrintableSheet(cur, sObj) {
   if (!win) { alert("Please allow pop-ups to print or save as PDF."); return; }
   win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(cur.title)} — GapZoom Notes</title>
     <style>
-      body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:38px auto;padding:0 24px;color:#141414;line-height:1.6;}
+      @page{size:A4;margin:16mm;}
+      *{box-sizing:border-box;}
+      body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:38px auto;padding:0 24px;color:#141414;background:#fff;line-height:1.6;}
       h1{font-size:1.75rem;margin:0 0 4px;border-bottom:2px solid #741529;padding-bottom:10px;}
       .meta{color:#666;font-size:0.9rem;margin:6px 0 22px;}
       h2{font-size:0.86rem;color:#741529;margin:22px 0 8px;text-transform:uppercase;letter-spacing:0.04em;}
       h3{font-size:1.02rem;margin:12px 0 4px;}
       p{margin:0 0 8px;} ul{margin:4px 0 14px;padding-left:20px;} li{margin-bottom:5px;}
       .foot{margin-top:34px;padding-top:12px;border-top:1px solid #ddd;font-size:0.78rem;color:#777;}
-      @media print{body{margin:16px auto;}}
+      h1,h2,h3{break-after:avoid-page;page-break-after:avoid;}
+      p,li,.foot{break-inside:avoid-page;page-break-inside:avoid;}
+      @media print{
+        body{max-width:none;margin:0;padding:0;}
+        h1{font-size:1.65rem;}
+        h2{margin-top:18px;}
+        .foot{margin-top:24px;}
+      }
     </style></head><body>
     ${html}
     <div class="foot">Generated with GapZoom · https://gapzoom.vercel.app/</div>
     <script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script>
   </body></html>`);
   win.document.close();
+  win.focus();
 }
 
 // ---------------- KNOWLEDGE GRAPH ---------------- //
@@ -896,6 +910,7 @@ async function handleGraphNodeSelect(node) {
 }
 
 function initGraphView() {
+  const t = UI[lang] || UI.en;
   currentGraphData = buildGraphData();
   if (graphInstance) graphInstance.destroy();
   renderInspector(null, currentGraphData.nodes, currentGraphData.edges);
@@ -904,7 +919,8 @@ function initGraphView() {
   graphInstance = mountKnowledgeGraph(document.getElementById("graph-canvas-wrap"), {
     nodes: currentGraphData.nodes, edges: currentGraphData.edges,
     getFilter: () => ({ type: graphFilterType, query: graphQuery.toLowerCase(), bridgeStartId: bridgeStartNode?.id || null }),
-    onSelectNode: handleGraphNodeSelect
+    onSelectNode: handleGraphNodeSelect,
+    keyboardHelp: t.gKeyboardHelp
   });
   updateGraphBanner();
 }
@@ -1469,7 +1485,7 @@ function render() {
 
     <div id="transfer-card" class="side-card ${anyDeep && tc ? "" : "locked"} ${justUnlockedTransfer ? "transfer-pulse" : ""}">
       <span class="kicker sec">${esc(t.trTag)}</span>
-      ${!(anyDeep && tc) ? `<p class="side-muted" style="margin:6px 0 0">${esc(t.trLock)}</p>` : `
+      ${!(anyDeep && tc) ? `<p class="side-muted" style="margin:6px 0 0">${esc(t.trLock)}</p><div class="notes-actions" style="grid-template-columns:1fr;margin-top:10px;"><button id="print-notes-btn" class="top-btn">${esc(t.printNotesBtn)}</button></div>` : `
         <h3>${esc(t.trTitle)}</h3>
         <p class="side-muted">${esc(tc.question)}</p>
         <div class="opt-stack">
@@ -1478,7 +1494,9 @@ function render() {
         ${st.tr!==null ? `
           <div class="msg ${trPassed ? "ok" : ""}">${esc(trPassed ? t.trOk : t.trBad)} ${esc(tc.explanation)}</div>
           <div class="notes-actions"><button id="copy-notes-btn" class="top-btn">${esc(t.copyNotesBtn)}</button><button id="print-notes-btn" class="top-btn">${esc(t.printNotesBtn)}</button></div>
-        ` : ""}
+        ` : `
+          <div class="notes-actions" style="grid-template-columns:1fr;"><button id="print-notes-btn" class="top-btn">${esc(t.printNotesBtn)}</button></div>
+        `}
       `}
     </div>
   `;

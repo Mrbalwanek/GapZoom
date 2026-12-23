@@ -1,11 +1,20 @@
-export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFilter }) {
+export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFilter, keyboardHelp = "Interactive knowledge graph. Use arrow keys to move between nodes and Enter to select." }) {
   wrapEl.innerHTML = "";
   const canvas = document.createElement("canvas");
   canvas.style.width = "100%";
   canvas.style.height = "100%";
   canvas.style.display = "block";
   canvas.style.cursor = "grab";
+  canvas.style.touchAction = "none";
+  canvas.tabIndex = 0;
+  canvas.setAttribute("role", "application");
+  canvas.setAttribute("aria-label", keyboardHelp);
   wrapEl.appendChild(canvas);
+
+  const liveRegion = document.createElement("div");
+  liveRegion.className = "sr-only";
+  liveRegion.setAttribute("aria-live", "polite");
+  wrapEl.appendChild(liveRegion);
 
   const ctx = canvas.getContext("2d");
   let width = 800, height = 540;
@@ -28,7 +37,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     .map(e => ({ source: nodeMap.get(e.source), target: nodeMap.get(e.target), label: e.label || "", isBridge: !!e.isBridge }))
     .filter(e => e.source && e.target);
 
-  let selectedId = null, hoveredId = null, dragged = null;
+  let selectedId = null, keyboardId = null, hoveredId = null, dragged = null;
   let panning = false, panStartX = 0, panStartY = 0, camStartX = 0, camStartY = 0, pointerMoved = false;
   let rafId = null, alpha = 1;
 
@@ -126,6 +135,28 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     if (type === "review") return n.status === "review";
     if (type === "mastered") return n.status === "done";
     return true;
+  }
+  function visibleNodes() { return simNodes.filter(isVisible); }
+  function announceNode(target) { if (target) liveRegion.textContent = target.label; }
+  function selectNode(target, center = false) {
+    if (!target) return;
+    keyboardId = target.id;
+    selectedId = target.id;
+    if (center) { camX = -target.x; camY = -target.y; }
+    announceNode(target);
+    onSelectNode(target);
+  }
+  function moveKeyboardFocus(direction) {
+    const visible = visibleNodes();
+    if (!visible.length) return;
+    let index = visible.findIndex(n => n.id === keyboardId);
+    if (index < 0) index = direction > 0 ? -1 : 0;
+    index = (index + direction + visible.length) % visible.length;
+    const target = visible[index];
+    keyboardId = target.id;
+    camX = -target.x; camY = -target.y;
+    announceNode(target);
+    draw();
   }
   // #4 Dynamic prerequisite size based on blocker count / weight
   function nodeRadius(n) {
@@ -235,6 +266,18 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
         ctx.globalAlpha = dimmed ? 0.16 : 1;
       }
 
+      if (n.id === keyboardId && document.activeElement === canvas) {
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r + 9, 0, Math.PI * 2);
+        ctx.strokeStyle = pal.teal;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([3, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = dimmed ? 0.16 : 1;
+      }
+
       ctx.beginPath();
       if (n.kind === "prereq") {
         ctx.moveTo(n.x, n.y - r); ctx.lineTo(n.x + r, n.y);
@@ -317,7 +360,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     const wp = worldPos(pt.clientX, pt.clientY);
     const hit = hitTest(wp.x, wp.y);
     pointerMoved = false;
-    if (hit) { dragged = hit; alpha = Math.max(alpha, 0.35); canvas.style.cursor = "grabbing"; }
+    if (hit) { dragged = hit; keyboardId = hit.id; alpha = Math.max(alpha, 0.35); canvas.style.cursor = "grabbing"; }
     else { panning = true; panStartX = pt.clientX; panStartY = pt.clientY; camStartX = camX; camStartY = camY; canvas.style.cursor = "grabbing"; }
   }
   function onMove(e) {
@@ -339,6 +382,8 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       const wp = worldPos(pt.clientX, pt.clientY);
       const hit = hitTest(wp.x, wp.y);
       selectedId = hit ? hit.id : null;
+      if (hit) keyboardId = hit.id;
+      announceNode(hit);
       onSelectNode(hit || null);
     }
     dragged = null; panning = false;
@@ -348,6 +393,30 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
     e.preventDefault();
     zoom = Math.max(0.38, Math.min(2.4, zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
   }
+  function onKeyDown(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const visible = visibleNodes();
+    if (!visible.length) return;
+    if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) {
+      e.preventDefault();
+      moveKeyboardFocus(e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1);
+      return;
+    }
+    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+      e.preventDefault();
+      selectNode(nodeMap.get(keyboardId) || visible[0], true);
+    }
+  }
+  function onCanvasFocus() {
+    if (!keyboardId) {
+      const visible = visibleNodes();
+      if (visible.length) {
+        keyboardId = visible[0].id;
+        announceNode(visible[0]);
+        draw();
+      }
+    }
+  }
 
   canvas.addEventListener("mousedown", onDown);
   window.addEventListener("mousemove", onMove);
@@ -356,11 +425,14 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
   canvas.addEventListener("touchstart", onDown, { passive: true });
   window.addEventListener("touchmove", onMove, { passive: true });
   window.addEventListener("touchend", onUp);
+  canvas.addEventListener("keydown", onKeyDown);
+  canvas.addEventListener("focus", onCanvasFocus);
 
   return {
     focusNode(id) {
       const target = nodeMap.get(id); if (!target) return;
-      selectedId = target.id; camX = -target.x; camY = -target.y; zoom = 1.15; onSelectNode(target);
+      keyboardId = target.id; selectedId = target.id; camX = -target.x; camY = -target.y; zoom = 1.15;
+      announceNode(target); onSelectNode(target);
     },
     resetView() { autoFit(); alpha = 0.35; },
     zoomBy(f) { zoom = Math.max(0.38, Math.min(2.4, zoom * f)); },
@@ -374,6 +446,9 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       canvas.removeEventListener("touchstart", onDown);
       window.removeEventListener("touchmove", onMove);
       window.removeEventListener("touchend", onUp);
+      canvas.removeEventListener("keydown", onKeyDown);
+      canvas.removeEventListener("focus", onCanvasFocus);
+      liveRegion.remove();
     }
   };
 }

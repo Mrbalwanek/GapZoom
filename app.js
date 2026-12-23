@@ -191,6 +191,10 @@ const UI = {
     gBridgePrompt: "Now click ANY second node on the graph to find the hidden principle linking them!",
     gBridgeLoading: "Finding hidden principle...",
     gBridgesList: "Discovered bridges",
+    gBridgePrev: "Previous page", gBridgeNext: "Next page",
+    gBridgeDelete: "Delete connection", gBridgeDeleteConfirm: "Delete this saved connection?",
+    gBridgeRange: (start, end, total) => `${start}–${end} of ${total}`,
+    gBridgePage: (page, pages) => `Page ${page} of ${pages}`,
     dReviewBtn: (n) => `Review weak spots (${n}) →`,
     dKicker: "Study Profile · Saved Locally",
     dStreak: "Day Streak", dAcc: "1st-Try Acc", dGain: "Clarity Gain", dDone: "Mastered",
@@ -274,6 +278,10 @@ const UI = {
     gBridgePrompt: "Teraz kliknij DOWOLNY drugi węzeł na grafie, aby odkryć wspólną zasadę!",
     gBridgeLoading: "Szukam wspólnej zasady...",
     gBridgesList: "Odkryte połączenia",
+    gBridgePrev: "Poprzednia strona", gBridgeNext: "Następna strona",
+    gBridgeDelete: "Usuń połączenie", gBridgeDeleteConfirm: "Usunąć to zapisane połączenie?",
+    gBridgeRange: (start, end, total) => `${start}–${end} z ${total}`,
+    gBridgePage: (page, pages) => `Strona ${page} z ${pages}`,
     dReviewBtn: (n) => `Powtórz słabe punkty (${n}) →`,
     dKicker: "Profil nauki · Zapisany lokalnie",
     dStreak: "Passa dni", dAcc: "1. próba", dGain: "Skok jasności", dDone: "Opanowane",
@@ -338,6 +346,10 @@ const UI = {
     gBridgeStart: "Buscar conexión oculta con otro nodo...", gBridgeCancel: "Cancelar conexión",
     gBridgePrompt: "Ahora pulsa cualquier segundo nodo en el grafo.",
     gBridgeLoading: "Buscando principio común...", gBridgesList: "Puentes descubiertos",
+    gBridgePrev: "Página anterior", gBridgeNext: "Página siguiente",
+    gBridgeDelete: "Eliminar conexión", gBridgeDeleteConfirm: "¿Eliminar esta conexión guardada?",
+    gBridgeRange: (start, end, total) => `${start}–${end} de ${total}`,
+    gBridgePage: (page, pages) => `Página ${page} de ${pages}`,
     dReviewBtn: (n) => `Repasar pendientes (${n}) →`,
     dKicker: "Perfil local", dStreak: "Racha", dAcc: "1er intento", dGain: "Claridad", dDone: "Dominados",
     dBadges: "Logros", dBlockers: "Bloqueos", dHistory: "Mapas IA",
@@ -400,6 +412,10 @@ const UI = {
     gBridgeStart: "Verbindung zu anderem Knoten finden...", gBridgeCancel: "Abbrechen",
     gBridgePrompt: "Klicke jetzt auf einen zweiten Knoten im Graphen!",
     gBridgeLoading: "Suche Prinzip...", gBridgesList: "Entdeckte Brücken",
+    gBridgePrev: "Vorherige Seite", gBridgeNext: "Nächste Seite",
+    gBridgeDelete: "Verbindung löschen", gBridgeDeleteConfirm: "Diese gespeicherte Verbindung löschen?",
+    gBridgeRange: (start, end, total) => `${start}–${end} von ${total}`,
+    gBridgePage: (page, pages) => `Seite ${page} von ${pages}`,
     dReviewBtn: (n) => `Schwächen üben (${n}) →`,
     dKicker: "Lernprofil · Lokal", dStreak: "Serie", dAcc: "1. Versuch", dGain: "Klarheit", dDone: "Gemeistert",
     dBadges: "Meilensteine", dBlockers: "Lücken", dHistory: "KI-Karten",
@@ -742,7 +758,8 @@ function openPrintableSheet(cur, sObj) {
 
 // ---------------- KNOWLEDGE GRAPH ---------------- //
 let graphInstance = null, graphFilterType = "all", graphQuery = "", bridgeStartNode = null, bridgeLoading = false;
-let bridgeMode = false;
+let bridgeMode = false, bridgePage = 0, bridgeListOpen = false;
+const BRIDGE_PAGE_SIZE = 3;
 let currentGraphData = { nodes: [], edges: [] };
 
 function clearGraphFilter() {
@@ -852,8 +869,28 @@ function renderInspector(node, nodes, edges) {
   }
   if (!node) {
     const labelFor = id => nodes.find(n => n.id === id)?.label || id;
-    const bridgeListHtml = profile.customBridges.length
-      ? `<details class="bridge-list"><summary>${esc(t.gBridgesList)} (${profile.customBridges.length})</summary><div class="bridge-list-items">${profile.customBridges.slice(0, 6).map(b => `<div class="bridge-item"><strong class="bridge-route">${esc(labelFor(b.source))} ↔ ${esc(labelFor(b.target))}</strong><span class="bridge-principle">${esc(b.principle)}</span><span>${esc(b.explanation)}</span></div>`).join("")}</div></details>`
+    const totalBridges = profile.customBridges.length;
+    const pageCount = Math.max(1, Math.ceil(totalBridges / BRIDGE_PAGE_SIZE));
+    bridgePage = Math.max(0, Math.min(bridgePage, pageCount - 1));
+    if (!totalBridges) { bridgePage = 0; bridgeListOpen = false; }
+    const bridgeStart = bridgePage * BRIDGE_PAGE_SIZE;
+    const visibleBridges = profile.customBridges.slice(bridgeStart, bridgeStart + BRIDGE_PAGE_SIZE);
+    const bridgeCards = visibleBridges.map((b, i) => {
+      const index = bridgeStart + i;
+      return `<div class="bridge-item">
+        <button type="button" class="bridge-delete" data-delete-bridge="${index}" aria-label="${esc(t.gBridgeDelete)}" title="${esc(t.gBridgeDelete)}">×</button>
+        <strong class="bridge-route">${esc(labelFor(b.source))} ↔ ${esc(labelFor(b.target))}</strong>
+        <span class="bridge-principle">${esc(b.principle)}</span>
+        <span>${esc(b.explanation)}</span>
+      </div>`;
+    }).join("");
+    const bridgePaginationHtml = pageCount > 1 ? `<div class="bridge-pagination">
+      <button type="button" class="bridge-page-btn" data-bridge-page="${bridgePage - 1}" aria-label="${esc(t.gBridgePrev)}" title="${esc(t.gBridgePrev)}" ${bridgePage === 0 ? "disabled" : ""}>‹</button>
+      <span>${esc(t.gBridgeRange(bridgeStart + 1, Math.min(bridgeStart + BRIDGE_PAGE_SIZE, totalBridges), totalBridges))} · ${esc(t.gBridgePage(bridgePage + 1, pageCount))}</span>
+      <button type="button" class="bridge-page-btn" data-bridge-page="${bridgePage + 1}" aria-label="${esc(t.gBridgeNext)}" title="${esc(t.gBridgeNext)}" ${bridgePage === pageCount - 1 ? "disabled" : ""}>›</button>
+    </div>` : "";
+    const bridgeListHtml = totalBridges
+      ? `<details class="bridge-list"${bridgeListOpen ? " open" : ""}><summary>${esc(t.gBridgesList)} (${totalBridges})</summary>${bridgePaginationHtml}<div class="bridge-list-items">${bridgeCards}</div></details>`
       : "";
     const demo = DEMO_BRIDGE_I18N[lang] || DEMO_BRIDGE_I18N.en;
     const demoHtml = `<div class="demo-bridge-box"><span class="kicker">↔ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span><div class="side-muted" style="margin:6px 0 0;font-size:0.8rem;">${esc(demo.example)}</div></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><ol><li>${esc(t.gHow1)}</li><li>${esc(t.gHow2)}</li><li>${esc(t.gHow3)}</li></ol></div>`;
@@ -862,8 +899,30 @@ function renderInspector(node, nodes, edges) {
     if (bridgeDetails) {
       bridgeDetails.querySelector("summary").onclick = (e) => {
         e.preventDefault();
-        bridgeDetails.open = !bridgeDetails.open;
+        bridgeListOpen = !bridgeDetails.open;
+        bridgeDetails.open = bridgeListOpen;
       };
+      panel.querySelectorAll("[data-bridge-page]").forEach(btn => {
+        btn.onclick = () => {
+          const nextPage = Number(btn.dataset.bridgePage);
+          if (nextPage < 0 || nextPage >= pageCount || nextPage === bridgePage) return;
+          bridgePage = nextPage;
+          bridgeListOpen = true;
+          renderInspector(null, nodes, edges);
+        };
+      });
+      panel.querySelectorAll("[data-delete-bridge]").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const index = Number(btn.dataset.deleteBridge);
+          if (!profile.customBridges[index] || !confirm(t.gBridgeDeleteConfirm)) return;
+          profile.customBridges.splice(index, 1);
+          saveProfile();
+          bridgePage = Math.min(bridgePage, Math.max(0, Math.ceil(profile.customBridges.length / BRIDGE_PAGE_SIZE) - 1));
+          bridgeListOpen = profile.customBridges.length > 0;
+          initGraphView();
+        };
+      });
     }
     return;
   }
@@ -911,6 +970,7 @@ async function handleGraphNodeSelect(node) {
       if (res.status === 404) throw new Error((UI[lang] || UI.en).errLocal);
       const json = await res.json(); if (!json.ok) throw new Error(json.error || "Could not create bridge.");
       profile.customBridges.unshift({ source: first.id, target: node.id, principle: json.data.principle, explanation: json.data.explanation, example: json.data.example || "" });
+      bridgePage = 0;
       saveProfile(); awardXp(`br:${first.id}:${node.id}`, 50, "toastBridge"); unlockBadge("bridge_builder");
       bridgeStartNode = null; bridgeLoading = false; bridgeMode = false; initGraphView(); return;
     } catch (err) { alert(err.message); bridgeStartNode = null; bridgeLoading = false; updateGraphBanner(); }

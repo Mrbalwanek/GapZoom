@@ -74,6 +74,52 @@ function localizeRootCause(text) {
   return out;
 }
 
+const HELP_I18N = {
+  en: {
+    title: "How GapZoom Works",
+    steps: [
+      ["Read & Zoom", "Pick a sample or paste/upload any dense text or PDF. Click underlined terms for plain definitions, or click colored gap bars between sentences to unfold skipped steps."],
+      ["Check & Transfer", "Test your grasp with a consequence question, inspect the missing prerequisite on the right, and prove you can apply the rule in a brand-new context."],
+      ["Knowledge Graph", "See how your subjects connect through shared prerequisites. Click 'Connect 2 Nodes' in the toolbar to link any two topics with AI."],
+      ["Compare & Notes", "Upload a textbook/PDF next to your own notes to spot blind spots, and copy or save your completed study sheet as PDF."]
+    ]
+  },
+  pl: {
+    title: "Jak działa GapZoom",
+    steps: [
+      ["Czytaj i rozkładaj luki", "Wybierz przykład albo wklej własny tekst / plik PDF. Klikaj podkreślone pojęcia, żeby zobaczyć definicję, albo kolorowe paski między zdaniami, żeby odkryć ukryte kroki."],
+      ["Sprawdź i zastosuj", "Rozwiąż pytanie o konsekwencje, zobacz brakującą podstawę z wcześniejszego przedmiotu po prawej i sprawdź, czy umiesz użyć tej zasady w nowej sytuacji."],
+      ["Graf Wiedzy", "Zobacz, jak różne przedmioty łączą się wspólnymi podstawami. Kliknij 'Połącz 2 węzły' na pasku grafu, żeby AI znalazło ukryty związek między dwoma tematami."],
+      ["Porównaj i pobierz notatkę", "Zestaw swój plik źródłowy z własnymi notatkami w zakładce Porównaj, a po skończonej mapie skopiuj gotową notatkę lub zapisz ją jako PDF."]
+    ]
+  },
+  es: {
+    title: "Cómo funciona GapZoom",
+    steps: [
+      ["Leer y ampliar", "Elige un ejemplo o sube cualquier texto/PDF. Pulsa términos subrayados o barras de color para abrir pasos ocultos."],
+      ["Comprobar y transferir", "Responde la pregunta de consecuencias y aplica la regla en un contexto nuevo."],
+      ["Grafo de Conocimiento", "Descubre qué bases comparten distintas materias. Usa 'Conectar 2 nodos' para unir cualquier par de temas."],
+      ["Comparar y guardar", "Compara una fuente con tus apuntes y guarda tu hoja de estudio en PDF."]
+    ]
+  },
+  de: {
+    title: "Wie GapZoom funktioniert",
+    steps: [
+      ["Lesen & Zoomen", "Wähle ein Beispiel oder lade Text/PDF hoch. Klicke auf unterstrichene Wörter oder Balken zwischen Sätzen."],
+      ["Prüfen & Übertragen", "Löse die Konsequenzfrage und wende dieselbe Regel in einem neuen Kontext an."],
+      ["Wissensgraph", "Sieh gemeinsame Grundlagen über Fächer hinweg. Nutze '2 Knoten verbinden' für neue KI-Brücken."],
+      ["Vergleichen & PDF", "Vergleiche Quelle und Notizen und speichere deine Lernnotiz als PDF."]
+    ]
+  }
+};
+
+const DEMO_BRIDGE_I18N = {
+  en: { principle: "Shared feedback loop", explanation: "Both neurons and markets stabilize through feedback: push too far and the system pushes back.", example: "Same loop appears in thermostats and ecosystems." },
+  pl: { principle: "Wspólna pętla sprzężenia", explanation: "Neurony i rynki stabilizują się przez sprzężenie zwrotne: gdy przesadzisz, system cofa.", example: "Ta sama pętla działa w termostacie i ekosystemie." },
+  es: { principle: "Bucle de retroalimentación", explanation: "Neuronas y mercados se estabilizan con retroalimentación: si empujas demasiado, el sistema responde.", example: "El mismo bucle aparece en termostatos y ecosistemas." },
+  de: { principle: "Gemeinsame Rückkopplung", explanation: "Neuronen und Märkte stabilisieren sich durch Rückkopplung: Zu viel Druck löst Gegenreaktion aus.", example: "Dieselbe Schleife steckt in Thermostaten und Ökosystemen." }
+};
+
 const UI = {
   en: {
     sub: "Google Maps for dense knowledge",
@@ -123,7 +169,7 @@ const UI = {
     trTag: "Transfer Check", trLock: "Unlocks once you pass an intuition check.",
     trTitle: "New context, same rule",
     trOk: "Mastered! Transfer verified —", trBad: "Needs review —",
-    copyNotesBtn: "Copy study notes", copyNotesOk: "Study notes copied ✓",
+    copyNotesBtn: "Copy study notes", copyNotesOk: "Study notes copied ✓", printNotesBtn: "Save / Print PDF",
     statusMastered: "Mastered", statusReview: "Needs review",
     errShort: "Paste at least 18 characters (a full claim or sentence).",
     errLong: "Please trim your text to max 5000 characters before mapping.",
@@ -132,13 +178,19 @@ const UI = {
     gSearch: "Search nodes...",
     lgDomain: "Domain", lgPrereq: "Prerequisite (bigger = more blocks)", lgOpen: "Topic", lgDone: "Mastered",
     gEmptyTitle: "Click any node on the graph",
-    gEmptyDesc: "Select a topic to highlight its 1→2→3 learning path. Use 'Find Connection' to link any two nodes with Gemini.",
+    gEmptyDesc: "Click a topic to highlight its 1→2→3 path, or use 'Connect 2 Nodes' above to discover how two subjects relate.",
     gConnected: "Connected nodes", gOpenMap: "Open in Read & Zoom →",
+    gBridgeBtn: "⟁ Connect 2 Nodes", gBridgeStep1: "Step 1 of 2: Click ANY first topic or prerequisite node on the graph.",
+    gBridgeStep2: (lbl) => `Step 2 of 2: Now click a second node to connect with "${lbl}".`,
+    gDemoTitle: "Example bridge (demo)", gHowTitle: "Make your own bridge",
+    gHow1: "Click 'Connect 2 Nodes' in the toolbar above.", gHow2: "Click the first node on the graph.", gHow3: "Click a second node — AI finds the shared principle.",
+    lgBridge: "Bridge",
     gBridgeStart: "Find Hidden Connection with another node...",
     gBridgeCancel: "Cancel connection mode",
     gBridgePrompt: "Now click ANY second node on the graph to find the hidden principle linking them!",
     gBridgeLoading: "Finding hidden principle...",
     gBridgesList: "Discovered bridges",
+    dReviewBtn: (n) => `Review weak spots (${n}) →`,
     dKicker: "Study Profile · Saved Locally",
     dStreak: "Day Streak", dAcc: "1st-Try Acc", dGain: "Clarity Gain", dDone: "Mastered",
     dBadges: "Milestones", dBlockers: "Detected Prerequisite Gaps", dHistory: "Saved AI Maps",
@@ -199,7 +251,7 @@ const UI = {
     trTag: "Sprawdź w nowej sytuacji", trLock: "Odblokuje się po zaliczeniu sprawdzenia w luce.",
     trTitle: "Nowa sytuacja, ta sama zasada",
     trOk: "Opanowane! Zasada przeniesiona —", trBad: "Do powtórki —",
-    copyNotesBtn: "Kopiuj gotową notatkę", copyNotesOk: "Notatka skopiowana ✓",
+    copyNotesBtn: "Kopiuj gotową notatkę", copyNotesOk: "Notatka skopiowana ✓", printNotesBtn: "Zapisz / Drukuj PDF",
     statusMastered: "Opanowane", statusReview: "Do powtórki",
     errShort: "Wklej przynajmniej 18 znaków (pełne zdanie lub twierdzenie).",
     errLong: "Przytnij tekst do maksymalnie 5000 znaków.",
@@ -208,13 +260,19 @@ const UI = {
     gSearch: "Szukaj węzłów...",
     lgDomain: "Dziedzina", lgPrereq: "Podstawa (większy = więcej luk)", lgOpen: "Temat", lgDone: "Opanowane",
     gEmptyTitle: "Kliknij dowolny węzeł na grafie",
-    gEmptyDesc: "Kliknij temat, żeby podświetlić ścieżkę 1→2→3. Użyj przycisku 'Znajdź połączenie', żeby połączyć dowolne 2 węzły przez AI.",
+    gEmptyDesc: "Kliknij temat, żeby podświetlić ścieżkę 1→2→3, albo kliknij 'Połącz 2 węzły' na pasku wyżej, żeby połączyć dwie dziedziny przez AI.",
     gConnected: "Powiązane węzły", gOpenMap: "Otwórz w Czytniku →",
+    gBridgeBtn: "⟁ Połącz 2 węzły", gBridgeStep1: "Krok 1 z 2: Kliknij PIERWSZY temat lub podstawę na grafie.",
+    gBridgeStep2: (lbl) => `Krok 2 z 2: Teraz kliknij DRUGI węzeł, aby połączyć go z „${lbl}”.`,
+    gDemoTitle: "Przykładowy most (demo)", gHowTitle: "Zrób własny most",
+    gHow1: "Kliknij 'Połącz 2 węzły' na pasku wyżej.", gHow2: "Kliknij pierwszy węzeł na grafie.", gHow3: "Kliknij drugi węzeł — AI znajdzie wspólną zasadę.",
+    lgBridge: "Most",
     gBridgeStart: "Znajdź ukryte połączenie z innym węzłem...",
     gBridgeCancel: "Anuluj łączenie",
     gBridgePrompt: "Teraz kliknij DOWOLNY drugi węzeł na grafie, aby odkryć wspólną zasadę!",
     gBridgeLoading: "Szukam wspólnej zasady...",
     gBridgesList: "Odkryte połączenia",
+    dReviewBtn: (n) => `Powtórz słabe punkty (${n}) →`,
     dKicker: "Profil nauki · Zapisany lokalnie",
     dStreak: "Passa dni", dAcc: "1. próba", dGain: "Skok jasności", dDone: "Opanowane",
     dBadges: "Osiągnięcia", dBlockers: "Wykryte braki podstaw", dHistory: "Zapisane mapy AI",
@@ -261,7 +319,7 @@ const UI = {
     analogy: "Analogía", rule: "Regla", example: "Ejemplo",
     trTag: "Nueva situación", trLock: "Se desbloquea tras superar el check.",
     trTitle: "Otro contexto, misma regla", trOk: "¡Dominado! —", trBad: "Para repasar —",
-    copyNotesBtn: "Copiar apuntes", copyNotesOk: "Apuntes copiados ✓",
+    copyNotesBtn: "Copiar apuntes", copyNotesOk: "Apuntes copiados ✓", printNotesBtn: "Guardar / Imprimir PDF",
     statusMastered: "Dominado", statusReview: "Repasar",
     errShort: "Pega al menos 18 caracteres.", errLong: "Máx. 5000 caracteres.",
     errLocal: "La IA en vivo funciona en Vercel.",
@@ -269,9 +327,15 @@ const UI = {
     gSearch: "Buscar nodos...", lgDomain: "Área", lgPrereq: "Base", lgOpen: "Tema", lgDone: "Dominado",
     gEmptyTitle: "Pulsa un nodo", gEmptyDesc: "Pulsa un tema para ver la ruta 1→2→3 o conecta 2 nodos con IA.",
     gConnected: "Conectados", gOpenMap: "Abrir en Lector →",
+    gBridgeBtn: "⟁ Conectar 2 nodos", gBridgeStep1: "Paso 1 de 2: Pulsa el primer tema o base en el grafo.",
+    gBridgeStep2: (lbl) => `Paso 2 de 2: Pulsa un segundo nodo para conectarlo con "${lbl}".`,
+    gDemoTitle: "Puente de ejemplo", gHowTitle: "Crea tu puente",
+    gHow1: "Pulsa 'Conectar 2 nodos' arriba.", gHow2: "Pulsa el primer nodo.", gHow3: "Pulsa un segundo nodo — la IA busca el principio.",
+    lgBridge: "Puente",
     gBridgeStart: "Buscar conexión oculta con otro nodo...", gBridgeCancel: "Cancelar conexión",
     gBridgePrompt: "Ahora pulsa cualquier segundo nodo en el grafo.",
     gBridgeLoading: "Buscando principio común...", gBridgesList: "Puentes descubiertos",
+    dReviewBtn: (n) => `Repasar pendientes (${n}) →`,
     dKicker: "Perfil local", dStreak: "Racha", dAcc: "1er intento", dGain: "Claridad", dDone: "Dominados",
     dBadges: "Logros", dBlockers: "Bloqueos", dHistory: "Mapas IA",
     dEmptyBlockers: "Abre huecos para ver patrones.", dEmptyHist: "Analiza texto o PDF.",
@@ -316,7 +380,7 @@ const UI = {
     analogy: "Analogie", rule: "Regel", example: "Beispiel",
     trTag: "Neuer Kontext", trLock: "Nach dem Check freigeschaltet.",
     trTitle: "Neuer Kontext, gleiche Regel", trOk: "Gemeistert! —", trBad: "Wiederholen —",
-    copyNotesBtn: "Lernnotiz kopieren", copyNotesOk: "Notiz kopiert ✓",
+    copyNotesBtn: "Lernnotiz kopieren", copyNotesOk: "Notiz kopiert ✓", printNotesBtn: "PDF drucken / speichern",
     statusMastered: "Gemeistert", statusReview: "Wiederholen",
     errShort: "Mind. 18 Zeichen.", errLong: "Max. 5000 Zeichen.",
     errLocal: "Live-KI läuft auf Vercel.",
@@ -324,9 +388,15 @@ const UI = {
     gSearch: "Knoten suchen...", lgDomain: "Bereich", lgPrereq: "Grundlage", lgOpen: "Thema", lgDone: "Gemeistert",
     gEmptyTitle: "Knoten anklicken", gEmptyDesc: "Zeigt Lernpfad 1→2→3 oder verbindet 2 Knoten mit KI.",
     gConnected: "Verbunden", gOpenMap: "Im Leser öffnen →",
+    gBridgeBtn: "⟁ 2 Knoten verbinden", gBridgeStep1: "Schritt 1 von 2: Klicke auf den ersten Knoten im Graphen.",
+    gBridgeStep2: (lbl) => `Schritt 2 von 2: Klicke auf einen zweiten Knoten für "${lbl}".`,
+    gDemoTitle: "Beispielbrücke", gHowTitle: "Eigene Brücke bauen",
+    gHow1: "Klicke oben auf '2 Knoten verbinden'.", gHow2: "Klicke den ersten Knoten an.", gHow3: "Klicke einen zweiten Knoten — KI findet das Prinzip.",
+    lgBridge: "Brücke",
     gBridgeStart: "Verbindung zu anderem Knoten finden...", gBridgeCancel: "Abbrechen",
     gBridgePrompt: "Klicke jetzt auf einen zweiten Knoten im Graphen!",
     gBridgeLoading: "Suche Prinzip...", gBridgesList: "Entdeckte Brücken",
+    dReviewBtn: (n) => `Schwächen üben (${n}) →`,
     dKicker: "Lernprofil · Lokal", dStreak: "Serie", dAcc: "1. Versuch", dGain: "Klarheit", dDone: "Gemeistert",
     dBadges: "Meilensteine", dBlockers: "Lücken", dHistory: "KI-Karten",
     dEmptyBlockers: "Öffne Lücken für Muster.", dEmptyHist: "Text oder PDF analysieren.",
@@ -633,8 +703,32 @@ function buildStudySheet(cur, sObj) {
   return { plain: plain.filter(Boolean).join("\n"), html: html.join("") };
 }
 
+
+function openPrintableSheet(cur, sObj) {
+  const { html } = buildStudySheet(cur, sObj);
+  const win = window.open("", "_blank");
+  if (!win) { alert("Please allow pop-ups to print or save as PDF."); return; }
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(cur.title)} — GapZoom Notes</title>
+    <style>
+      body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:38px auto;padding:0 24px;color:#141414;line-height:1.6;}
+      h1{font-size:1.75rem;margin:0 0 4px;border-bottom:2px solid #741529;padding-bottom:10px;}
+      .meta{color:#666;font-size:0.9rem;margin:6px 0 22px;}
+      h2{font-size:0.86rem;color:#741529;margin:22px 0 8px;text-transform:uppercase;letter-spacing:0.04em;}
+      h3{font-size:1.02rem;margin:12px 0 4px;}
+      p{margin:0 0 8px;} ul{margin:4px 0 14px;padding-left:20px;} li{margin-bottom:5px;}
+      .foot{margin-top:34px;padding-top:12px;border-top:1px solid #ddd;font-size:0.78rem;color:#777;}
+      @media print{body{margin:16px auto;}}
+    </style></head><body>
+    ${html}
+    <div class="foot">Generated with GapZoom · https://gapzoom.vercel.app/</div>
+    <script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script>
+  </body></html>`);
+  win.document.close();
+}
+
 // ---------------- KNOWLEDGE GRAPH ---------------- //
 let graphInstance = null, graphFilterType = "all", graphQuery = "", bridgeStartNode = null, bridgeLoading = false;
+let bridgeMode = false;
 let currentGraphData = { nodes: [], edges: [] };
 
 function clearGraphFilter() {
@@ -645,6 +739,26 @@ function clearGraphFilter() {
   const clearBtn = document.getElementById("graph-clear-btn");
   if (clearBtn) clearBtn.classList.add("hidden");
   document.querySelectorAll("[data-gfilter]").forEach(x => x.classList.toggle("active", x.dataset.gfilter === "all"));
+}
+
+
+function updateGraphBanner() {
+  const t = UI[lang] || UI.en;
+  const banner = document.getElementById("graph-banner");
+  const btn = document.getElementById("graph-bridge-btn");
+  if (!banner) return;
+  if (btn) {
+    btn.textContent = bridgeMode ? t.gBridgeCancel : t.gBridgeBtn;
+    btn.classList.toggle("active", bridgeMode);
+  }
+  if (!bridgeMode) { banner.classList.add("hidden"); return; }
+  banner.classList.remove("hidden");
+  const msg = bridgeLoading ? t.gBridgeLoading : (bridgeStartNode ? t.gBridgeStep2(bridgeStartNode.label) : t.gBridgeStep1);
+  banner.innerHTML = `<span>${esc(msg)}</span><button id="banner-cancel-bridge" class="top-btn">${esc(t.gBridgeCancel)}</button>`;
+  document.getElementById("banner-cancel-bridge").onclick = () => {
+    bridgeMode = false; bridgeStartNode = null; bridgeLoading = false;
+    updateGraphBanner(); renderInspector(null, currentGraphData.nodes, currentGraphData.edges);
+  };
 }
 
 function buildGraphData() {
@@ -703,6 +817,9 @@ function buildGraphData() {
 
   nodes.forEach(n => { if (n.kind === "prereq") n.weight = prereqWeight[n.id] || 1; });
   profile.customBridges.forEach(br => addEdge(br.source, br.target, br.principle, true));
+  // Demo bridge: one subtle example so judges see a bridge in the first second (visual only, not saved to profile)
+  const demo = DEMO_BRIDGE_I18N[lang] || DEMO_BRIDGE_I18N.en;
+  addEdge("top:bio", "top:eco", demo.principle, true);
   return { nodes, edges };
 }
 
@@ -715,14 +832,16 @@ function renderInspector(node, nodes, edges) {
   }
   if (bridgeStartNode) {
     panel.innerHTML = `<span class="kicker">${esc(t.gBridgeStart)}</span><h3>${esc(bridgeStartNode.label)}</h3><p class="side-muted">${esc(t.gBridgePrompt)}</p><button id="cancel-bridge-btn" class="top-btn" style="width:100%;">${esc(t.gBridgeCancel)}</button>`;
-    document.getElementById("cancel-bridge-btn").onclick = () => { bridgeStartNode = null; renderInspector(node, nodes, edges); };
+    document.getElementById("cancel-bridge-btn").onclick = () => { bridgeStartNode = null; bridgeMode = false; updateGraphBanner(); renderInspector(node, nodes, edges); };
     return;
   }
   if (!node) {
     const bridgeListHtml = profile.customBridges.length
       ? `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);"><span class="kicker ink">${esc(t.gBridgesList)} (${profile.customBridges.length})</span>${profile.customBridges.slice(0, 4).map(b => `<div class="hist-item" style="flex-direction:column;align-items:flex-start;gap:3px;"><strong>${esc(b.principle)}</strong><span class="side-muted" style="margin:0;font-size:0.8rem;">${esc(b.explanation)}</span></div>`).join("")}</div>`
       : "";
-    panel.innerHTML = `<span class="kicker ink">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="prog-sub" style="margin-top:6px;">${nodes.length} nodes · ${edges.length} links</div>${bridgeListHtml}`;
+    const demo = DEMO_BRIDGE_I18N[lang] || DEMO_BRIDGE_I18N.en;
+    const demoHtml = `<div class="demo-bridge-box"><span class="kicker">⟁ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span><div class="side-muted" style="margin:6px 0 0;font-size:0.8rem;">${esc(demo.example)}</div></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><ol><li>${esc(t.gHow1)}</li><li>${esc(t.gHow2)}</li><li>${esc(t.gHow3)}</li></ol></div>`;
+    panel.innerHTML = `<span class="kicker ink">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="prog-sub" style="margin-top:6px;">${nodes.length} nodes · ${edges.length} links</div>${demoHtml}${bridgeListHtml}`;
     return;
   }
   const neighborIds = new Set();
@@ -746,14 +865,21 @@ function renderInspector(node, nodes, edges) {
     else if (node.histId) { const h = profile.history.find(x => x.id === node.histId); if (h) { openHistoryItem(h); switchView("read"); } }
   };
   const bBtn = document.getElementById("start-bridge-btn");
-  if (bBtn) bBtn.onclick = () => { bridgeStartNode = node; renderInspector(node, nodes, edges); };
+  if (bBtn) bBtn.onclick = () => { bridgeStartNode = node; bridgeMode = true; updateGraphBanner(); renderInspector(node, nodes, edges); };
   panel.querySelectorAll("[data-jump-node]").forEach(b => b.onclick = () => graphInstance?.focusNode(b.dataset.jumpNode));
 }
 
 async function handleGraphNodeSelect(node) {
   const { nodes, edges } = currentGraphData;
+  // Toolbar "Connect 2 Nodes" flow: first click picks node 1, second click creates the bridge
+  if (bridgeMode && node && node.kind !== "domain") {
+    if (!bridgeStartNode) {
+      bridgeStartNode = node; updateGraphBanner(); renderInspector(node, nodes, edges); return;
+    }
+    if (node.id === bridgeStartNode.id) { renderInspector(node, nodes, edges); return; }
+  }
   if (bridgeStartNode && node && node.id !== bridgeStartNode.id && node.kind !== "domain") {
-    const first = bridgeStartNode; bridgeLoading = true; renderInspector(node, nodes, edges);
+    const first = bridgeStartNode; bridgeLoading = true; updateGraphBanner(); renderInspector(node, nodes, edges);
     try {
       const res = await fetch("/api/analyze", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -763,8 +889,8 @@ async function handleGraphNodeSelect(node) {
       const json = await res.json(); if (!json.ok) throw new Error(json.error || "Could not create bridge.");
       profile.customBridges.unshift({ source: first.id, target: node.id, principle: json.data.principle, explanation: json.data.explanation, example: json.data.example || "" });
       saveProfile(); awardXp(`br:${first.id}:${node.id}`, 50, "toastBridge"); unlockBadge("bridge_builder");
-      bridgeStartNode = null; bridgeLoading = false; initGraphView(); return;
-    } catch (err) { alert(err.message); bridgeStartNode = null; bridgeLoading = false; }
+      bridgeStartNode = null; bridgeLoading = false; bridgeMode = false; initGraphView(); return;
+    } catch (err) { alert(err.message); bridgeStartNode = null; bridgeLoading = false; updateGraphBanner(); }
   }
   renderInspector(node, nodes, edges);
 }
@@ -780,6 +906,7 @@ function initGraphView() {
     getFilter: () => ({ type: graphFilterType, query: graphQuery.toLowerCase(), bridgeStartId: bridgeStartNode?.id || null }),
     onSelectNode: handleGraphNodeSelect
   });
+  updateGraphBanner();
 }
 
 // ---------------- COMPARE (FILES ON BOTH PANELS + 5000/4000 LIMITS) ---------------- //
@@ -899,6 +1026,17 @@ function renderCompareView() {
 }
 
 // ---------------- PROGRESS VIEW (100% SYNCED WITH STYLE.CSS) ---------------- //
+function startReviewWeakSpot() {
+  if (!profile.reviewDocs.length) return;
+  const targetKey = profile.reviewDocs[0];
+  if (["bio", "eco", "ai"].includes(targetKey)) {
+    curId = targetKey; resetCurrentDoc(); switchView("read"); return;
+  }
+  const histItem = profile.history.find(h => h.id === targetKey);
+  if (histItem) { openHistoryItem(histItem); resetCurrentDoc(); switchView("read"); }
+  else { profile.reviewDocs = profile.reviewDocs.filter(x => x !== targetKey); saveProfile(); renderProgressView(); }
+}
+
 function renderProgressView() {
   const t = UI[lang] || UI.en;
   const info = getLevelInfo(profile.xp);
@@ -907,6 +1045,7 @@ function renderProgressView() {
   const avgGain = avgNum !== null ? `${avgNum >= 0 ? "+" : ""}${avgNum.toFixed(1)}` : "—";
   const nextText = info.nextMin ? `${profile.xp} / ${info.nextMin} XP` : `${profile.xp} XP (MAX)`;
   const blockers = Object.entries(profile.blockers).sort((a, b) => b[1] - a[1]);
+  const weakCount = profile.reviewDocs.length;
 
   document.getElementById("progress-dashboard").innerHTML = `
     <div class="dash-hero">
@@ -920,6 +1059,7 @@ function renderProgressView() {
         </div>
       </div>
       <div class="dash-actions">
+        ${weakCount > 0 ? `<button id="review-weak-btn" class="btn-burg">${esc(t.dReviewBtn(weakCount))}</button>` : ""}
         <button id="copy-eval-btn" class="top-btn active">${esc(t.dCopyEval)}</button>
         <button id="export-prof-btn" class="top-btn">${esc(t.dExport)}</button>
         <label class="top-btn" style="cursor:pointer;">${esc(t.dImport)}<input id="import-prof-input" type="file" accept=".json,application/json" hidden /></label>
@@ -958,6 +1098,9 @@ function renderProgressView() {
       }).join("") : `<p class="side-muted">${esc(t.dEmptyHist)}</p>`}
     </div>`;
 
+  const rwBtn = document.getElementById("review-weak-btn");
+  if (rwBtn) rwBtn.onclick = startReviewWeakSpot;
+
   document.getElementById("copy-eval-btn").onclick = async () => {
     const line = `GapZoom Eval | Mastered: ${profile.completedDocs.length} | Review: ${profile.reviewDocs.length} | AI Maps: ${profile.history.length} | 1st-Try: ${acc} (${profile.firstTryRight}/${profile.firstTryTotal}) | Clarity Gain: ${avgGain} | Bridges: ${profile.customBridges.length}`;
     try { await navigator.clipboard.writeText(line); showToast(t.toastCopied); } catch { prompt("Copy summary:", line); }
@@ -993,6 +1136,17 @@ function switchView(v) {
   if (v === "graph") initGraphView();
   if (v === "compare") renderCompareView();
   if (v === "progress") renderProgressView();
+}
+
+function openHelpModal() {
+  const h = HELP_I18N[lang] || HELP_I18N.en;
+  document.getElementById("help-title").textContent = h.title;
+  document.getElementById("help-body").innerHTML = h.steps.map(([title, desc], i) => `
+    <div class="help-step">
+      <div class="help-num">${i + 1}</div>
+      <div><strong>${esc(title)}</strong><div class="side-muted" style="margin:2px 0 0;">${esc(desc)}</div></div>
+    </div>`).join("");
+  document.getElementById("help-overlay").classList.remove("hidden");
 }
 
 // ---------------- PDF PAGE PICKER ---------------- //
@@ -1158,6 +1312,9 @@ function render() {
   document.getElementById("lg-prereq").textContent = t.lgPrereq;
   document.getElementById("lg-open").textContent = t.lgOpen;
   document.getElementById("lg-done").textContent = t.lgDone;
+  if (document.getElementById("lg-bridge")) document.getElementById("lg-bridge").textContent = t.lgBridge;
+  const gBridgeBtnEl = document.getElementById("graph-bridge-btn");
+  if (gBridgeBtnEl) { gBridgeBtnEl.textContent = bridgeMode ? t.gBridgeCancel : t.gBridgeBtn; gBridgeBtnEl.classList.toggle("active", bridgeMode); }
 
   const list = PRESETS[lang] || PRESETS.en;
   const isCustom = curId === "custom";
@@ -1320,7 +1477,7 @@ function render() {
         </div>
         ${st.tr!==null ? `
           <div class="msg ${trPassed ? "ok" : ""}">${esc(trPassed ? t.trOk : t.trBad)} ${esc(tc.explanation)}</div>
-          <button id="copy-notes-btn" class="top-btn" style="width:100%;margin-top:12px;">${esc(t.copyNotesBtn)}</button>
+          <div class="notes-actions"><button id="copy-notes-btn" class="top-btn">${esc(t.copyNotesBtn)}</button><button id="print-notes-btn" class="top-btn">${esc(t.printNotesBtn)}</button></div>
         ` : ""}
       `}
     </div>
@@ -1353,6 +1510,9 @@ function render() {
       setTimeout(() => (cnBtn.textContent = t.copyNotesBtn), 2000);
     } catch { prompt("Copy notes:", plain); }
   };
+
+  const prBtn = document.getElementById("print-notes-btn");
+  if (prBtn) prBtn.onclick = () => openPrintableSheet(cur, st);
 
   const remapBtn = document.getElementById("remap-lang-btn");
   if (remapBtn) remapBtn.onclick = () => runAnalyze(currentSourceText, currentCustomId);
@@ -1535,7 +1695,7 @@ if (graphClearBtn) graphClearBtn.onclick = () => clearGraphFilter();
 
 document.getElementById("graph-zoom-in").onclick = () => graphInstance?.zoomBy(1.2);
 document.getElementById("graph-zoom-out").onclick = () => graphInstance?.zoomBy(0.82);
-document.getElementById("graph-reset-btn").onclick = () => { clearGraphFilter(); graphInstance?.resetView(); };
+document.getElementById("graph-reset-btn").onclick = () => { clearGraphFilter(); bridgeMode = false; bridgeStartNode = null; bridgeLoading = false; updateGraphBanner(); graphInstance?.resetView(); };
 
 dropzone.onclick = () => fileInput.click();
 fileInput.onchange = () => handleFile(fileInput.files?.[0]);
@@ -1545,10 +1705,29 @@ dropzone.ondrop = (e) => { e.preventDefault(); dropzone.classList.remove("drag")
 customText.oninput = updateCharCount;
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("gz_lang", lang); trackLangUse(lang); if (curId !== "custom") st = restoreDocState(curId); render(); });
 document.getElementById("theme-btn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; localStorage.setItem("gz_theme", theme); render(); };
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") drawer.classList.add("hidden"); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    drawer.classList.add("hidden");
+    const helpOv = document.getElementById("help-overlay");
+    if (helpOv) helpOv.classList.add("hidden");
+    if (bridgeMode) { bridgeMode = false; bridgeStartNode = null; bridgeLoading = false; updateGraphBanner(); }
+  }
+});
 document.getElementById("paste-btn").onclick = () => drawer.classList.toggle("hidden");
 document.getElementById("cancel-custom-btn").onclick = () => drawer.classList.add("hidden");
 document.getElementById("sample-fill-btn").onclick = () => { customText.value = (UI[lang] || UI.en).sampleText; loadedPdf = null; loadedPdfName = ""; renderPdfPicker(); fileChip.classList.add("hidden"); analyzeStatus.textContent = ""; updateCharCount(); };
 analyzeBtn.onclick = () => runAnalyze(customText.value.trim(), null);
+
+document.getElementById("help-btn").onclick = openHelpModal;
+document.getElementById("close-help-btn").onclick = () => document.getElementById("help-overlay").classList.add("hidden");
+document.getElementById("help-overlay").onclick = (e) => { if (e.target === document.getElementById("help-overlay")) document.getElementById("help-overlay").classList.add("hidden"); };
+
+document.getElementById("graph-bridge-btn").onclick = () => {
+  bridgeMode = !bridgeMode;
+  bridgeStartNode = null;
+  bridgeLoading = false;
+  updateGraphBanner();
+  renderInspector(null, currentGraphData.nodes, currentGraphData.edges);
+};
 
 render();

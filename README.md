@@ -14,7 +14,7 @@
 - **Compare:** Check your notes or an AI summary against the source to find omissions and oversimplifications.
 - **Progress:** Track XP, streaks, first-try accuracy, clarity, badges, and recurring blockers in a local profile. Profiles can be exported and imported as JSON.
 
-Built-in examples are available immediately. The first-use panel also explains how to paste your own text and what GapZoom will reveal.
+Built-in examples are available immediately. The text-entry guide remains available in Read & Zoom and explains how to paste your own text and what GapZoom will reveal.
 
 ## Run locally
 

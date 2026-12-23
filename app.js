@@ -150,7 +150,7 @@ const UI = {
     introKicker: "Google Maps for dense knowledge", introTitle: "Start with a text you find confusing.",
     introDesc: "Paste a textbook paragraph, your notes, or a PDF fragment. GapZoom will reveal the skipped steps, identify the missing prerequisite, and check whether you can use the idea in a new context.",
     introPaste: "Paste your own text", introExample: "Use the example below", introInputHint: "A paragraph, a definition, or a few confusing sentences — up to 5,000 characters.",
-    introStep1: "Reveal the missing step", introStep2: "Find the prerequisite", introStep3: "Apply it in a new context", introDismiss: "Hide introduction",
+    introStep1: "Reveal the missing step", introStep2: "Find the prerequisite", introStep3: "Apply it in a new context",
     beforeClarity: "Before zooming — how clear is this?",
     afterClarity: "Now — how clear is it?",
     claritySaved: "Shift:",
@@ -241,7 +241,7 @@ const UI = {
     introKicker: "Mapa trudnej wiedzy", introTitle: "Zacznij od tekstu, którego nie rozumiesz.",
     introDesc: "Wklej akapit z podręcznika, notatki albo fragment PDF. GapZoom pokaże pominięte kroki, wskaże brakującą podstawę i sprawdzi, czy potrafisz użyć tej wiedzy w nowej sytuacji.",
     introPaste: "Wklej własny tekst", introExample: "Użyj przykładu poniżej", introInputHint: "Akapit, definicja albo kilka niejasnych zdań — do 5000 znaków.",
-    introStep1: "Rozwiń brakujący krok", introStep2: "Znajdź podstawę", introStep3: "Zastosuj w nowej sytuacji", introDismiss: "Ukryj wprowadzenie",
+    introStep1: "Rozwiń brakujący krok", introStep2: "Znajdź podstawę", introStep3: "Zastosuj w nowej sytuacji",
     beforeClarity: "Przed zoomem — na ile to rozumiesz?",
     afterClarity: "A teraz — na ile jest jasne?",
     claritySaved: "Zmiana:",
@@ -326,7 +326,7 @@ const UI = {
     introKicker: "Mapa para textos densos", introTitle: "Empieza con un texto que te resulte confuso.",
     introDesc: "Pega un párrafo del libro, tus apuntes o un fragmento de PDF. GapZoom mostrará los pasos omitidos, identificará la base que falta y comprobará si puedes usar la idea en otro contexto.",
     introPaste: "Pega tu propio texto", introExample: "Usa el ejemplo de abajo", introInputHint: "Un párrafo, una definición o varias frases confusas — hasta 5000 caracteres.",
-    introStep1: "Abre el paso omitido", introStep2: "Encuentra la base", introStep3: "Aplícalo en un contexto nuevo", introDismiss: "Ocultar introducción",
+    introStep1: "Abre el paso omitido", introStep2: "Encuentra la base", introStep3: "Aplícalo en un contexto nuevo",
     beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", claritySaved: "Mejora:",
     followupTitle: "¿Aún dudas? Pregunta:", followupPh: "ej. ¿Por qué no se equilibra solo?",
     followupBtn: "Preguntar", followupLoading: "Pensando...",
@@ -396,7 +396,7 @@ const UI = {
     introKicker: "Orientierung in dichtem Wissen", introTitle: "Beginne mit einem Text, der dir unklar ist.",
     introDesc: "Füge einen Absatz aus dem Lehrbuch, deine Notizen oder einen PDF-Ausschnitt ein. GapZoom zeigt ausgelassene Schritte, findet die fehlende Grundlage und prüft, ob du das Wissen in einem neuen Kontext anwenden kannst.",
     introPaste: "Eigenen Text einfügen", introExample: "Beispiel unten nutzen", introInputHint: "Ein Absatz, eine Definition oder einige unklare Sätze — bis zu 5000 Zeichen.",
-    introStep1: "Fehlenden Schritt öffnen", introStep2: "Grundlage finden", introStep3: "Neu anwenden", introDismiss: "Einführung ausblenden",
+    introStep1: "Fehlenden Schritt öffnen", introStep2: "Grundlage finden", introStep3: "Neu anwenden",
     beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", claritySaved: "Zuwachs:",
     followupTitle: "Noch unklar? Kurze Rückfrage:", followupPh: "z.B. Warum gleicht es sich nicht aus?",
     followupBtn: "Fragen", followupLoading: "Denke...",
@@ -649,9 +649,6 @@ function deleteHistoryItem(id) {
   saveProfile();
   if (curId === "custom" && currentCustomId === id) { curId = "bio"; currentCustomId = ""; currentSourceText = ""; st = restoreDocState("bio"); }
   render();
-}
-function dismissHint() {
-  if (!profile.hintDismissed) { profile.hintDismissed = true; saveProfile(); }
 }
 
 const DIFF_LABELS = {
@@ -1474,7 +1471,7 @@ function render() {
   });
 
   let hintHtml = "";
-  if (!profile.hintDismissed && viewMode === "zoom") {
+  {
     hintHtml = `<div class="onboarding-card">
       <div class="onboarding-copy">
         <span class="kicker teal">${esc(t.introKicker)}</span>
@@ -1491,7 +1488,6 @@ function render() {
           <span><b>3</b>${esc(t.introStep3)}</span>
         </div>
       </div>
-      <button id="dismiss-hint-btn" class="top-btn onboarding-dismiss" aria-label="${esc(t.introDismiss)}" title="${esc(t.introDismiss)}">×</button>
     </div>`;
   }
 
@@ -1610,8 +1606,6 @@ function render() {
     if (tcEl && window.innerWidth <= 880) tcEl.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  const dh = document.getElementById("dismiss-hint-btn");
-  if (dh) dh.onclick = () => { dismissHint(); render(); };
   const introPasteBtn = document.getElementById("intro-paste-btn");
   if (introPasteBtn) introPasteBtn.onclick = () => {
     drawer.classList.remove("hidden");
@@ -1663,19 +1657,16 @@ function render() {
   if (fBtn && fInp) { fBtn.onclick = () => sendFollowup(fInp.value.trim()); fInp.onkeydown = (e) => { if (e.key === "Enter") sendFollowup(fInp.value.trim()); }; }
   document.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { curId = b.dataset.id; viewMode = "zoom"; st = restoreDocState(curId); drawer.classList.add("hidden"); render(); });
   document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
-    dismissHint();
     const k = b.dataset.t; if (st.terms.has(k)) st.terms.delete(k); else { st.terms.add(k); awardXp(`term:${docKey()}:${k}`, 10, "toastTerm"); }
     persistDocState(docKey(), st); render();
   });
   document.querySelectorAll("[data-open-gap]").forEach(b => b.onclick = () => {
-    dismissHint();
     const idx = Number(b.dataset.openGap); st.openGaps.add(idx);
     awardXp(`gap:${docKey()}:${idx}`, 20, "toastGap"); unlockBadge("first_gap");
     recordBlocker(`${docKey()}:${idx}`, cur.gaps[idx]?.root_cause);
     persistDocState(docKey(), st); render();
   });
   document.querySelectorAll("[data-flow-jump]").forEach(b => b.onclick = () => {
-    dismissHint();
     const gIdx = Number(b.dataset.flowJump); st.openGaps.add(gIdx);
     awardXp(`gap:${docKey()}:${gIdx}`, 20, "toastGap"); unlockBadge("first_gap");
     recordBlocker(`${docKey()}:${gIdx}`, cur.gaps[gIdx]?.root_cause);
@@ -1759,7 +1750,6 @@ async function runAnalyze(text, reuseId) {
   const t = UI[lang] || UI.en; analyzeStatus.className = "msg"; analyzeStatus.textContent = "";
   if (text.length < 18) { analyzeStatus.textContent = t.errShort; return; }
   if (text.length > MAX_CHARS) { analyzeStatus.textContent = t.errLong; return; }
-  dismissHint();
   drawer.classList.remove("hidden"); analyzeBtn.disabled = true; analyzeBtn.textContent = t.scanning;
   let stepIdx = 0; renderScanStepper(stepIdx);
   const stepTimer = setInterval(() => { if (stepIdx < 2) { stepIdx++; renderScanStepper(stepIdx); } }, 850);

@@ -232,21 +232,7 @@ export function mountKnowledgeGraph(wrapEl, { nodes, edges, onSelectNode, getFil
       ctx.stroke();
       ctx.setLineDash([]);
 
-      if (e.isBridge && e.label) {
-        const mx = (e.source.x + e.target.x) / 2;
-        const my = (e.source.y + e.target.y) / 2;
-        ctx.font = `600 9.5px ${pal.body}`;
-        const tw = ctx.measureText(e.label).width + 10;
-        ctx.fillStyle = pal.teal;
-        ctx.globalAlpha = 0.92;
-        ctx.beginPath();
-        ctx.roundRect(mx - tw / 2, my - 8, tw, 16, 4);
-        ctx.fill();
-        ctx.fillStyle = pal.bg;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(e.label, mx, my);
-      }
+      // AI bridge principles stay in the inspector, not on the graph canvas.
     }
     ctx.globalAlpha = 1;
 

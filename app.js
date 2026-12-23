@@ -125,9 +125,9 @@ const UI = {
     sub: "Google Maps for dense knowledge",
     navRead: "Read & Zoom", navGraph: "Knowledge Graph", navCompare: "Compare", navProgress: "Progress",
     recent: "RECENT",
-    paste: "+ Paste or upload",
-    drawerKicker: "Live AI Analyzer",
-    drawerTitle: "Paste text or attach notes",
+    paste: "+ Add your text",
+    drawerKicker: "Start with your text",
+    drawerTitle: "Paste what you want to understand",
     dropLabel: "Click or drop a file here (.txt, .md, .pdf)",
     dropSub: "Max 3 MB PDF / 300 KB text · processed locally in your browser",
     pdfReading: "Reading PDF...",
@@ -137,7 +137,7 @@ const UI = {
     fileErrType: "Only .txt, .md, and .pdf files are supported.",
     fileErrSize: "File exceeds limit (max 3 MB PDF, 300 KB text).",
     fileTrimmed: "Extracted first 5000 characters (pick a page above or edit below).",
-    placeholder: "Or paste a dense textbook paragraph, docs, or AI explanation (any language)...",
+    placeholder: "Paste a paragraph, definition, or a few sentences you find confusing. GapZoom will reveal the skipped steps and the missing prerequisite.",
     fillSample: "Try Quantum example",
     sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Close",
@@ -147,6 +147,10 @@ const UI = {
     viewOrig: "Original", viewZoom: "GapZoom", resetMap: "Reset",
     remapBtn: "↻ Regenerate in EN",
     firstHint: "Tip: Click any underlined word for a quick definition, or click the colored bar between sentences to see the hidden step.",
+    introKicker: "Google Maps for dense knowledge", introTitle: "Start with a text you find confusing.",
+    introDesc: "Paste a textbook paragraph, your notes, or a PDF fragment. GapZoom will reveal the skipped steps, identify the missing prerequisite, and check whether you can use the idea in a new context.",
+    introPaste: "Paste your own text", introExample: "Use the example below", introInputHint: "A paragraph, a definition, or a few confusing sentences — up to 5,000 characters.",
+    introStep1: "Reveal the missing step", introStep2: "Find the prerequisite", introStep3: "Apply it in a new context", introDismiss: "Hide introduction",
     beforeClarity: "Before zooming — how clear is this?",
     afterClarity: "Now — how clear is it?",
     claritySaved: "Shift:",
@@ -212,9 +216,9 @@ const UI = {
     sub: "Google Maps dla trudnej wiedzy",
     navRead: "Czytnik", navGraph: "Graf Wiedzy", navCompare: "Porównaj", navProgress: "Postęp",
     recent: "OSTATNIE",
-    paste: "+ Wklej lub dodaj plik",
-    drawerKicker: "Analiza AI na żywo",
-    drawerTitle: "Wklej tekst lub załącz notatki",
+    paste: "+ Dodaj własny tekst",
+    drawerKicker: "Zacznij od swojego tekstu",
+    drawerTitle: "Wklej to, co chcesz zrozumieć",
     dropLabel: "Kliknij lub upuść plik (.txt, .md, .pdf)",
     dropSub: "Maks. 3 MB PDF / 300 KB tekst · przetwarzane lokalnie w przeglądarce",
     pdfReading: "Odczytuję PDF...",
@@ -224,7 +228,7 @@ const UI = {
     fileErrType: "Obsługiwane są tylko pliki .txt, .md oraz .pdf.",
     fileErrSize: "Plik przekracza limit (maks. 3 MB PDF, 300 KB tekst).",
     fileTrimmed: "Wyciągnięto pierwsze 5000 znaków (wybierz stronę wyżej lub przytnij tekst).",
-    placeholder: "Albo wklej trudny fragment podręcznika, artykułu lub odpowiedzi z ChatGPT...",
+    placeholder: "Wklej akapit, definicję albo kilka zdań, które są dla Ciebie niejasne. GapZoom pokaże pominięte kroki i brakującą podstawę.",
     fillSample: "Wstaw przykład kwantowy",
     sampleText: "Komputery kwantowe wykorzystują kubity w stanie superpozycji, co pozwala badać wiele możliwości naraz. Jednak pomiar kubitu natychmiast sprowadza go do jednego zera lub jedynki, dlatego algorytmy kwantowe używają interferencji, aby wzmocnić poprawną odpowiedź przed odczytem.",
     close: "Zamknij",
@@ -234,6 +238,10 @@ const UI = {
     viewOrig: "Oryginał", viewZoom: "GapZoom", resetMap: "Reset",
     remapBtn: "↻ Wygeneruj po polsku",
     firstHint: "Wskazówka: Kliknij podkreślone słowo, żeby zobaczyć prostą definicję, albo kliknij kolorowy pasek między zdaniami, żeby odkryć ukryty krok.",
+    introKicker: "Mapa trudnej wiedzy", introTitle: "Zacznij od tekstu, którego nie rozumiesz.",
+    introDesc: "Wklej akapit z podręcznika, notatki albo fragment PDF. GapZoom pokaże pominięte kroki, wskaże brakującą podstawę i sprawdzi, czy potrafisz użyć tej wiedzy w nowej sytuacji.",
+    introPaste: "Wklej własny tekst", introExample: "Użyj przykładu poniżej", introInputHint: "Akapit, definicja albo kilka niejasnych zdań — do 5000 znaków.",
+    introStep1: "Rozwiń brakujący krok", introStep2: "Znajdź podstawę", introStep3: "Zastosuj w nowej sytuacji", introDismiss: "Ukryj wprowadzenie",
     beforeClarity: "Przed zoomem — na ile to rozumiesz?",
     afterClarity: "A teraz — na ile jest jasne?",
     claritySaved: "Zmiana:",
@@ -298,15 +306,15 @@ const UI = {
   es: {
     sub: "Google Maps para textos densos",
     navRead: "Leer y Zoom", navGraph: "Grafo", navCompare: "Comparar", navProgress: "Progreso",
-    recent: "RECIENTES", paste: "+ Pegar o subir archivo",
-    drawerKicker: "Análisis IA en vivo", drawerTitle: "Pega texto o adjunta apuntes",
+    recent: "RECIENTES", paste: "+ Añade tu texto",
+    drawerKicker: "Empieza con tu texto", drawerTitle: "Pega lo que quieres entender",
     dropLabel: "Pulsa o suelta (.txt, .md, .pdf)", dropSub: "Máx. 3 MB PDF / 300 KB texto · local",
     pdfReading: "Leyendo PDF...",
     pdfReadOk: (pages, name, chars) => `✓ Leídas ${pages} pág. de ${name} (${chars} caracteres listos)`,
     pdfScanned: "PDF escaneado sin texto. Pega el texto.",
     pdfPickLabel: "PÁGINA PDF:", pdfAllBtn: "Inicio",
     fileErrType: "Solo .txt, .md y .pdf.", fileErrSize: "Archivo demasiado grande.",
-    fileTrimmed: "Primeros 5000 caracteres.", placeholder: "Pega un párrafo difícil...",
+    fileTrimmed: "Primeros 5000 caracteres.", placeholder: "Pega un párrafo, una definición o varias frases que te resulten confusas. GapZoom mostrará los pasos omitidos y la base que falta.",
     fillSample: "Probar ejemplo cuántico",
     sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Cerrar", scanBtn: "Mapear pasos →", scanning: "Analizando...",
@@ -315,6 +323,10 @@ const UI = {
     viewOrig: "Original", viewZoom: "GapZoom", resetMap: "Reiniciar",
     remapBtn: "↻ Regenerar en ES",
     firstHint: "Consejo: Pulsa una palabra subrayada para ver su significado, o pulsa la barra de color entre frases para ver el paso oculto.",
+    introKicker: "Mapa para textos densos", introTitle: "Empieza con un texto que te resulte confuso.",
+    introDesc: "Pega un párrafo del libro, tus apuntes o un fragmento de PDF. GapZoom mostrará los pasos omitidos, identificará la base que falta y comprobará si puedes usar la idea en otro contexto.",
+    introPaste: "Pega tu propio texto", introExample: "Usa el ejemplo de abajo", introInputHint: "Un párrafo, una definición o varias frases confusas — hasta 5000 caracteres.",
+    introStep1: "Abre el paso omitido", introStep2: "Encuentra la base", introStep3: "Aplícalo en un contexto nuevo", introDismiss: "Ocultar introducción",
     beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", claritySaved: "Mejora:",
     followupTitle: "¿Aún dudas? Pregunta:", followupPh: "ej. ¿Por qué no se equilibra solo?",
     followupBtn: "Preguntar", followupLoading: "Pensando...",
@@ -364,15 +376,15 @@ const UI = {
   de: {
     sub: "Google Maps für komplexe Texte",
     navRead: "Lesen & Zoom", navGraph: "Wissensgraph", navCompare: "Vergleichen", navProgress: "Fortschritt",
-    recent: "ZULETZT", paste: "+ Text oder Datei",
-    drawerKicker: "Live KI-Analyse", drawerTitle: "Text einfügen oder Datei anhängen",
+    recent: "ZULETZT", paste: "+ Eigenen Text hinzufügen",
+    drawerKicker: "Beginne mit deinem Text", drawerTitle: "Füge ein, was du verstehen möchtest",
     dropLabel: "Datei wählen (.txt, .md, .pdf)", dropSub: "Max. 3 MB PDF / 300 KB Text · lokal",
     pdfReading: "Lese PDF...",
     pdfReadOk: (pages, name, chars) => `✓ ${pages} Seite(n) aus ${name} gelesen (${chars} Zeichen bereit)`,
     pdfScanned: "Scan-PDF ohne Text. Bitte Text einfügen.",
     pdfPickLabel: "PDF-SEITE:", pdfAllBtn: "Anfang",
     fileErrType: "Nur .txt, .md, .pdf.", fileErrSize: "Datei zu groß.",
-    fileTrimmed: "Erste 5000 Zeichen.", placeholder: "Absatz einfügen...",
+    fileTrimmed: "Erste 5000 Zeichen.", placeholder: "Füge einen Absatz, eine Definition oder einige unklare Sätze ein. GapZoom zeigt die ausgelassenen Schritte und die fehlende Grundlage.",
     fillSample: "Quanten-Beispiel",
     sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Schließen", scanBtn: "Schritte finden →", scanning: "Analysiere...",
@@ -381,6 +393,10 @@ const UI = {
     viewOrig: "Original", viewZoom: "GapZoom", resetMap: "Reset",
     remapBtn: "↻ Auf DE neu erstellen",
     firstHint: "Tipp: Klicke auf ein unterstrichenes Wort für eine Erklärung oder auf den farbigen Balken zwischen Sätzen für den versteckten Schritt.",
+    introKicker: "Orientierung in dichtem Wissen", introTitle: "Beginne mit einem Text, der dir unklar ist.",
+    introDesc: "Füge einen Absatz aus dem Lehrbuch, deine Notizen oder einen PDF-Ausschnitt ein. GapZoom zeigt ausgelassene Schritte, findet die fehlende Grundlage und prüft, ob du das Wissen in einem neuen Kontext anwenden kannst.",
+    introPaste: "Eigenen Text einfügen", introExample: "Beispiel unten nutzen", introInputHint: "Ein Absatz, eine Definition oder einige unklare Sätze — bis zu 5000 Zeichen.",
+    introStep1: "Fehlenden Schritt öffnen", introStep2: "Grundlage finden", introStep3: "Neu anwenden", introDismiss: "Einführung ausblenden",
     beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", claritySaved: "Zuwachs:",
     followupTitle: "Noch unklar? Kurze Rückfrage:", followupPh: "z.B. Warum gleicht es sich nicht aus?",
     followupBtn: "Fragen", followupLoading: "Denke...",
@@ -1459,7 +1475,24 @@ function render() {
 
   let hintHtml = "";
   if (!profile.hintDismissed && viewMode === "zoom") {
-    hintHtml = `<div class="clarity-bar" style="border-style:dashed;"><span>${esc(t.firstHint)}</span><button id="dismiss-hint-btn" class="top-btn" style="padding:2px 8px;">×</button></div>`;
+    hintHtml = `<div class="onboarding-card">
+      <div class="onboarding-copy">
+        <span class="kicker teal">${esc(t.introKicker)}</span>
+        <strong>${esc(t.introTitle)}</strong>
+        <span>${esc(t.introDesc)}</span>
+        <div class="onboarding-actions">
+          <button type="button" id="intro-paste-btn" class="btn-burg">${esc(t.introPaste)} <span aria-hidden="true">→</span></button>
+          <button type="button" id="intro-example-btn" class="top-btn">${esc(t.introExample)}</button>
+        </div>
+        <span class="onboarding-input-hint">${esc(t.introInputHint)}</span>
+        <div class="onboarding-steps">
+          <span><b>1</b>${esc(t.introStep1)}</span><i>→</i>
+          <span><b>2</b>${esc(t.introStep2)}</span><i>→</i>
+          <span><b>3</b>${esc(t.introStep3)}</span>
+        </div>
+      </div>
+      <button id="dismiss-hint-btn" class="top-btn onboarding-dismiss" aria-label="${esc(t.introDismiss)}" title="${esc(t.introDismiss)}">×</button>
+    </div>`;
   }
 
   let clarityHtml = "";
@@ -1532,8 +1565,8 @@ function render() {
       </div>
     </div>
     <h1>${esc(cur.title)}</h1>
-    ${viewMode === "zoom" ? `<div class="stage">${stage.html}<div class="stage-caption">${esc(stage.cap)}</div></div>` : ""}
     ${hintHtml}
+    ${viewMode === "zoom" ? `<div class="stage">${stage.html}<div class="stage-caption">${esc(stage.cap)}</div></div>` : ""}
     ${clarityHtml}
     ${bodyHtml}
   `;
@@ -1579,6 +1612,20 @@ function render() {
 
   const dh = document.getElementById("dismiss-hint-btn");
   if (dh) dh.onclick = () => { dismissHint(); render(); };
+  const introPasteBtn = document.getElementById("intro-paste-btn");
+  if (introPasteBtn) introPasteBtn.onclick = () => {
+    drawer.classList.remove("hidden");
+    drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => customText.focus({ preventScroll: true }), 250);
+  };
+  const introExampleBtn = document.getElementById("intro-example-btn");
+  if (introExampleBtn) introExampleBtn.onclick = () => {
+    const target = document.querySelector("[data-open-gap='0']") || document.querySelector(".stage");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (typeof target.focus === "function") target.focus({ preventScroll: true });
+    }
+  };
 
   const cnBtn = document.getElementById("copy-notes-btn");
   if (cnBtn) cnBtn.onclick = async () => {
@@ -1712,6 +1759,7 @@ async function runAnalyze(text, reuseId) {
   const t = UI[lang] || UI.en; analyzeStatus.className = "msg"; analyzeStatus.textContent = "";
   if (text.length < 18) { analyzeStatus.textContent = t.errShort; return; }
   if (text.length > MAX_CHARS) { analyzeStatus.textContent = t.errLong; return; }
+  dismissHint();
   drawer.classList.remove("hidden"); analyzeBtn.disabled = true; analyzeBtn.textContent = t.scanning;
   let stepIdx = 0; renderScanStepper(stepIdx);
   const stepTimer = setInterval(() => { if (stepIdx < 2) { stepIdx++; renderScanStepper(stepIdx); } }, 850);
@@ -1801,7 +1849,11 @@ document.addEventListener("keydown", (e) => {
     if (bridgeMode) { bridgeMode = false; bridgeStartNode = null; bridgeLoading = false; updateGraphBanner(); }
   }
 });
-document.getElementById("paste-btn").onclick = () => drawer.classList.toggle("hidden");
+document.getElementById("paste-btn").onclick = () => {
+  const opening = drawer.classList.contains("hidden");
+  drawer.classList.toggle("hidden");
+  if (opening) setTimeout(() => customText.focus({ preventScroll: true }), 0);
+};
 document.getElementById("cancel-custom-btn").onclick = () => drawer.classList.add("hidden");
 document.getElementById("sample-fill-btn").onclick = () => { customText.value = (UI[lang] || UI.en).sampleText; loadedPdf = null; loadedPdfName = ""; renderPdfPicker(); fileChip.classList.add("hidden"); analyzeStatus.textContent = ""; updateCharCount(); };
 analyzeBtn.onclick = () => runAnalyze(customText.value.trim(), null);

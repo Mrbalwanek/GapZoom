@@ -282,7 +282,39 @@ h1 { font-family: var(--display); font-size: 2.05rem; font-weight: 600; letter-s
 .flow-card.done { background: var(--ok); border-color: var(--ok); color: #fff; }
 .flow-num { font-family: var(--mono); font-size: 0.65rem; opacity: 0.65; }
 .flow-sep { align-self: center; color: var(--teal); font-size: 0.95rem; font-weight: 700; }
-@media (max-width: 600px) { .flow-sep { display: none; } .flow-card { flex: 1 1 calc(50% - 6px); } }
+@media (max-width: 600px) {
+  .flow-sep { display: none; } .flow-card { flex: 1 1 calc(50% - 6px); }
+  .onboarding-card { padding: 12px 40px 12px 13px; }
+  .onboarding-actions { align-items: stretch; flex-direction: column; }
+  .onboarding-actions .btn-burg, .onboarding-actions .top-btn { width: 100%; text-align: center; justify-content: center; }
+  .onboarding-steps { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .onboarding-steps i { display: none; }
+}
+
+.onboarding-card {
+  position: relative; margin: 4px 0 16px; padding: 13px 42px 13px 15px;
+  border: 1px solid var(--teal); border-radius: 12px; background: var(--teal-soft);
+}
+.onboarding-copy { display: grid; gap: 3px; }
+.onboarding-copy > strong { color: var(--ink); font-size: 0.98rem; line-height: 1.3; }
+.onboarding-copy > span:not(.kicker) { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+.onboarding-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.onboarding-actions .btn-burg { padding: 9px 14px; font-size: 0.86rem; }
+.onboarding-actions .top-btn { padding: 8px 12px; font-size: 0.82rem; }
+.onboarding-copy > span.onboarding-input-hint {
+  font-family: var(--mono); font-size: 0.7rem; color: var(--muted); line-height: 1.4;
+}
+.onboarding-steps {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  margin-top: 6px; color: var(--teal); font-size: 0.78rem; font-weight: 600;
+}
+.onboarding-steps > span { display: inline-flex; align-items: center; gap: 5px; }
+.onboarding-steps b {
+  display: grid; place-items: center; width: 19px; height: 19px; flex: 0 0 19px;
+  border-radius: 50%; background: #175b61; color: #fff; font-family: var(--mono); font-size: 0.68rem;
+}
+.onboarding-steps i { color: var(--muted); font-style: normal; }
+.onboarding-dismiss { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; padding: 0; }
 
 .clarity-bar {
   display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;

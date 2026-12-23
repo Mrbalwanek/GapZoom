@@ -841,7 +841,8 @@ function renderInspector(node, nodes, edges) {
   const t = UI[lang] || UI.en;
   const panel = document.getElementById("graph-inspector");
   if (bridgeStartNode && bridgeLoading) {
-    panel.innerHTML = `<span class="kicker">${esc(t.gBridgeLoading)}</span><h3>${esc(bridgeStartNode.label)} → …</h3>`;
+    const targetLabel = node && node.id !== bridgeStartNode.id ? node.label : "";
+    panel.innerHTML = `<span class="kicker">${esc(t.gBridgeLoading)}</span><h3>${esc(bridgeStartNode.label)}${targetLabel ? ` ↔ ${esc(targetLabel)}` : ""}</h3>`;
     return;
   }
   if (bridgeStartNode) {
@@ -850,12 +851,13 @@ function renderInspector(node, nodes, edges) {
     return;
   }
   if (!node) {
+    const labelFor = id => nodes.find(n => n.id === id)?.label || id;
     const bridgeListHtml = profile.customBridges.length
-      ? `<details class="bridge-list"><summary>${esc(t.gBridgesList)} (${profile.customBridges.length})</summary><div class="bridge-list-items">${profile.customBridges.slice(0, 6).map(b => `<div class="bridge-item"><strong>${esc(b.principle)}</strong><span>${esc(b.explanation)}</span></div>`).join("")}</div></details>`
+      ? `<details class="bridge-list"><summary>${esc(t.gBridgesList)} (${profile.customBridges.length})</summary><div class="bridge-list-items">${profile.customBridges.slice(0, 6).map(b => `<div class="bridge-item"><strong class="bridge-route">${esc(labelFor(b.source))} ↔ ${esc(labelFor(b.target))}</strong><span class="bridge-principle">${esc(b.principle)}</span><span>${esc(b.explanation)}</span></div>`).join("")}</div></details>`
       : "";
     const demo = DEMO_BRIDGE_I18N[lang] || DEMO_BRIDGE_I18N.en;
     const demoHtml = `<div class="demo-bridge-box"><span class="kicker">↔ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span><div class="side-muted" style="margin:6px 0 0;font-size:0.8rem;">${esc(demo.example)}</div></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><ol><li>${esc(t.gHow1)}</li><li>${esc(t.gHow2)}</li><li>${esc(t.gHow3)}</li></ol></div>`;
-    panel.innerHTML = `<span class="kicker ink">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="prog-sub" style="margin-top:6px;">${nodes.length} nodes · ${edges.length} links</div>${demoHtml}${bridgeListHtml}`;
+    panel.innerHTML = `<span class="kicker ink">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="prog-sub" style="margin-top:6px;">${nodes.length} nodes · ${edges.length} links</div>${bridgeListHtml}${demoHtml}`;
     const bridgeDetails = panel.querySelector(".bridge-list");
     if (bridgeDetails) {
       bridgeDetails.querySelector("summary").onclick = (e) => {

@@ -154,7 +154,7 @@ const UI = {
     beforeClarity: "Before zooming — how clear is this?",
     afterClarity: "Now — how clear is it?",
     rate1: "1: Not at all clear", rate5: "5: Completely clear", startHere: "START HERE ↓", step3Note: "(outside the example)",
-    graphWhyTitle: "Why this graph?", graphWhyDesc: "Subjects look separate in textbooks, but they share hidden prerequisites. Click a node to see its learning path, or connect two nodes to find a hidden bridge.",
+    graphWhyTitle: "Why this graph?", graphWhyDesc: "Separate subjects, shared hidden prerequisites. Click a node to explore — or connect two to find a bridge.",
     claritySaved: "Shift:",
     followupTitle: "Still unclear? Ask one focused question:",
     followupPh: "e.g. Why doesn't the charge just stay balanced?",
@@ -182,14 +182,14 @@ const UI = {
     errLocal: "Live AI runs on Vercel. The 3 built-in examples work offline too.",
     gfAll: "All", gfTopics: "Topics", gfPrereqs: "Prerequisites", gfMastered: "Mastered", gfReview: "Needs review",
     gSearch: "Search nodes...",
-    lgDomain: "Domain", lgPrereq: "Prerequisite (bigger = more blocks)", lgOpen: "Topic", lgDone: "Mastered",
+    lgDomain: "Domain", lgPrereq: "Prerequisite", lgOpen: "Topic", lgDone: "Mastered",
     gEmptyTitle: "Click any node on the graph",
     gEmptyDesc: "Click a node to see its learning path.",
     gConnected: "Connected nodes", gOpenMap: "Open in Read & Zoom →",
     gBridgeBtn: "↔ Connect 2 Nodes", gBridgeStep1: "Step 1 of 2: Click ANY first topic or prerequisite node on the graph.",
     gBridgeStep2: (lbl) => `Step 2 of 2: Now click a second node to connect with "${lbl}".`,
     gDemoTitle: "Example bridge (demo)", gHowTitle: "Make your own bridge",
-    gHow1: "Click 'Connect 2 Nodes' in the toolbar above.", gHow2: "Click the first node on the graph.", gHow3: "Click a second node — AI finds the shared principle.",
+    gHow1: "Click 'Connect 2 Nodes' in the toolbar above.", gHow2: "Then click two nodes — AI finds the shared principle.", gHow3: "Click a second node — AI finds the shared principle.",
     lgBridge: "Bridge",
     gKeyboardHelp: "Interactive knowledge graph. Focus the graph, use arrow keys to move between nodes, and press Enter to select.",
     gBridgeStart: "Find Hidden Connection with another node...",
@@ -247,7 +247,7 @@ const UI = {
     beforeClarity: "Przed zoomem — na ile to rozumiesz?",
     afterClarity: "A teraz — na ile jest jasne?",
     rate1: "1: Wcale niejasne", rate5: "5: Całkowicie jasne", startHere: "ZACZNIJ TUTAJ ↓", step3Note: "(poza przykładem)",
-    graphWhyTitle: "Po co jest ten graf?", graphWhyDesc: "W podręcznikach przedmioty wyglądają osobno, ale mają wspólne ukryte podstawy. Kliknij węzeł, aby zobaczyć ścieżkę nauki, albo połącz dwa węzły i znajdź ukryty most.",
+    graphWhyTitle: "Po co jest ten graf?", graphWhyDesc: "Osobne przedmioty, wspólne ukryte podstawy. Kliknij węzeł albo połącz dwa, aby znaleźć most.",
     claritySaved: "Zmiana:",
     followupTitle: "Nadal czegoś nie łapiesz? Zadaj krótkie pytanie:",
     followupPh: "np. Czemu ten ładunek sam się nie wyrównuje?",
@@ -275,14 +275,14 @@ const UI = {
     errLocal: "Live AI działa po wdrożeniu na Vercel. 3 przykłady działają też lokalnie.",
     gfAll: "Wszystkie", gfTopics: "Tematy", gfPrereqs: "Podstawy", gfMastered: "Opanowane", gfReview: "Do powtórki",
     gSearch: "Szukaj węzłów...",
-    lgDomain: "Dziedzina", lgPrereq: "Podstawa (większy = więcej luk)", lgOpen: "Temat", lgDone: "Opanowane",
+    lgDomain: "Dziedzina", lgPrereq: "Podstawa", lgOpen: "Temat", lgDone: "Opanowane",
     gEmptyTitle: "Kliknij dowolny węzeł na grafie",
     gEmptyDesc: "Kliknij węzeł, aby zobaczyć ścieżkę nauki.",
     gConnected: "Powiązane węzły", gOpenMap: "Otwórz w Czytniku →",
     gBridgeBtn: "↔ Połącz 2 węzły", gBridgeStep1: "Krok 1 z 2: Kliknij PIERWSZY temat lub podstawę na grafie.",
     gBridgeStep2: (lbl) => `Krok 2 z 2: Teraz kliknij DRUGI węzeł, aby połączyć go z „${lbl}”.`,
     gDemoTitle: "Przykładowy most (demo)", gHowTitle: "Zrób własny most",
-    gHow1: "Kliknij 'Połącz 2 węzły' na pasku wyżej.", gHow2: "Kliknij pierwszy węzeł na grafie.", gHow3: "Kliknij drugi węzeł — AI znajdzie wspólną zasadę.",
+    gHow1: "Kliknij 'Połącz 2 węzły' na pasku wyżej.", gHow2: "Potem kliknij dwa węzły — AI znajdzie wspólną zasadę.", gHow3: "Kliknij drugi węzeł — AI znajdzie wspólną zasadę.",
     lgBridge: "Most",
     gKeyboardHelp: "Interaktywny graf wiedzy. Użyj strzałek, aby przechodzić między węzłami, i Enter, aby wybrać węzeł.",
     gBridgeStart: "Znajdź ukryte połączenie z innym węzłem...",
@@ -331,7 +331,7 @@ const UI = {
     introDesc: "Pega un párrafo del libro, tus apuntes o un fragmento de PDF. GapZoom mostrará los pasos omitidos, identificará la base que falta y comprobará si puedes usar la idea en otro contexto.",
     introPaste: "Pega tu propio texto", introExample: "Usa el ejemplo de abajo", introInputHint: "Un párrafo, una definición o varias frases confusas — hasta 5000 caracteres.",
     introStep1: "Abre el paso omitido", introStep2: "Encuentra la base", introStep3: "Aplícalo en un contexto nuevo",
-    beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", rate1: "1: Nada claro", rate5: "5: Totalmente claro", startHere: "EMPIEZA AQUÍ ↓", step3Note: "(fuera del ejemplo)", graphWhyTitle: "¿Para qué es este grafo?", graphWhyDesc: "En los libros las materias parecen separadas, pero comparten bases ocultas. Pulsa un nodo para ver la ruta de aprendizaje o conecta dos nodos para hallar un puente oculto.", claritySaved: "Mejora:",
+    beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", rate1: "1: Nada claro", rate5: "5: Totalmente claro", startHere: "EMPIEZA AQUÍ ↓", step3Note: "(fuera del ejemplo)", graphWhyTitle: "¿Para qué es este grafo?", graphWhyDesc: "Materias separadas, bases ocultas compartidas. Pulsa un nodo o conecta dos para hallar un puente.", claritySaved: "Mejora:",
     followupTitle: "¿Aún dudas? Pregunta:", followupPh: "ej. ¿Por qué no se equilibra solo?",
     followupBtn: "Preguntar", followupLoading: "Pensando...",
     gapBtn: "Abrir paso omitido", openTag: "ABRIR",
@@ -356,7 +356,7 @@ const UI = {
     gBridgeBtn: "↔ Conectar 2 nodos", gBridgeStep1: "Paso 1 de 2: Pulsa el primer tema o base en el grafo.",
     gBridgeStep2: (lbl) => `Paso 2 de 2: Pulsa un segundo nodo para conectarlo con "${lbl}".`,
     gDemoTitle: "Puente de ejemplo", gHowTitle: "Crea tu puente",
-    gHow1: "Pulsa 'Conectar 2 nodos' arriba.", gHow2: "Pulsa el primer nodo.", gHow3: "Pulsa un segundo nodo — la IA busca el principio.",
+    gHow1: "Pulsa 'Conectar 2 nodos' arriba.", gHow2: "Luego pulsa dos nodos: la IA busca el principio común.", gHow3: "Pulsa un segundo nodo — la IA busca el principio.",
     lgBridge: "Puente",
     gKeyboardHelp: "Grafo interactivo. Usa las flechas para moverte entre nodos y Enter para seleccionar.",
     gBridgeStart: "Buscar conexión oculta con otro nodo...", gBridgeCancel: "Cancelar conexión",
@@ -401,7 +401,7 @@ const UI = {
     introDesc: "Füge einen Absatz aus dem Lehrbuch, deine Notizen oder einen PDF-Ausschnitt ein. GapZoom zeigt ausgelassene Schritte, findet die fehlende Grundlage und prüft, ob du das Wissen in einem neuen Kontext anwenden kannst.",
     introPaste: "Eigenen Text einfügen", introExample: "Beispiel unten nutzen", introInputHint: "Ein Absatz, eine Definition oder einige unklare Sätze — bis zu 5000 Zeichen.",
     introStep1: "Fehlenden Schritt öffnen", introStep2: "Grundlage finden", introStep3: "Neu anwenden",
-    beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", rate1: "1: Gar nicht klar", rate5: "5: Völlig klar", startHere: "HIER STARTEN ↓", step3Note: "(außerhalb des Beispiels)", graphWhyTitle: "Wozu dieser Graph?", graphWhyDesc: "In Lehrbüchern wirken Fächer getrennt, teilen aber verborgene Grundlagen. Klicke einen Knoten für den Lernpfad oder verbinde zwei Knoten zu einer Brücke.", claritySaved: "Zuwachs:",
+    beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", rate1: "1: Gar nicht klar", rate5: "5: Völlig klar", startHere: "HIER STARTEN ↓", step3Note: "(außerhalb des Beispiels)", graphWhyTitle: "Wozu dieser Graph?", graphWhyDesc: "Getrennte Fächer, gemeinsame Grundlagen. Klicke einen Knoten oder verbinde zwei zu einer Brücke.", claritySaved: "Zuwachs:",
     followupTitle: "Noch unklar? Kurze Rückfrage:", followupPh: "z.B. Warum gleicht es sich nicht aus?",
     followupBtn: "Fragen", followupLoading: "Denke...",
     gapBtn: "Schritt öffnen", openTag: "ÖFFNEN",
@@ -426,7 +426,7 @@ const UI = {
     gBridgeBtn: "↔ 2 Knoten verbinden", gBridgeStep1: "Schritt 1 von 2: Klicke auf den ersten Knoten im Graphen.",
     gBridgeStep2: (lbl) => `Schritt 2 von 2: Klicke auf einen zweiten Knoten für "${lbl}".`,
     gDemoTitle: "Beispielbrücke", gHowTitle: "Eigene Brücke bauen",
-    gHow1: "Klicke oben auf '2 Knoten verbinden'.", gHow2: "Klicke den ersten Knoten an.", gHow3: "Klicke einen zweiten Knoten — KI findet das Prinzip.",
+    gHow1: "Klicke oben auf '2 Knoten verbinden'.", gHow2: "Dann klicke zwei Knoten an — KI findet das gemeinsame Prinzip.", gHow3: "Klicke einen zweiten Knoten — KI findet das Prinzip.",
     lgBridge: "Brücke",
     gKeyboardHelp: "Interaktiver Wissensgraph. Nutze die Pfeiltasten zum Wechseln zwischen Knoten und Enter zur Auswahl.",
     gBridgeStart: "Verbindung zu anderem Knoten finden...", gBridgeCancel: "Abbrechen",
@@ -908,7 +908,6 @@ function renderInspector(node, nodes, edges) {
         <button type="button" class="bridge-delete" data-delete-bridge="${index}" aria-label="${esc(t.gBridgeDelete)}" title="${esc(t.gBridgeDelete)}">×</button>
         <strong class="bridge-route">${esc(labelFor(b.source))} ↔ ${esc(labelFor(b.target))}</strong>
         <span class="bridge-principle">${esc(b.principle)}</span>
-        <span>${esc(b.explanation)}</span>
       </div>`;
     }).join("");
     const bridgePaginationHtml = pageCount > 1 ? `<div class="bridge-pagination">
@@ -920,7 +919,7 @@ function renderInspector(node, nodes, edges) {
       ? `<details class="bridge-list"${bridgeListOpen ? " open" : ""}><summary>${esc(t.gBridgesList)} (${totalBridges})</summary>${bridgePaginationHtml}<div class="bridge-list-items">${bridgeCards}</div></details>`
       : "";
     const demo = DEMO_BRIDGE_I18N[lang] || DEMO_BRIDGE_I18N.en;
-    const demoHtml = `<div class="demo-bridge-box"><span class="kicker">↔ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span><div class="side-muted" style="margin:6px 0 0;font-size:0.8rem;">${esc(demo.example)}</div></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><p style="margin:6px 0 0;">${esc(t.gHow1)} ${esc(t.gHow2)} ${esc(t.gHow3)}</p></div>`;
+    const demoHtml = `<div class="demo-bridge-box"><span class="kicker">↔ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><p style="margin:6px 0 0;">${esc(t.gHow1)} ${esc(t.gHow2)}</p></div>`;
     panel.innerHTML = `<h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p>${bridgeListHtml}${demoHtml}`;
     const bridgeDetails = panel.querySelector(".bridge-list");
     if (bridgeDetails) {

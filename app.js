@@ -21,7 +21,7 @@ const BADGE_DEFS = [
   { id: "clean_sweep", icon: "★", en: ["Clean Sweep", "Master a map with zero misses"], pl: ["Bez Pomyłki", "Opanuj mapę bez błędu"], es: ["Sin Fallos", "Domina un mapa perfecto"], de: ["Fehlerfrei", "Karte ohne Fehler gemeistert"] },
   { id: "pdf_diver", icon: "▤", en: ["PDF Diver", "Analyze text from a PDF"], pl: ["Czytacz PDF", "Zanalizuj tekst z PDF"], es: ["Lector PDF", "Analiza un PDF"], de: ["PDF-Taucher", "PDF analysiert"] },
   { id: "polyglot", icon: "◎", en: ["Polyglot", "Use GapZoom in 2+ languages"], pl: ["Poliglota", "Użyj 2+ języków"], es: ["Políglota", "Usa 2+ idiomas"], de: ["Polyglott", "2+ Sprachen genutzt"] },
-  { id: "bridge_builder", icon: "↔", en: ["Bridge Builder", "Link 2 concepts on the graph"], pl: ["Budowniczy Mostów", "Połącz 2 węzły na grafie"], es: ["Creador de Puentes", "Conecta 2 nodos"], de: ["Brückenbauer", "2 Knoten verbunden"] }
+  { id: "bridge_builder", icon: "⟁", en: ["Bridge Builder", "Link 2 concepts on the graph"], pl: ["Budowniczy Mostów", "Połącz 2 węzły na grafie"], es: ["Creador de Puentes", "Conecta 2 nodos"], de: ["Brückenbauer", "2 Knoten verbunden"] }
 ];
 
 const DOMAIN_META = {
@@ -50,7 +50,6 @@ function resolveDomainKey(raw) {
   return "Other";
 }
 
-// Automatically translate subject prefixes like "History:" -> "Historia:" for active language
 const PREFIX_MAP = [
   { match: /^history\s*([:·])/i, en: "History$1", pl: "Historia$1", es: "Historia$1", de: "Geschichte$1" },
   { match: /^physics\s*([:·])/i, en: "Physics$1", pl: "Fizyka$1", es: "Física$1", de: "Physik$1" },
@@ -74,60 +73,13 @@ function localizeRootCause(text) {
   return out;
 }
 
-const HELP_I18N = {
-  en: {
-    title: "How GapZoom Works",
-    steps: [
-      ["Read & Zoom", "Pick a sample or paste/upload any dense text or PDF. Click underlined terms for plain definitions, or click colored gap bars between sentences to unfold skipped steps."],
-      ["Check & Transfer", "Test your grasp with a consequence question, inspect the missing prerequisite on the right, and prove you can apply the rule in a brand-new context."],
-      ["Knowledge Graph", "See how your subjects connect through shared prerequisites. Click 'Connect 2 Nodes' in the toolbar to link any two topics with AI."],
-      ["Compare & Notes", "Upload a textbook/PDF next to your own notes to spot blind spots, and copy or save your completed study sheet as PDF."]
-    ]
-  },
-  pl: {
-    title: "Jak działa GapZoom",
-    steps: [
-      ["Czytaj i rozkładaj luki", "Wybierz przykład albo wklej własny tekst / plik PDF. Klikaj podkreślone pojęcia, żeby zobaczyć definicję, albo kolorowe paski między zdaniami, żeby odkryć ukryte kroki."],
-      ["Sprawdź i zastosuj", "Rozwiąż pytanie o konsekwencje, zobacz brakującą podstawę z wcześniejszego przedmiotu po prawej i sprawdź, czy umiesz użyć tej zasady w nowej sytuacji."],
-      ["Graf Wiedzy", "Zobacz, jak różne przedmioty łączą się wspólnymi podstawami. Kliknij 'Połącz 2 węzły' na pasku grafu, żeby AI znalazło ukryty związek między dwoma tematami."],
-      ["Porównaj i pobierz notatkę", "Zestaw swój plik źródłowy z własnymi notatkami w zakładce Porównaj, a po skończonej mapie skopiuj gotową notatkę lub zapisz ją jako PDF."]
-    ]
-  },
-  es: {
-    title: "Cómo funciona GapZoom",
-    steps: [
-      ["Leer y ampliar", "Elige un ejemplo o sube cualquier texto/PDF. Pulsa términos subrayados o barras de color para abrir pasos ocultos."],
-      ["Comprobar y transferir", "Responde la pregunta de consecuencias y aplica la regla en un contexto nuevo."],
-      ["Grafo de Conocimiento", "Descubre qué bases comparten distintas materias. Usa 'Conectar 2 nodos' para unir cualquier par de temas."],
-      ["Comparar y guardar", "Compara una fuente con tus apuntes y guarda tu hoja de estudio en PDF."]
-    ]
-  },
-  de: {
-    title: "Wie GapZoom funktioniert",
-    steps: [
-      ["Lesen & Zoomen", "Wähle ein Beispiel oder lade Text/PDF hoch. Klicke auf unterstrichene Wörter oder Balken zwischen Sätzen."],
-      ["Prüfen & Übertragen", "Löse die Konsequenzfrage und wende dieselbe Regel in einem neuen Kontext an."],
-      ["Wissensgraph", "Sieh gemeinsame Grundlagen über Fächer hinweg. Nutze '2 Knoten verbinden' für neue KI-Brücken."],
-      ["Vergleichen & PDF", "Vergleiche Quelle und Notizen und speichere deine Lernnotiz als PDF."]
-    ]
-  }
-};
-
-const DEMO_BRIDGE_I18N = {
-  en: { principle: "Shared feedback loop", explanation: "Both neurons and markets stabilize through feedback: push too far and the system pushes back.", example: "Same loop appears in thermostats and ecosystems." },
-  pl: { principle: "Wspólna pętla sprzężenia", explanation: "Neurony i rynki stabilizują się przez sprzężenie zwrotne: gdy przesadzisz, system cofa.", example: "Ta sama pętla działa w termostacie i ekosystemie." },
-  es: { principle: "Bucle de retroalimentación", explanation: "Neuronas y mercados se estabilizan con retroalimentación: si empujas demasiado, el sistema responde.", example: "El mismo bucle aparece en termostatos y ecosistemas." },
-  de: { principle: "Gemeinsame Rückkopplung", explanation: "Neuronen und Märkte stabilisieren sich durch Rückkopplung: Zu viel Druck löst Gegenreaktion aus.", example: "Dieselbe Schleife steckt in Thermostaten und Ökosystemen." }
-};
-
 const UI = {
   en: {
     sub: "Google Maps for dense knowledge",
     navRead: "Read & Zoom", navGraph: "Knowledge Graph", navCompare: "Compare", navProgress: "Progress",
     recent: "RECENT",
-    paste: "+ Add your text",
-    drawerKicker: "Start with your text",
-    drawerTitle: "Paste what you want to understand",
+    paste: "+ Paste or upload",
+    drawerTitle: "Paste text or attach notes",
     dropLabel: "Click or drop a file here (.txt, .md, .pdf)",
     dropSub: "Max 3 MB PDF / 300 KB text · processed locally in your browser",
     pdfReading: "Reading PDF...",
@@ -137,33 +89,34 @@ const UI = {
     fileErrType: "Only .txt, .md, and .pdf files are supported.",
     fileErrSize: "File exceeds limit (max 3 MB PDF, 300 KB text).",
     fileTrimmed: "Extracted first 5000 characters (pick a page above or edit below).",
-    placeholder: "Paste a paragraph, definition, or a few sentences you find confusing. GapZoom will reveal the skipped steps and the missing prerequisite.",
+    placeholder: "Or paste a dense textbook paragraph, docs, or AI explanation (any language)...",
     fillSample: "Try Quantum example",
     sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Close",
     scanBtn: "Map hidden steps →", scanning: "Mapping gaps...",
     scanSteps: ["Splitting sentences", "Finding reasoning gaps", "Diagram & transfer check"],
-    kickerSample: "Interactive example", kickerAI: "Live AI map",
+    labelSample: "Interactive example", labelAI: "AI-generated map",
     viewOrig: "Original", viewZoom: "GapZoom", resetMap: "Reset",
     remapBtn: "↻ Regenerate in EN",
-    firstHint: "Tip: Click any underlined word for a quick definition, or click the colored bar between sentences to see the hidden step.",
-    introKicker: "Google Maps for dense knowledge", introTitle: "Start with a text you find confusing.",
-    introDesc: "Paste a textbook paragraph, your notes, or a PDF fragment. GapZoom will reveal the skipped steps, identify the missing prerequisite, and check whether you can use the idea in a new context.",
-    introPaste: "Paste your own text", introExample: "Use the example below", introInputHint: "A paragraph, a definition, or a few confusing sentences — up to 5,000 characters.",
-    introStep1: "Reveal the missing step", introStep2: "Find the prerequisite", introStep3: "Apply it in a new context",
-    beforeClarity: "Before zooming — how clear is this?",
+    guideTitle: "How GapZoom works:",
+    guideStep1: "Read the sentences",
+    guideStep2: "Open a gap between them to reveal the skipped step",
+    guideStep3: "Test your intuition to unlock the full mechanism",
+    dismiss: "Dismiss",
+    beforeClarity: "Before zooming — how clear is this passage?",
     afterClarity: "Now — how clear is it?",
+    rate1: "1: Totally lost", rate5: "5: Crystal clear",
     claritySaved: "Shift:",
     followupTitle: "Still unclear? Ask one focused question:",
     followupPh: "e.g. Why doesn't the charge just stay balanced?",
     followupBtn: "Ask", followupLoading: "Thinking...",
     gapBtn: "Unfold skipped step", openTag: "OPEN",
-    l1: "Level 1 · Hidden bridge",
+    l1: "Missing bridge",
     simplifyBtn: "Still confused? Explain like I'm 10",
     simplifyLoading: "Simplifying...", simplifyTag: "10-year-old version",
     check: "Apply it:",
     wrong: "Marked for review — reread the step above and try again (+10 XP recovery).",
-    l2: "Level 2 · Full mechanism",
+    l2: "Full mechanism",
     radar: "Root blocker",
     waitTitle: "Click a gap bar",
     waitDesc: "Unfold a gap in the text to see which missing prerequisite actually blocked you.",
@@ -173,40 +126,40 @@ const UI = {
     trTag: "Transfer Check", trLock: "Unlocks once you pass an intuition check.",
     trTitle: "New context, same rule",
     trOk: "Mastered! Transfer verified —", trBad: "Needs review —",
-    copyNotesBtn: "Copy study notes", copyNotesOk: "Study notes copied ✓", printNotesBtn: "Save / Print PDF",
+    copyNotesBtn: "Copy study notes", copyNotesOk: "Study notes copied ✓",
+    printPdfBtn: "Save / Print PDF",
     statusMastered: "Mastered", statusReview: "Needs review",
     errShort: "Paste at least 18 characters (a full claim or sentence).",
     errLong: "Please trim your text to max 5000 characters before mapping.",
     errLocal: "Live AI runs on Vercel. The 3 built-in examples work offline too.",
     gfAll: "All", gfTopics: "Topics", gfPrereqs: "Prerequisites", gfMastered: "Mastered", gfReview: "Needs review",
     gSearch: "Search nodes...",
+    gBridgeBtn: "⟁ Connect 2 Nodes",
+    graphWhyTitle: "Why this graph exists:",
+    graphWhyDesc: "Textbooks isolate each subject into silos. This graph shows how physics, biology, economics, and AI actually connect through the exact same underlying laws.",
     lgDomain: "Domain", lgPrereq: "Prerequisite (bigger = more blocks)", lgOpen: "Topic", lgDone: "Mastered",
     gEmptyTitle: "Click any node on the graph",
-    gEmptyDesc: "Click a topic to highlight its 1→2→3 path, or use 'Connect 2 Nodes' above to discover how two subjects relate.",
+    gEmptyDesc: "Select a topic to highlight its 1→2→3 learning path. Use 'Connect 2 Nodes' to find hidden bridges with Gemini.",
     gConnected: "Connected nodes", gOpenMap: "Open in Read & Zoom →",
-    gBridgeBtn: "↔ Connect 2 Nodes", gBridgeStep1: "Step 1 of 2: Click ANY first topic or prerequisite node on the graph.",
-    gBridgeStep2: (lbl) => `Step 2 of 2: Now click a second node to connect with "${lbl}".`,
-    gDemoTitle: "Example bridge (demo)", gHowTitle: "Make your own bridge",
-    gHow1: "Click 'Connect 2 Nodes' in the toolbar above.", gHow2: "Click the first node on the graph.", gHow3: "Click a second node — AI finds the shared principle.",
-    lgBridge: "Bridge",
-    gKeyboardHelp: "Interactive knowledge graph. Focus the graph, use arrow keys to move between nodes, and press Enter to select.",
     gBridgeStart: "Find Hidden Connection with another node...",
     gBridgeCancel: "Cancel connection mode",
     gBridgePrompt: "Now click ANY second node on the graph to find the hidden principle linking them!",
     gBridgeLoading: "Finding hidden principle...",
     gBridgesList: "Discovered bridges",
-    gBridgePrev: "Previous page", gBridgeNext: "Next page",
-    gBridgeDelete: "Delete connection", gBridgeDeleteConfirm: "Delete this saved connection?",
-    gBridgeRange: (start, end, total) => `${start}–${end} of ${total}`,
-    gBridgePage: (page, pages) => `Page ${page} of ${pages}`,
-    dReviewBtn: (n) => `Review weak spots (${n}) →`,
     dKicker: "Study Profile · Saved Locally",
-    dStreak: "Day Streak", dAcc: "1st-Try Acc", dGain: "Clarity Gain", dDone: "Mastered",
-    dBadges: "Milestones", dBlockers: "Detected Prerequisite Gaps", dHistory: "Saved AI Maps",
+    dStreak: "Day streak", dAcc: "1st-try accuracy", dGain: "Clarity gain", dDone: "Maps mastered",
+    dBadges: "Milestones", dBlockers: "Detected prerequisite gaps", dHistory: "Saved AI maps",
     dEmptyBlockers: "Open gaps to start tracking prerequisite patterns.",
     dEmptyHist: "Analyze a custom text or PDF to save it here.",
-    dExport: "Export .json", dImport: "Import .json", dCopyEval: "Copy Test Summary", dReset: "Reset",
+    dExport: "Export JSON", dImport: "Import JSON", dCopyEval: "Copy test summary", dReset: "Reset",
     dResetConfirm: "Reset all local XP, badges, bridges, progress, streak, and history?",
+    helpTitle: "How to use GapZoom",
+    helpSteps: [
+      "Read & Zoom: Click between sentences to unfold skipped reasoning steps and test your intuition.",
+      "Transfer Check: Prove true understanding by applying the rule to a brand-new scenario.",
+      "Knowledge Graph: Trace prerequisites across subjects and bridge any two topics with AI.",
+      "Compare: Paste your study notes next to textbook source material to instantly catch blind spots."
+    ],
     toastTerm: "Term decoded", toastGap: "Gap unfolded", toastInt: "First-try intuition!",
     toastRec: "Recovery unlock", toastSimple: "Simplified analogy", toastBrief: "Prerequisite brief",
     toastTr: "Transfer verified", toastCompare: "Comparison complete", toastBridge: "New bridge mapped!",
@@ -216,9 +169,8 @@ const UI = {
     sub: "Google Maps dla trudnej wiedzy",
     navRead: "Czytnik", navGraph: "Graf Wiedzy", navCompare: "Porównaj", navProgress: "Postęp",
     recent: "OSTATNIE",
-    paste: "+ Dodaj własny tekst",
-    drawerKicker: "Zacznij od swojego tekstu",
-    drawerTitle: "Wklej to, co chcesz zrozumieć",
+    paste: "+ Wklej lub dodaj plik",
+    drawerTitle: "Wklej tekst lub załącz notatki",
     dropLabel: "Kliknij lub upuść plik (.txt, .md, .pdf)",
     dropSub: "Maks. 3 MB PDF / 300 KB tekst · przetwarzane lokalnie w przeglądarce",
     pdfReading: "Odczytuję PDF...",
@@ -228,33 +180,34 @@ const UI = {
     fileErrType: "Obsługiwane są tylko pliki .txt, .md oraz .pdf.",
     fileErrSize: "Plik przekracza limit (maks. 3 MB PDF, 300 KB tekst).",
     fileTrimmed: "Wyciągnięto pierwsze 5000 znaków (wybierz stronę wyżej lub przytnij tekst).",
-    placeholder: "Wklej akapit, definicję albo kilka zdań, które są dla Ciebie niejasne. GapZoom pokaże pominięte kroki i brakującą podstawę.",
+    placeholder: "Albo wklej trudny fragment podręcznika, artykułu lub odpowiedzi z ChatGPT...",
     fillSample: "Wstaw przykład kwantowy",
     sampleText: "Komputery kwantowe wykorzystują kubity w stanie superpozycji, co pozwala badać wiele możliwości naraz. Jednak pomiar kubitu natychmiast sprowadza go do jednego zera lub jedynki, dlatego algorytmy kwantowe używają interferencji, aby wzmocnić poprawną odpowiedź przed odczytem.",
     close: "Zamknij",
     scanBtn: "Znajdź ukryte kroki →", scanning: "Analizuję tekst...",
     scanSteps: ["Dzielenie zdań", "Szukanie luk logicznych", "Diagram i nowa sytuacja"],
-    kickerSample: "Interaktywny przykład", kickerAI: "Mapa AI na żywo",
+    labelSample: "Przykład interaktywny", labelAI: "Mapa wygenerowana przez AI",
     viewOrig: "Oryginał", viewZoom: "GapZoom", resetMap: "Reset",
     remapBtn: "↻ Wygeneruj po polsku",
-    firstHint: "Wskazówka: Kliknij podkreślone słowo, żeby zobaczyć prostą definicję, albo kliknij kolorowy pasek między zdaniami, żeby odkryć ukryty krok.",
-    introKicker: "Mapa trudnej wiedzy", introTitle: "Zacznij od tekstu, którego nie rozumiesz.",
-    introDesc: "Wklej akapit z podręcznika, notatki albo fragment PDF. GapZoom pokaże pominięte kroki, wskaże brakującą podstawę i sprawdzi, czy potrafisz użyć tej wiedzy w nowej sytuacji.",
-    introPaste: "Wklej własny tekst", introExample: "Użyj przykładu poniżej", introInputHint: "Akapit, definicja albo kilka niejasnych zdań — do 5000 znaków.",
-    introStep1: "Rozwiń brakujący krok", introStep2: "Znajdź podstawę", introStep3: "Zastosuj w nowej sytuacji",
-    beforeClarity: "Przed zoomem — na ile to rozumiesz?",
-    afterClarity: "A teraz — na ile jest jasne?",
+    guideTitle: "Jak działa GapZoom:",
+    guideStep1: "Przeczytaj zdania",
+    guideStep2: "Rozwiń przerwę między nimi, by odkryć pominięty krok",
+    guideStep3: "Sprawdź intuicję w pytaniu, by odblokować pełny mechanizm",
+    dismiss: "Zamknij",
+    beforeClarity: "Przed zoomem — na ile rozumiesz ten fragment?",
+    afterClarity: "A teraz — na ile jest jasny?",
+    rate1: "1: Nic nie rozumiem", rate5: "5: Wszystko jasne",
     claritySaved: "Zmiana:",
     followupTitle: "Nadal czegoś nie łapiesz? Zadaj krótkie pytanie:",
     followupPh: "np. Czemu ten ładunek sam się nie wyrównuje?",
     followupBtn: "Zapytaj", followupLoading: "Myślę...",
     gapBtn: "Rozwiń pominięty krok", openTag: "OTWÓRZ",
-    l1: "Poziom 1 · Ukryty krok",
+    l1: "Brakujący krok",
     simplifyBtn: "Nadal nie kumam? Wyjaśnij jak 10-latkowi",
     simplifyLoading: "Upraszczam...", simplifyTag: "Jak dla 10-latka",
     check: "Zastosuj to:",
     wrong: "Do powtórki — zerknij wyżej na wyjaśnienie i spróbuj ponownie (+10 XP).",
-    l2: "Poziom 2 · Pełne zrozumienie",
+    l2: "Pełny mechanizm",
     radar: "Prawdziwa blokada",
     waitTitle: "Kliknij lukę w tekście",
     waitDesc: "Gdy rozwiniesz lukę w tekście, tutaj zobaczysz, której podstawy naprawdę brakuje.",
@@ -264,40 +217,40 @@ const UI = {
     trTag: "Sprawdź w nowej sytuacji", trLock: "Odblokuje się po zaliczeniu sprawdzenia w luce.",
     trTitle: "Nowa sytuacja, ta sama zasada",
     trOk: "Opanowane! Zasada przeniesiona —", trBad: "Do powtórki —",
-    copyNotesBtn: "Kopiuj gotową notatkę", copyNotesOk: "Notatka skopiowana ✓", printNotesBtn: "Zapisz / Drukuj PDF",
+    copyNotesBtn: "Kopiuj gotową notatkę", copyNotesOk: "Notatka skopiowana ✓",
+    printPdfBtn: "Zapisz / Drukuj PDF",
     statusMastered: "Opanowane", statusReview: "Do powtórki",
     errShort: "Wklej przynajmniej 18 znaków (pełne zdanie lub twierdzenie).",
     errLong: "Przytnij tekst do maksymalnie 5000 znaków.",
     errLocal: "Live AI działa po wdrożeniu na Vercel. 3 przykłady działają też lokalnie.",
     gfAll: "Wszystkie", gfTopics: "Tematy", gfPrereqs: "Podstawy", gfMastered: "Opanowane", gfReview: "Do powtórki",
     gSearch: "Szukaj węzłów...",
+    gBridgeBtn: "⟁ Połącz 2 węzły",
+    graphWhyTitle: "Dlaczego ten graf istnieje:",
+    graphWhyDesc: "Podręczniki uczą każdego przedmiotu w osobnej szufladce. Ten graf pokazuje, jak fizyka, biologia, ekonomia i AI łączą się przez te same uniwersalne prawa.",
     lgDomain: "Dziedzina", lgPrereq: "Podstawa (większy = więcej luk)", lgOpen: "Temat", lgDone: "Opanowane",
     gEmptyTitle: "Kliknij dowolny węzeł na grafie",
-    gEmptyDesc: "Kliknij temat, żeby podświetlić ścieżkę 1→2→3, albo kliknij 'Połącz 2 węzły' na pasku wyżej, żeby połączyć dwie dziedziny przez AI.",
+    gEmptyDesc: "Kliknij temat, żeby podświetlić ścieżkę 1→2→3. Użyj przycisku 'Połącz 2 węzły', żeby znaleźć wspólny most przez AI.",
     gConnected: "Powiązane węzły", gOpenMap: "Otwórz w Czytniku →",
-    gBridgeBtn: "↔ Połącz 2 węzły", gBridgeStep1: "Krok 1 z 2: Kliknij PIERWSZY temat lub podstawę na grafie.",
-    gBridgeStep2: (lbl) => `Krok 2 z 2: Teraz kliknij DRUGI węzeł, aby połączyć go z „${lbl}”.`,
-    gDemoTitle: "Przykładowy most (demo)", gHowTitle: "Zrób własny most",
-    gHow1: "Kliknij 'Połącz 2 węzły' na pasku wyżej.", gHow2: "Kliknij pierwszy węzeł na grafie.", gHow3: "Kliknij drugi węzeł — AI znajdzie wspólną zasadę.",
-    lgBridge: "Most",
-    gKeyboardHelp: "Interaktywny graf wiedzy. Użyj strzałek, aby przechodzić między węzłami, i Enter, aby wybrać węzeł.",
-    gBridgeStart: "Znajdź ukryte połączenie z innym węzłem...",
+    gBridgeStart: "Wybierz drugi węzeł do połączenia...",
     gBridgeCancel: "Anuluj łączenie",
     gBridgePrompt: "Teraz kliknij DOWOLNY drugi węzeł na grafie, aby odkryć wspólną zasadę!",
     gBridgeLoading: "Szukam wspólnej zasady...",
     gBridgesList: "Odkryte połączenia",
-    gBridgePrev: "Poprzednia strona", gBridgeNext: "Następna strona",
-    gBridgeDelete: "Usuń połączenie", gBridgeDeleteConfirm: "Usunąć to zapisane połączenie?",
-    gBridgeRange: (start, end, total) => `${start}–${end} z ${total}`,
-    gBridgePage: (page, pages) => `Strona ${page} z ${pages}`,
-    dReviewBtn: (n) => `Powtórz słabe punkty (${n}) →`,
     dKicker: "Profil nauki · Zapisany lokalnie",
     dStreak: "Passa dni", dAcc: "1. próba", dGain: "Skok jasności", dDone: "Opanowane",
     dBadges: "Osiągnięcia", dBlockers: "Wykryte braki podstaw", dHistory: "Zapisane mapy AI",
     dEmptyBlockers: "Otwieraj luki w tekstach, aby śledzić wzorce braków.",
     dEmptyHist: "Zanalizuj własny tekst lub PDF, żeby zapisać go tutaj.",
-    dExport: "Eksport .json", dImport: "Import .json", dCopyEval: "Kopiuj wynik testu", dReset: "Wyczyść",
+    dExport: "Eksport JSON", dImport: "Import JSON", dCopyEval: "Kopiuj wynik testu", dReset: "Wyczyść",
     dResetConfirm: "Wyczyścić całe lokalne XP, odznaki, połączenia, postęp i historię?",
+    helpTitle: "Jak korzystać z GapZoom",
+    helpSteps: [
+      "Czytnik: Rozwijaj luki między zdaniami, sprawdzaj intuicję i odblokowuj pełny mechanizm.",
+      "Nowa sytuacja: Udowodnij zrozumienie, stosując tę samą zasadę w zupełnie nowym przykładzie.",
+      "Graf Wiedzy: Odkrywaj wspólne fundamenty łączące przedmioty i twórz mosty AI.",
+      "Porównaj: Zestaw podręcznik z własnymi notatkami, by natychmiast wyłapać braki."
+    ],
     toastTerm: "Pojęcie rozszyfrowane", toastGap: "Luka rozwinięta", toastInt: "Trafione za 1. razem!",
     toastRec: "Odblokowane po poprawce", toastSimple: "Prostsze wyjaśnienie", toastBrief: "Skrót podstawy",
     toastTr: "Zasada przeniesiona", toastCompare: "Porównanie gotowe", toastBridge: "Nowe połączenie dodane!",
@@ -306,68 +259,72 @@ const UI = {
   es: {
     sub: "Google Maps para textos densos",
     navRead: "Leer y Zoom", navGraph: "Grafo", navCompare: "Comparar", navProgress: "Progreso",
-    recent: "RECIENTES", paste: "+ Añade tu texto",
-    drawerKicker: "Empieza con tu texto", drawerTitle: "Pega lo que quieres entender",
+    recent: "RECIENTES", paste: "+ Pegar o subir archivo",
+    drawerTitle: "Pega texto o adjunta apuntes",
     dropLabel: "Pulsa o suelta (.txt, .md, .pdf)", dropSub: "Máx. 3 MB PDF / 300 KB texto · local",
     pdfReading: "Leyendo PDF...",
     pdfReadOk: (pages, name, chars) => `✓ Leídas ${pages} pág. de ${name} (${chars} caracteres listos)`,
     pdfScanned: "PDF escaneado sin texto. Pega el texto.",
     pdfPickLabel: "PÁGINA PDF:", pdfAllBtn: "Inicio",
     fileErrType: "Solo .txt, .md y .pdf.", fileErrSize: "Archivo demasiado grande.",
-    fileTrimmed: "Primeros 5000 caracteres.", placeholder: "Pega un párrafo, una definición o varias frases que te resulten confusas. GapZoom mostrará los pasos omitidos y la base que falta.",
+    fileTrimmed: "Primeros 5000 caracteres.", placeholder: "Pega un párrafo difícil...",
     fillSample: "Probar ejemplo cuántico",
     sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Cerrar", scanBtn: "Mapear pasos →", scanning: "Analizando...",
     scanSteps: ["Separando frases", "Buscando saltos", "Diagrama y nueva situación"],
-    kickerSample: "Ejemplo interactivo", kickerAI: "Mapa IA en vivo",
+    labelSample: "Ejemplo interactivo", labelAI: "Mapa IA en vivo",
     viewOrig: "Original", viewZoom: "GapZoom", resetMap: "Reiniciar",
     remapBtn: "↻ Regenerar en ES",
-    firstHint: "Consejo: Pulsa una palabra subrayada para ver su significado, o pulsa la barra de color entre frases para ver el paso oculto.",
-    introKicker: "Mapa para textos densos", introTitle: "Empieza con un texto que te resulte confuso.",
-    introDesc: "Pega un párrafo del libro, tus apuntes o un fragmento de PDF. GapZoom mostrará los pasos omitidos, identificará la base que falta y comprobará si puedes usar la idea en otro contexto.",
-    introPaste: "Pega tu propio texto", introExample: "Usa el ejemplo de abajo", introInputHint: "Un párrafo, una definición o varias frases confusas — hasta 5000 caracteres.",
-    introStep1: "Abre el paso omitido", introStep2: "Encuentra la base", introStep3: "Aplícalo en un contexto nuevo",
-    beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", claritySaved: "Mejora:",
+    guideTitle: "Cómo funciona GapZoom:",
+    guideStep1: "Lee las frases",
+    guideStep2: "Abre el hueco para ver el paso omitido",
+    guideStep3: "Responde para desbloquear el mecanismo",
+    dismiss: "Cerrar",
+    beforeClarity: "Antes — ¿qué tan claro está el texto?",
+    afterClarity: "¿Y ahora qué tan claro está?",
+    rate1: "1: Muy perdido", rate5: "5: Cristalino",
+    claritySaved: "Mejora:",
     followupTitle: "¿Aún dudas? Pregunta:", followupPh: "ej. ¿Por qué no se equilibra solo?",
     followupBtn: "Preguntar", followupLoading: "Pensando...",
     gapBtn: "Abrir paso omitido", openTag: "ABRIR",
-    l1: "Nivel 1 · Puente oculto",
+    l1: "Puente oculto",
     simplifyBtn: "¿Aún confuso? Como para 10 años", simplifyLoading: "Simplificando...", simplifyTag: "Para 10 años",
     check: "Aplícalo:", wrong: "Para repasar — relee el paso arriba y reintenta (+10 XP).",
-    l2: "Nivel 2 · Mecanismo completo",
+    l2: "Mecanismo completo",
     radar: "Bloqueo principal", waitTitle: "Pulsa un hueco", waitDesc: "Abre un hueco para ver qué base te faltaba.",
     noGapsWait: "Sin huecos en este fragmento corto.",
     briefBtn: "Explicar base (30s) →", briefLoading: "Cargando...", briefTag: "Resumen 30s",
     analogy: "Analogía", rule: "Regla", example: "Ejemplo",
     trTag: "Nueva situación", trLock: "Se desbloquea tras superar el check.",
     trTitle: "Otro contexto, misma regla", trOk: "¡Dominado! —", trBad: "Para repasar —",
-    copyNotesBtn: "Copiar apuntes", copyNotesOk: "Apuntes copiados ✓", printNotesBtn: "Guardar / Imprimir PDF",
+    copyNotesBtn: "Copiar apuntes", copyNotesOk: "Apuntes copiados ✓",
+    printPdfBtn: "Guardar / Imprimir PDF",
     statusMastered: "Dominado", statusReview: "Repasar",
     errShort: "Pega al menos 18 caracteres.", errLong: "Máx. 5000 caracteres.",
     errLocal: "La IA en vivo funciona en Vercel.",
     gfAll: "Todo", gfTopics: "Temas", gfPrereqs: "Bases", gfMastered: "Dominado", gfReview: "Repasar",
-    gSearch: "Buscar nodos...", lgDomain: "Área", lgPrereq: "Base", lgOpen: "Tema", lgDone: "Dominado",
+    gSearch: "Buscar nodos...",
+    gBridgeBtn: "⟁ Conectar 2 nodos",
+    graphWhyTitle: "Por qué existe este grafo:",
+    graphWhyDesc: "Los libros aíslan cada materia. Este grafo muestra cómo la física, biología, economía e IA se conectan mediante las mismas leyes subyacentes.",
+    lgDomain: "Área", lgPrereq: "Base", lgOpen: "Tema", lgDone: "Dominado",
     gEmptyTitle: "Pulsa un nodo", gEmptyDesc: "Pulsa un tema para ver la ruta 1→2→3 o conecta 2 nodos con IA.",
     gConnected: "Conectados", gOpenMap: "Abrir en Lector →",
-    gBridgeBtn: "↔ Conectar 2 nodos", gBridgeStep1: "Paso 1 de 2: Pulsa el primer tema o base en el grafo.",
-    gBridgeStep2: (lbl) => `Paso 2 de 2: Pulsa un segundo nodo para conectarlo con "${lbl}".`,
-    gDemoTitle: "Puente de ejemplo", gHowTitle: "Crea tu puente",
-    gHow1: "Pulsa 'Conectar 2 nodos' arriba.", gHow2: "Pulsa el primer nodo.", gHow3: "Pulsa un segundo nodo — la IA busca el principio.",
-    lgBridge: "Puente",
-    gKeyboardHelp: "Grafo interactivo. Usa las flechas para moverte entre nodos y Enter para seleccionar.",
     gBridgeStart: "Buscar conexión oculta con otro nodo...", gBridgeCancel: "Cancelar conexión",
     gBridgePrompt: "Ahora pulsa cualquier segundo nodo en el grafo.",
     gBridgeLoading: "Buscando principio común...", gBridgesList: "Puentes descubiertos",
-    gBridgePrev: "Página anterior", gBridgeNext: "Página siguiente",
-    gBridgeDelete: "Eliminar conexión", gBridgeDeleteConfirm: "¿Eliminar esta conexión guardada?",
-    gBridgeRange: (start, end, total) => `${start}–${end} de ${total}`,
-    gBridgePage: (page, pages) => `Página ${page} de ${pages}`,
-    dReviewBtn: (n) => `Repasar pendientes (${n}) →`,
     dKicker: "Perfil local", dStreak: "Racha", dAcc: "1er intento", dGain: "Claridad", dDone: "Dominados",
     dBadges: "Logros", dBlockers: "Bloqueos", dHistory: "Mapas IA",
     dEmptyBlockers: "Abre huecos para ver patrones.", dEmptyHist: "Analiza texto o PDF.",
-    dExport: "Exportar .json", dImport: "Importar .json", dCopyEval: "Copiar resumen", dReset: "Reiniciar",
+    dExport: "Exportar JSON", dImport: "Importar JSON", dCopyEval: "Copiar resumen", dReset: "Reiniciar",
     dResetConfirm: "¿Borrar todo el progreso local?",
+    helpTitle: "Cómo usar GapZoom",
+    helpSteps: [
+      "Lector: Abre los huecos entre frases y responde para desbloquear el mecanismo.",
+      "Transferencia: Aplica la misma regla a un escenario completamente nuevo.",
+      "Grafo: Descubre las bases que comparten distintas asignaturas y crea puentes con IA.",
+      "Comparar: Coloca tus apuntes junto al libro para ver puntos ciegos."
+    ],
     toastTerm: "Término aclarado", toastGap: "Hueco abierto", toastInt: "¡1er intento!",
     toastRec: "Recuperado", toastSimple: "Analogía", toastBrief: "Resumen",
     toastTr: "Transferencia", toastCompare: "Comparación lista", toastBridge: "¡Puente creado!",
@@ -376,68 +333,72 @@ const UI = {
   de: {
     sub: "Google Maps für komplexe Texte",
     navRead: "Lesen & Zoom", navGraph: "Wissensgraph", navCompare: "Vergleichen", navProgress: "Fortschritt",
-    recent: "ZULETZT", paste: "+ Eigenen Text hinzufügen",
-    drawerKicker: "Beginne mit deinem Text", drawerTitle: "Füge ein, was du verstehen möchtest",
+    recent: "ZULETZT", paste: "+ Text oder Datei",
+    drawerTitle: "Text einfügen oder Datei anhängen",
     dropLabel: "Datei wählen (.txt, .md, .pdf)", dropSub: "Max. 3 MB PDF / 300 KB Text · lokal",
     pdfReading: "Lese PDF...",
     pdfReadOk: (pages, name, chars) => `✓ ${pages} Seite(n) aus ${name} gelesen (${chars} Zeichen bereit)`,
     pdfScanned: "Scan-PDF ohne Text. Bitte Text einfügen.",
     pdfPickLabel: "PDF-SEITE:", pdfAllBtn: "Anfang",
     fileErrType: "Nur .txt, .md, .pdf.", fileErrSize: "Datei zu groß.",
-    fileTrimmed: "Erste 5000 Zeichen.", placeholder: "Füge einen Absatz, eine Definition oder einige unklare Sätze ein. GapZoom zeigt die ausgelassenen Schritte und die fehlende Grundlage.",
+    fileTrimmed: "Erste 5000 Zeichen.", placeholder: "Absatz einfügen...",
     fillSample: "Quanten-Beispiel",
     sampleText: "Quantum computers use qubits in superposition, allowing them to explore many possibilities at once. However, measuring a qubit immediately collapses it back to a single 0 or 1, which is why quantum algorithms rely on interference to amplify the right answer before reading it.",
     close: "Schließen", scanBtn: "Schritte finden →", scanning: "Analysiere...",
     scanSteps: ["Sätze trennen", "Lücken erkennen", "Diagramm & Transfer"],
-    kickerSample: "Interaktives Beispiel", kickerAI: "Live KI-Karte",
+    labelSample: "Interaktives Beispiel", labelAI: "Live KI-Karte",
     viewOrig: "Original", viewZoom: "GapZoom", resetMap: "Reset",
     remapBtn: "↻ Auf DE neu erstellen",
-    firstHint: "Tipp: Klicke auf ein unterstrichenes Wort für eine Erklärung oder auf den farbigen Balken zwischen Sätzen für den versteckten Schritt.",
-    introKicker: "Orientierung in dichtem Wissen", introTitle: "Beginne mit einem Text, der dir unklar ist.",
-    introDesc: "Füge einen Absatz aus dem Lehrbuch, deine Notizen oder einen PDF-Ausschnitt ein. GapZoom zeigt ausgelassene Schritte, findet die fehlende Grundlage und prüft, ob du das Wissen in einem neuen Kontext anwenden kannst.",
-    introPaste: "Eigenen Text einfügen", introExample: "Beispiel unten nutzen", introInputHint: "Ein Absatz, eine Definition oder einige unklare Sätze — bis zu 5000 Zeichen.",
-    introStep1: "Fehlenden Schritt öffnen", introStep2: "Grundlage finden", introStep3: "Neu anwenden",
-    beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", claritySaved: "Zuwachs:",
+    guideTitle: "So funktioniert GapZoom:",
+    guideStep1: "Sätze lesen",
+    guideStep2: "Lücke öffnen, um den fehlenden Schritt zu sehen",
+    guideStep3: "Check lösen, um den vollen Mechanismus freizuschalten",
+    dismiss: "Schließen",
+    beforeClarity: "Vorher — wie klar ist der Text?",
+    afterClarity: "Und jetzt?",
+    rate1: "1: Völlig unklar", rate5: "5: Kristallklar",
+    claritySaved: "Zuwachs:",
     followupTitle: "Noch unklar? Kurze Rückfrage:", followupPh: "z.B. Warum gleicht es sich nicht aus?",
     followupBtn: "Fragen", followupLoading: "Denke...",
     gapBtn: "Schritt öffnen", openTag: "ÖFFNEN",
-    l1: "Stufe 1 · Fehlende Brücke",
-    simplifyBtn: "Noch unklar? Für 10-Jährige", simplifyLoading: "Vereinfache...", simplifyTag: "Für 10-Jährige",
+    l1: "Fehlende Brücke",
+    simplifyBtn: "Noch unklar? Wie für 10-Jährige", simplifyLoading: "Vereinfache...", simplifyTag: "Für 10-Jährige",
     check: "Anwenden:", wrong: "Zum Wiederholen — lies oben nach und versuch es erneut (+10 XP).",
-    l2: "Stufe 2 · Voller Mechanismus",
+    l2: "Voller Mechanismus",
     radar: "Kernblockade", waitTitle: "Lücke öffnen", waitDesc: "Öffne eine Lücke, um die fehlende Grundlage zu sehen.",
     noGapsWait: "Keine Lücke in diesem kurzen Text gefunden.",
     briefBtn: "Grundlage (30s) →", briefLoading: "Lädt...", briefTag: "30s-Überblick",
     analogy: "Analogie", rule: "Regel", example: "Beispiel",
     trTag: "Neuer Kontext", trLock: "Nach dem Check freigeschaltet.",
     trTitle: "Neuer Kontext, gleiche Regel", trOk: "Gemeistert! —", trBad: "Wiederholen —",
-    copyNotesBtn: "Lernnotiz kopieren", copyNotesOk: "Notiz kopiert ✓", printNotesBtn: "PDF drucken / speichern",
+    copyNotesBtn: "Lernnotiz kopieren", copyNotesOk: "Notiz kopiert ✓",
+    printPdfBtn: "Als PDF speichern",
     statusMastered: "Gemeistert", statusReview: "Wiederholen",
     errShort: "Mind. 18 Zeichen.", errLong: "Max. 5000 Zeichen.",
     errLocal: "Live-KI läuft auf Vercel.",
     gfAll: "Alle", gfTopics: "Themen", gfPrereqs: "Grundlagen", gfMastered: "Gemeistert", gfReview: "Wiederholen",
-    gSearch: "Knoten suchen...", lgDomain: "Bereich", lgPrereq: "Grundlage", lgOpen: "Thema", lgDone: "Gemeistert",
+    gSearch: "Knoten suchen...",
+    gBridgeBtn: "⟁ 2 Knoten verbinden",
+    graphWhyTitle: "Warum dieser Graph existiert:",
+    graphWhyDesc: "Lehrbücher trennen Fächer voneinander. Dieser Graph zeigt, wie Physik, Biologie, Wirtschaft und KI über dieselben Grundgesetze verbunden sind.",
+    lgDomain: "Bereich", lgPrereq: "Grundlage", lgOpen: "Thema", lgDone: "Gemeistert",
     gEmptyTitle: "Knoten anklicken", gEmptyDesc: "Zeigt Lernpfad 1→2→3 oder verbindet 2 Knoten mit KI.",
     gConnected: "Verbunden", gOpenMap: "Im Leser öffnen →",
-    gBridgeBtn: "↔ 2 Knoten verbinden", gBridgeStep1: "Schritt 1 von 2: Klicke auf den ersten Knoten im Graphen.",
-    gBridgeStep2: (lbl) => `Schritt 2 von 2: Klicke auf einen zweiten Knoten für "${lbl}".`,
-    gDemoTitle: "Beispielbrücke", gHowTitle: "Eigene Brücke bauen",
-    gHow1: "Klicke oben auf '2 Knoten verbinden'.", gHow2: "Klicke den ersten Knoten an.", gHow3: "Klicke einen zweiten Knoten — KI findet das Prinzip.",
-    lgBridge: "Brücke",
-    gKeyboardHelp: "Interaktiver Wissensgraph. Nutze die Pfeiltasten zum Wechseln zwischen Knoten und Enter zur Auswahl.",
     gBridgeStart: "Verbindung zu anderem Knoten finden...", gBridgeCancel: "Abbrechen",
     gBridgePrompt: "Klicke jetzt auf einen zweiten Knoten im Graphen!",
     gBridgeLoading: "Suche Prinzip...", gBridgesList: "Entdeckte Brücken",
-    gBridgePrev: "Vorherige Seite", gBridgeNext: "Nächste Seite",
-    gBridgeDelete: "Verbindung löschen", gBridgeDeleteConfirm: "Diese gespeicherte Verbindung löschen?",
-    gBridgeRange: (start, end, total) => `${start}–${end} von ${total}`,
-    gBridgePage: (page, pages) => `Seite ${page} von ${pages}`,
-    dReviewBtn: (n) => `Schwächen üben (${n}) →`,
     dKicker: "Lernprofil · Lokal", dStreak: "Serie", dAcc: "1. Versuch", dGain: "Klarheit", dDone: "Gemeistert",
     dBadges: "Meilensteine", dBlockers: "Lücken", dHistory: "KI-Karten",
     dEmptyBlockers: "Öffne Lücken für Muster.", dEmptyHist: "Text oder PDF analysieren.",
-    dExport: "Export .json", dImport: "Import .json", dCopyEval: "Testbericht", dReset: "Reset",
+    dExport: "Export JSON", dImport: "Import JSON", dCopyEval: "Testbericht", dReset: "Reset",
     dResetConfirm: "Alle lokalen Daten löschen?",
+    helpTitle: "So nutzt du GapZoom",
+    helpSteps: [
+      "Leser: Öffne Lücken zwischen Sätzen und löse den Check für den vollen Mechanismus.",
+      "Transfer: Wende dieselbe Regel in einem ganz neuen Szenario an.",
+      "Graph: Sieh gemeinsame Grundlagen über Fachgrenzen hinweg und baue Brücken.",
+      "Vergleichen: Lege Notizen neben den Quelltext, um blinde Flecken zu finden."
+    ],
     toastTerm: "Begriff geklärt", toastGap: "Lücke offen", toastInt: "1. Versuch richtig!",
     toastRec: "Gelöst", toastSimple: "Analogie", toastBrief: "Kurzüberblick",
     toastTr: "Transfer ok", toastCompare: "Vergleich fertig", toastBridge: "Brücke erstellt!",
@@ -496,7 +457,7 @@ function shuffleDataOptions(d) {
   return copy;
 }
 
-// ---------------- PROFILE & TRUE MASTERY ---------------- //
+// ---------------- PROFILE & STATE ---------------- //
 function todayStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -505,7 +466,7 @@ function defaultProfile() {
   return {
     xp: 0, streak: 0, lastDay: "", firstTryRight: 0, firstTryTotal: 0,
     earnedKeys: [], completedDocs: [], reviewDocs: [], customBridges: [],
-    badges: [], langsUsed: [], pdfUsed: false, hintDismissed: false,
+    badges: [], langsUsed: [], pdfUsed: false, guideDismissed: false, graphBannerDismissed: false,
     clarityDeltas: [], docStates: {}, blockers: {}, history: []
   };
 }
@@ -657,10 +618,10 @@ const DIFF_LABELS = {
   Dense: { en: "Dense", pl: "Gęsty tekst", es: "Denso", de: "Komplex" }
 };
 const NOTES_I18N = {
-  en: { terms: "Key Terms", steps: "Hidden Steps", mech: "Mechanism", simple: "Simple Analogy", root: "Root Prerequisite & Rule", pre: "Prerequisite", why: "Why it mattered", rule: "Core Rule", ex: "Example", tr: "Transfer Takeaway", scen: "Scenario", take: "Takeaway" },
+  en: { terms: "Key Terms", steps: "Hidden Steps Unfolded", mech: "Mechanism", simple: "Simple Analogy", root: "Root Prerequisite & Rule", pre: "Prerequisite", why: "Why it mattered", rule: "Core Rule", ex: "Example", tr: "Transfer Takeaway", scen: "Scenario", take: "Takeaway" },
   pl: { terms: "Kluczowe pojęcia", steps: "Odkryte kroki", mech: "Pełny mechanizm", simple: "Prosta analogia", root: "Brakująca podstawa i zasada", pre: "Podstawa", why: "Dlaczego to blokowało", rule: "Złota zasada", ex: "Przykład", tr: "Nowa sytuacja", scen: "Sytuacja", take: "Wniosek" },
-  es: { terms: "Términos clave", steps: "Pasos ocultos", mech: "Mecanismo", simple: "Analogía simple", root: "Base y regla clave", pre: "Base", why: "Por qué importaba", rule: "Regla clave", ex: "Ejemplo", tr: "Aplicación", scen: "Situación", take: "Conclusión" },
-  de: { terms: "Schlüsselbegriffe", steps: "Verborgene Schritte", mech: "Mechanismus", simple: "Einfache Analogie", root: "Grundlage & Regel", pre: "Grundlage", why: "Warum wichtig", rule: "Kernregel", ex: "Beispiel", tr: "Transfer", scen: "Kontext", take: "Erkenntnis" }
+  es: { terms: "Términos clave", steps: "Pasos ocultos", mech: "Mecanismo", simple: "Analogía simple", root: "Base y regla clave", pre: "Base", why: "Por qué importaba", rule: "Regla clave", ex: "Ejemplo", tr: "Nueva situación", scen: "Situación", take: "Conclusión" },
+  de: { terms: "Schlüsselbegriffe", steps: "Verborgene Schritte", mech: "Mechanismus", simple: "Einfache Analogie", root: "Grundlage & Regel", pre: "Grundlage", why: "Warum wichtig", rule: "Kernregel", ex: "Beispiel", tr: "Neuer Kontext", scen: "Kontext", take: "Erkenntnis" }
 };
 
 function buildStudySheet(cur, sObj) {
@@ -671,7 +632,7 @@ function buildStudySheet(cur, sObj) {
   const meta = [domText, diffText].filter(Boolean).join(" · ");
 
   const plain = [cur.title, meta ? `(${meta})` : "", ""];
-  const html = [`<h1>${esc(cur.title)}</h1>`, meta ? `<p><em>${esc(meta)}</em></p>` : ""];
+  const html = [`<div style="font-family:system-ui,sans-serif;max-width:680px;color:#111;line-height:1.55;"><h1>${esc(cur.title)}</h1>`, meta ? `<p style="color:#666;"><em>${esc(meta)}</em></p>` : ""];
 
   const jargonEntries = Object.entries(cur.jargon || {});
   if (jargonEntries.length) {
@@ -681,8 +642,7 @@ function buildStudySheet(cur, sObj) {
       plain.push(`• ${k}: ${v}`);
       html.push(`<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`);
     });
-    plain.push("");
-    html.push("</ul>");
+    plain.push(""); html.push("</ul>");
   }
 
   if ((cur.gaps || []).length) {
@@ -700,8 +660,7 @@ function buildStudySheet(cur, sObj) {
         plain.push(`• ${n.simple}: ${sObj.simplified[idx]}`);
         html.push(`<li><strong>${esc(n.simple)}:</strong> ${esc(sObj.simplified[idx])}</li>`);
       }
-      plain.push("");
-      html.push("</ul>");
+      plain.push(""); html.push("</ul>");
     });
   }
 
@@ -724,8 +683,7 @@ function buildStudySheet(cur, sObj) {
       plain.push(`• ${n.rule}: ${r}`, `• ${n.analogy}: ${sObj.brief.analogy}`, `• ${n.ex}: ${ex}`);
       html.push(`<li><strong>${esc(n.rule)}:</strong> ${esc(r)}</li><li><strong>${esc(n.analogy)}:</strong> ${esc(sObj.brief.analogy)}</li><li><strong>${esc(n.ex)}:</strong> ${esc(ex)}</li>`);
     }
-    plain.push("");
-    html.push("</ul>");
+    plain.push(""); html.push("</ul>");
   }
 
   if (cur.transfer_check) {
@@ -733,76 +691,19 @@ function buildStudySheet(cur, sObj) {
     html.push(`<h2>${esc(n.tr)}</h2><ul><li><strong>${esc(n.scen)}:</strong> ${esc(cur.transfer_check.question)}</li><li><strong>${esc(n.take)}:</strong> ${esc(cur.transfer_check.explanation)}</li></ul>`);
   }
 
+  html.push("</div>");
   return { plain: plain.filter(Boolean).join("\n"), html: html.join("") };
-}
-
-
-function openPrintableSheet(cur, sObj) {
-  const { html } = buildStudySheet(cur, sObj);
-  const win = window.open("", "_blank");
-  if (!win) { alert("Please allow pop-ups to print or save as PDF."); return; }
-  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(cur.title)} — GapZoom Notes</title>
-    <style>
-      @page{size:A4;margin:16mm;}
-      *{box-sizing:border-box;}
-      body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:38px auto;padding:0 24px;color:#141414;background:#fff;line-height:1.6;}
-      h1{font-size:1.75rem;margin:0 0 4px;border-bottom:2px solid #741529;padding-bottom:10px;}
-      .meta{color:#666;font-size:0.9rem;margin:6px 0 22px;}
-      h2{font-size:0.86rem;color:#741529;margin:22px 0 8px;text-transform:uppercase;letter-spacing:0.04em;}
-      h3{font-size:1.02rem;margin:12px 0 4px;}
-      p{margin:0 0 8px;} ul{margin:4px 0 14px;padding-left:20px;} li{margin-bottom:5px;}
-      .foot{margin-top:34px;padding-top:12px;border-top:1px solid #ddd;font-size:0.78rem;color:#777;}
-      h1,h2,h3{break-after:avoid-page;page-break-after:avoid;}
-      p,li,.foot{break-inside:avoid-page;page-break-inside:avoid;}
-      @media print{
-        body{max-width:none;margin:0;padding:0;}
-        h1{font-size:1.65rem;}
-        h2{margin-top:18px;}
-        .foot{margin-top:24px;}
-      }
-    </style></head><body>
-    ${html}
-    <div class="foot">Generated with GapZoom · https://gapzoom.vercel.app/</div>
-    <script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script>
-  </body></html>`);
-  win.document.close();
-  win.focus();
 }
 
 // ---------------- KNOWLEDGE GRAPH ---------------- //
 let graphInstance = null, graphFilterType = "all", graphQuery = "", bridgeStartNode = null, bridgeLoading = false;
-let bridgeMode = false, bridgePage = 0, bridgeListOpen = false;
-const BRIDGE_PAGE_SIZE = 3;
 let currentGraphData = { nodes: [], edges: [] };
 
 function clearGraphFilter() {
-  graphFilterType = "all";
-  graphQuery = "";
-  const searchEl = document.getElementById("graph-search");
-  if (searchEl) searchEl.value = "";
-  const clearBtn = document.getElementById("graph-clear-btn");
-  if (clearBtn) clearBtn.classList.add("hidden");
+  graphFilterType = "all"; graphQuery = "";
+  const sInp = document.getElementById("graph-search"); if (sInp) sInp.value = "";
+  const cBtn = document.getElementById("graph-clear-btn"); if (cBtn) cBtn.classList.add("hidden");
   document.querySelectorAll("[data-gfilter]").forEach(x => x.classList.toggle("active", x.dataset.gfilter === "all"));
-}
-
-
-function updateGraphBanner() {
-  const t = UI[lang] || UI.en;
-  const banner = document.getElementById("graph-banner");
-  const btn = document.getElementById("graph-bridge-btn");
-  if (!banner) return;
-  if (btn) {
-    btn.textContent = bridgeMode ? t.gBridgeCancel : t.gBridgeBtn;
-    btn.classList.toggle("active", bridgeMode);
-  }
-  if (!bridgeMode) { banner.classList.add("hidden"); return; }
-  banner.classList.remove("hidden");
-  const msg = bridgeLoading ? t.gBridgeLoading : (bridgeStartNode ? t.gBridgeStep2(bridgeStartNode.label) : t.gBridgeStep1);
-  banner.innerHTML = `<span>${esc(msg)}</span><button id="banner-cancel-bridge" class="top-btn">${esc(t.gBridgeCancel)}</button>`;
-  document.getElementById("banner-cancel-bridge").onclick = () => {
-    bridgeMode = false; bridgeStartNode = null; bridgeLoading = false;
-    updateGraphBanner(); renderInspector(null, currentGraphData.nodes, currentGraphData.edges);
-  };
 }
 
 function buildGraphData() {
@@ -844,6 +745,9 @@ function buildGraphData() {
   addEdge(cs.id, "top:ai"); addEdge("top:ai", "pre:abs"); bumpWeight("pre:abs", sAi);
   addEdge(cs.id, "top:mp3"); addEdge("top:mp3", "pre:abs");
 
+  // 1 default demonstrative bridge so the graph is never empty of cross-domain links
+  addEdge("top:bio", "top:eco", lang === "pl" ? "Sprzężenie zwrotne" : "Feedback loop", true);
+
   profile.history.forEach((h) => {
     const domKey = resolveDomainKey(h.data?.domain || h.data?.gaps?.[0]?.root_cause || "Other");
     const dom = ensureDomain(domKey);
@@ -861,9 +765,6 @@ function buildGraphData() {
 
   nodes.forEach(n => { if (n.kind === "prereq") n.weight = prereqWeight[n.id] || 1; });
   profile.customBridges.forEach(br => addEdge(br.source, br.target, br.principle, true));
-  // Demo bridge: one subtle example so judges see a bridge in the first second (visual only, not saved to profile)
-  const demo = DEMO_BRIDGE_I18N[lang] || DEMO_BRIDGE_I18N.en;
-  addEdge("top:bio", "top:eco", demo.principle, true);
   return { nodes, edges };
 }
 
@@ -871,72 +772,19 @@ function renderInspector(node, nodes, edges) {
   const t = UI[lang] || UI.en;
   const panel = document.getElementById("graph-inspector");
   if (bridgeStartNode && bridgeLoading) {
-    const targetLabel = node && node.id !== bridgeStartNode.id ? node.label : "";
-    panel.innerHTML = `<span class="kicker">${esc(t.gBridgeLoading)}</span><h3>${esc(bridgeStartNode.label)}${targetLabel ? ` ↔ ${esc(targetLabel)}` : ""}</h3>`;
+    panel.innerHTML = `<span class="sub-label" style="color:var(--burg);">${esc(t.gBridgeLoading)}</span><h3>${esc(bridgeStartNode.label)} → …</h3>`;
     return;
   }
   if (bridgeStartNode) {
-    panel.innerHTML = `<span class="kicker">${esc(t.gBridgeStart)}</span><h3>${esc(bridgeStartNode.label)}</h3><p class="side-muted">${esc(t.gBridgePrompt)}</p><button id="cancel-bridge-btn" class="top-btn" style="width:100%;">${esc(t.gBridgeCancel)}</button>`;
-    document.getElementById("cancel-bridge-btn").onclick = () => { bridgeStartNode = null; bridgeMode = false; updateGraphBanner(); renderInspector(node, nodes, edges); };
+    panel.innerHTML = `<span class="sub-label" style="color:var(--burg);">${esc(t.gBridgeStart)}</span><h3>${esc(bridgeStartNode.label)}</h3><p class="side-muted">${esc(t.gBridgePrompt)}</p><button id="cancel-bridge-btn" class="top-btn" style="width:100%;">${esc(t.gBridgeCancel)}</button>`;
+    document.getElementById("cancel-bridge-btn").onclick = () => { bridgeStartNode = null; renderInspector(node, nodes, edges); };
     return;
   }
   if (!node) {
-    const labelFor = id => nodes.find(n => n.id === id)?.label || id;
-    const totalBridges = profile.customBridges.length;
-    const pageCount = Math.max(1, Math.ceil(totalBridges / BRIDGE_PAGE_SIZE));
-    bridgePage = Math.max(0, Math.min(bridgePage, pageCount - 1));
-    if (!totalBridges) { bridgePage = 0; bridgeListOpen = false; }
-    const bridgeStart = bridgePage * BRIDGE_PAGE_SIZE;
-    const visibleBridges = profile.customBridges.slice(bridgeStart, bridgeStart + BRIDGE_PAGE_SIZE);
-    const bridgeCards = visibleBridges.map((b, i) => {
-      const index = bridgeStart + i;
-      return `<div class="bridge-item">
-        <button type="button" class="bridge-delete" data-delete-bridge="${index}" aria-label="${esc(t.gBridgeDelete)}" title="${esc(t.gBridgeDelete)}">×</button>
-        <strong class="bridge-route">${esc(labelFor(b.source))} ↔ ${esc(labelFor(b.target))}</strong>
-        <span class="bridge-principle">${esc(b.principle)}</span>
-        <span>${esc(b.explanation)}</span>
-      </div>`;
-    }).join("");
-    const bridgePaginationHtml = pageCount > 1 ? `<div class="bridge-pagination">
-      <button type="button" class="bridge-page-btn" data-bridge-page="${bridgePage - 1}" aria-label="${esc(t.gBridgePrev)}" title="${esc(t.gBridgePrev)}" ${bridgePage === 0 ? "disabled" : ""}>‹</button>
-      <span>${esc(t.gBridgeRange(bridgeStart + 1, Math.min(bridgeStart + BRIDGE_PAGE_SIZE, totalBridges), totalBridges))} · ${esc(t.gBridgePage(bridgePage + 1, pageCount))}</span>
-      <button type="button" class="bridge-page-btn" data-bridge-page="${bridgePage + 1}" aria-label="${esc(t.gBridgeNext)}" title="${esc(t.gBridgeNext)}" ${bridgePage === pageCount - 1 ? "disabled" : ""}>›</button>
-    </div>` : "";
-    const bridgeListHtml = totalBridges
-      ? `<details class="bridge-list"${bridgeListOpen ? " open" : ""}><summary>${esc(t.gBridgesList)} (${totalBridges})</summary>${bridgePaginationHtml}<div class="bridge-list-items">${bridgeCards}</div></details>`
+    const bridgeListHtml = profile.customBridges.length
+      ? `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);"><span class="sub-label">${esc(t.gBridgesList)} (${profile.customBridges.length})</span>${profile.customBridges.slice(0, 4).map(b => `<div class="hist-item" style="flex-direction:column;align-items:flex-start;gap:3px;"><strong>${esc(b.principle)}</strong><span class="side-muted" style="margin:0;font-size:0.8rem;">${esc(b.explanation)}</span></div>`).join("")}</div>`
       : "";
-    const demo = DEMO_BRIDGE_I18N[lang] || DEMO_BRIDGE_I18N.en;
-    const demoHtml = `<div class="demo-bridge-box"><span class="kicker">↔ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span><div class="side-muted" style="margin:6px 0 0;font-size:0.8rem;">${esc(demo.example)}</div></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><ol><li>${esc(t.gHow1)}</li><li>${esc(t.gHow2)}</li><li>${esc(t.gHow3)}</li></ol></div>`;
-    panel.innerHTML = `<span class="kicker ink">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="prog-sub" style="margin-top:6px;">${nodes.length} nodes · ${edges.length} links</div>${bridgeListHtml}${demoHtml}`;
-    const bridgeDetails = panel.querySelector(".bridge-list");
-    if (bridgeDetails) {
-      bridgeDetails.querySelector("summary").onclick = (e) => {
-        e.preventDefault();
-        bridgeListOpen = !bridgeDetails.open;
-        bridgeDetails.open = bridgeListOpen;
-      };
-      panel.querySelectorAll("[data-bridge-page]").forEach(btn => {
-        btn.onclick = () => {
-          const nextPage = Number(btn.dataset.bridgePage);
-          if (nextPage < 0 || nextPage >= pageCount || nextPage === bridgePage) return;
-          bridgePage = nextPage;
-          bridgeListOpen = true;
-          renderInspector(null, nodes, edges);
-        };
-      });
-      panel.querySelectorAll("[data-delete-bridge]").forEach(btn => {
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          const index = Number(btn.dataset.deleteBridge);
-          if (!profile.customBridges[index] || !confirm(t.gBridgeDeleteConfirm)) return;
-          profile.customBridges.splice(index, 1);
-          saveProfile();
-          bridgePage = Math.min(bridgePage, Math.max(0, Math.ceil(profile.customBridges.length / BRIDGE_PAGE_SIZE) - 1));
-          bridgeListOpen = profile.customBridges.length > 0;
-          initGraphView();
-        };
-      });
-    }
+    panel.innerHTML = `<h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="prog-sub">${nodes.length} nodes · ${edges.length} links</div>${bridgeListHtml}`;
     return;
   }
   const neighborIds = new Set();
@@ -946,12 +794,12 @@ function renderInspector(node, nodes, edges) {
   const canOpen = !!(node.docId || node.histId);
 
   panel.innerHTML = `
-    <span class="kicker ${node.status === "done" ? "ok" : ""}">${esc(kindTag)}</span>
+    <span class="sub-label">${esc(kindTag)}</span>
     <h3>${esc(node.label)}</h3>
     <p class="side-muted">${esc(node.desc || "")}</p>
     ${canOpen ? `<button id="insp-open-btn" class="btn-burg" style="width:100%;margin-bottom:8px;">${esc(t.gOpenMap)}</button>` : ""}
-    ${node.kind !== "domain" ? `<button id="start-bridge-btn" class="top-btn" style="width:100%;margin-bottom:14px;">↔ ${esc(t.gBridgeStart)}</button>` : ""}
-    <span class="kicker ink">${esc(t.gConnected)} (${neighbors.length})</span>
+    ${node.kind !== "domain" ? `<button id="start-bridge-btn" class="top-btn" style="width:100%;margin-bottom:14px;">⟁ ${esc(t.gBridgeStart)}</button>` : ""}
+    <span class="sub-label">${esc(t.gConnected)} (${neighbors.length})</span>
     <div class="conn-list">${neighbors.map(nb => `<button class="conn-btn" data-jump-node="${esc(nb.id)}">${esc(nb.label)}</button>`).join("")}</div>`;
 
   const openBtn = document.getElementById("insp-open-btn");
@@ -960,21 +808,14 @@ function renderInspector(node, nodes, edges) {
     else if (node.histId) { const h = profile.history.find(x => x.id === node.histId); if (h) { openHistoryItem(h); switchView("read"); } }
   };
   const bBtn = document.getElementById("start-bridge-btn");
-  if (bBtn) bBtn.onclick = () => { bridgeStartNode = node; bridgeMode = true; updateGraphBanner(); renderInspector(node, nodes, edges); };
+  if (bBtn) bBtn.onclick = () => { bridgeStartNode = node; renderInspector(node, nodes, edges); };
   panel.querySelectorAll("[data-jump-node]").forEach(b => b.onclick = () => graphInstance?.focusNode(b.dataset.jumpNode));
 }
 
 async function handleGraphNodeSelect(node) {
   const { nodes, edges } = currentGraphData;
-  // Toolbar "Connect 2 Nodes" flow: first click picks node 1, second click creates the bridge
-  if (bridgeMode && node && node.kind !== "domain") {
-    if (!bridgeStartNode) {
-      bridgeStartNode = node; updateGraphBanner(); renderInspector(node, nodes, edges); return;
-    }
-    if (node.id === bridgeStartNode.id) { renderInspector(node, nodes, edges); return; }
-  }
   if (bridgeStartNode && node && node.id !== bridgeStartNode.id && node.kind !== "domain") {
-    const first = bridgeStartNode; bridgeLoading = true; updateGraphBanner(); renderInspector(node, nodes, edges);
+    const first = bridgeStartNode; bridgeLoading = true; renderInspector(node, nodes, edges);
     try {
       const res = await fetch("/api/analyze", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -983,31 +824,47 @@ async function handleGraphNodeSelect(node) {
       if (res.status === 404) throw new Error((UI[lang] || UI.en).errLocal);
       const json = await res.json(); if (!json.ok) throw new Error(json.error || "Could not create bridge.");
       profile.customBridges.unshift({ source: first.id, target: node.id, principle: json.data.principle, explanation: json.data.explanation, example: json.data.example || "" });
-      bridgePage = 0;
       saveProfile(); awardXp(`br:${first.id}:${node.id}`, 50, "toastBridge"); unlockBadge("bridge_builder");
-      bridgeStartNode = null; bridgeLoading = false; bridgeMode = false; initGraphView(); return;
-    } catch (err) { alert(err.message); bridgeStartNode = null; bridgeLoading = false; updateGraphBanner(); }
+      bridgeStartNode = null; bridgeLoading = false; initGraphView(); return;
+    } catch (err) { alert(err.message); bridgeStartNode = null; bridgeLoading = false; }
   }
   renderInspector(node, nodes, edges);
 }
 
 function initGraphView() {
-  const t = UI[lang] || UI.en;
   currentGraphData = buildGraphData();
   if (graphInstance) graphInstance.destroy();
   renderInspector(null, currentGraphData.nodes, currentGraphData.edges);
+
+  const bannerEl = document.getElementById("graph-banner");
+  const t = UI[lang] || UI.en;
+  if (bannerEl) {
+    if (!profile.graphBannerDismissed) {
+      bannerEl.innerHTML = `
+        <div style="flex:1;">
+          <strong>${esc(t.graphWhyTitle)}</strong>
+          <div style="font-size:0.83rem;color:var(--muted);">${esc(t.graphWhyDesc)}</div>
+        </div>
+        <button id="dismiss-graph-banner-btn" class="top-btn" style="padding:2px 7px;">✕</button>`;
+      bannerEl.classList.remove("hidden");
+      document.getElementById("dismiss-graph-banner-btn").onclick = () => {
+        profile.graphBannerDismissed = true; saveProfile(); bannerEl.classList.add("hidden");
+      };
+    } else {
+      bannerEl.classList.add("hidden");
+    }
+  }
+
   const cBtn = document.getElementById("graph-clear-btn");
   if (cBtn) cBtn.classList.toggle("hidden", !graphQuery);
   graphInstance = mountKnowledgeGraph(document.getElementById("graph-canvas-wrap"), {
     nodes: currentGraphData.nodes, edges: currentGraphData.edges,
     getFilter: () => ({ type: graphFilterType, query: graphQuery.toLowerCase(), bridgeStartId: bridgeStartNode?.id || null }),
-    onSelectNode: handleGraphNodeSelect,
-    keyboardHelp: t.gKeyboardHelp
+    onSelectNode: handleGraphNodeSelect
   });
-  updateGraphBanner();
 }
 
-// ---------------- COMPARE (FILES ON BOTH PANELS + 5000/4000 LIMITS) ---------------- //
+// ---------------- COMPARE (FILES ON BOTH SIDES + 5000/4000) ---------------- //
 let cmpState = { source: "", notes: "", result: null, loading: false, error: "", srcMsg: "", notesMsg: "" };
 
 function renderCompareView() {
@@ -1019,20 +876,20 @@ function renderCompareView() {
     const r = cmpState.result;
     resultsHtml = `
       <div class="coverage-banner">
-        <div><span class="kicker sec">${esc(c.scoreLbl)}</span><div class="coverage-score">${Number(r.coverage_score || 0)}%</div></div>
-        <p style="flex:1;margin:0;min-width:220px;font-size:0.95rem;">${esc(r.summary || "")}</p>
+        <div><span class="sub-label">${esc(c.scoreLbl)}</span><div class="coverage-score">${Number(r.coverage_score || 0)}%</div></div>
+        <p style="flex:1;margin:0;min-width:220px;font-size:0.94rem;">${esc(r.summary || "")}</p>
         <button id="cmp-to-zoom-btn" class="btn-burg">${esc(c.toZoomBtn)}</button>
       </div>
       <div class="compare-cols">
-        <div class="cmp-col blind"><span class="kicker">${esc(c.blindTitle)}</span>${(r.blind_spots || []).length ? r.blind_spots.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.why_it_matters)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
-        <div class="cmp-col conflict"><span class="kicker sec">${esc(c.confTitle)}</span>${(r.conflicts || []).length ? r.conflicts.map(x => `<div class="cmp-item"><strong>${esc(x.claim)}</strong><span>${esc(x.correction)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
-        <div class="cmp-col solid"><span class="kicker ok">${esc(c.solidTitle)}</span>${(r.solid || []).length ? r.solid.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.note)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
+        <div class="cmp-col blind"><h4>${esc(c.blindTitle)}</h4>${(r.blind_spots || []).length ? r.blind_spots.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.why_it_matters)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
+        <div class="cmp-col conflict"><h4>${esc(c.confTitle)}</h4>${(r.conflicts || []).length ? r.conflicts.map(x => `<div class="cmp-item"><strong>${esc(x.claim)}</strong><span>${esc(x.correction)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
+        <div class="cmp-col solid"><h4>${esc(c.solidTitle)}</h4>${(r.solid || []).length ? r.solid.map(x => `<div class="cmp-item"><strong>${esc(x.concept)}</strong><span>${esc(x.note)}</span></div>`).join("") : `<p class="side-muted">${esc(c.none)}</p>`}</div>
       </div>`;
   }
 
   root.innerHTML = `
     <div class="compare-header">
-      <div><span class="kicker sec">${esc(c.kicker)}</span><h2>${esc(c.title)}</h2></div>
+      <h2>${esc(c.title)}</h2>
       <button id="cmp-sample-btn" class="top-btn">${esc(c.loadSample)}</button>
     </div>
     <div class="compare-inputs">
@@ -1123,18 +980,7 @@ function renderCompareView() {
   if (toZoom) toZoom.onclick = () => { switchView("read"); runAnalyze(cmpState.source.slice(0, MAX_CHARS), null); };
 }
 
-// ---------------- PROGRESS VIEW (100% SYNCED WITH STYLE.CSS) ---------------- //
-function startReviewWeakSpot() {
-  if (!profile.reviewDocs.length) return;
-  const targetKey = profile.reviewDocs[0];
-  if (["bio", "eco", "ai"].includes(targetKey)) {
-    curId = targetKey; resetCurrentDoc(); switchView("read"); return;
-  }
-  const histItem = profile.history.find(h => h.id === targetKey);
-  if (histItem) { openHistoryItem(histItem); resetCurrentDoc(); switchView("read"); }
-  else { profile.reviewDocs = profile.reviewDocs.filter(x => x !== targetKey); saveProfile(); renderProgressView(); }
-}
-
+// ---------------- PROGRESS VIEW ---------------- //
 function renderProgressView() {
   const t = UI[lang] || UI.en;
   const info = getLevelInfo(profile.xp);
@@ -1143,61 +989,62 @@ function renderProgressView() {
   const avgGain = avgNum !== null ? `${avgNum >= 0 ? "+" : ""}${avgNum.toFixed(1)}` : "—";
   const nextText = info.nextMin ? `${profile.xp} / ${info.nextMin} XP` : `${profile.xp} XP (MAX)`;
   const blockers = Object.entries(profile.blockers).sort((a, b) => b[1] - a[1]);
-  const weakCount = profile.reviewDocs.length;
+  const maxBlk = blockers.length ? blockers[0][1] : 1;
 
   document.getElementById("progress-dashboard").innerHTML = `
-    <div class="dash-hero">
-      <div class="rank-hero">
-        <div class="rank-ring">${info.lvl}</div>
-        <div class="rank-meta">
-          <span class="kicker sec">${esc(t.dKicker)}</span>
-          <h2>LVL ${info.lvl} · ${esc(info.name)}</h2>
-          <div class="rank-sub">${esc(nextText)} · ${profile.badges.length}/${BADGE_DEFS.length} ${esc(t.dBadges.toLowerCase())}</div>
-          <div class="xp-bar"><div class="xp-fill" style="width:${info.pct}%"></div></div>
+    <div class="prog-hero">
+      <div class="prog-top">
+        <div class="prog-identity">
+          <div class="lvl-box">${info.lvl}</div>
+          <div>
+            <div class="prog-title">${esc(info.name)}</div>
+            <div class="prog-sub">${esc(nextText)} · ${profile.badges.length}/${BADGE_DEFS.length} ${esc(t.dBadges.toLowerCase())}</div>
+            <div class="xp-track"><div class="xp-fill" style="width:${info.pct}%"></div></div>
+          </div>
+        </div>
+        <div class="dash-actions">
+          <button id="copy-eval-btn" class="top-btn active">${esc(t.dCopyEval)}</button>
+          <button id="export-prof-btn" class="top-btn">${esc(t.dExport)}</button>
+          <label class="top-btn" style="cursor:pointer;">${esc(t.dImport)}<input id="import-prof-input" type="file" accept=".json,application/json" hidden /></label>
+          <button id="reset-prof-btn" class="top-btn" style="color:var(--burg);">${esc(t.dReset)}</button>
         </div>
       </div>
-      <div class="dash-actions">
-        ${weakCount > 0 ? `<button id="review-weak-btn" class="btn-burg">${esc(t.dReviewBtn(weakCount))}</button>` : ""}
-        <button id="copy-eval-btn" class="top-btn active">${esc(t.dCopyEval)}</button>
-        <button id="export-prof-btn" class="top-btn">${esc(t.dExport)}</button>
-        <label class="top-btn" style="cursor:pointer;">${esc(t.dImport)}<input id="import-prof-input" type="file" accept=".json,application/json" hidden /></label>
-        <button id="reset-prof-btn" class="top-btn" style="color:var(--burg);">${esc(t.dReset)}</button>
+      <div class="prog-metrics">
+        <div class="prog-tile"><span>${esc(t.dStreak)}</span><strong>${profile.streak || 0}d</strong></div>
+        <div class="prog-tile"><span>${esc(t.dAcc)}</span><strong>${acc}</strong></div>
+        <div class="prog-tile"><span>${esc(t.dGain)}</span><strong>${avgGain}</strong></div>
+        <div class="prog-tile"><span>${esc(t.dDone)}</span><strong>${profile.completedDocs.length}</strong></div>
       </div>
     </div>
-    <div class="kpi-grid">
-      <div class="kpi-card burg"><span class="kicker ink">${esc(t.dStreak)}</span><div class="kpi-val">${profile.streak || 0}d</div></div>
-      <div class="kpi-card teal"><span class="kicker ink">${esc(t.dAcc)}</span><div class="kpi-val">${acc}</div></div>
-      <div class="kpi-card ok"><span class="kicker ink">${esc(t.dGain)}</span><div class="kpi-val">${avgGain}</div></div>
-      <div class="kpi-card ink"><span class="kicker ink">${esc(t.dDone)}</span><div class="kpi-val">${profile.completedDocs.length}</div></div>
-    </div>
-    <div class="dash-grid">
-      <div class="side-card">
-        <span class="kicker">${esc(t.dBlockers)}</span><h3>${esc(t.dBlockers)}</h3>
-        ${blockers.length ? blockers.map(([name, cnt]) => {
-          const disp = localizeRootCause(name);
-          return `<div class="hist-item"><button class="hist-btn" data-open-graph-q="${esc(disp)}">${esc(disp)}</button><span class="count-tag">×${cnt}</span></div>`;
-        }).join("") : `<p class="side-muted">${esc(t.dEmptyBlockers)}</p>`}
+
+    <div class="prog-grid">
+      <div class="prog-stack">
+        <div class="side-card">
+          <h3>${esc(t.dBlockers)}</h3>
+          ${blockers.length
+            ? blockers.slice(0, 6).map(([name, cnt]) => `<div class="blocker-row"><div class="blocker-top"><button class="hist-btn" data-open-graph-q="${esc(localizeRootCause(name))}">${esc(localizeRootCause(name))}</button><span class="count-tag">×${cnt}</span></div><div class="blocker-bar"><div class="blocker-fill" style="width:${Math.round((cnt / maxBlk) * 100)}%"></div></div></div>`).join("")
+            : `<p class="side-muted" style="margin:0;">${esc(t.dEmptyBlockers)}</p>`}
+        </div>
+        <div class="side-card">
+          <h3>${esc(t.dHistory)}</h3>
+          ${profile.history.length
+            ? profile.history.map((h, i) => {
+                const s = docStatusOf(h.id);
+                const mark = s === "done" ? '<span class="tab-check">✓</span>' : (s === "review" ? '<span style="color:var(--burg);font-weight:700;">!</span>' : "");
+                return `<div class="hist-item"><button class="hist-btn" data-dhist="${i}">${esc(h.title)} ${mark}</button><button class="hist-del" data-ddel="${esc(h.id)}">×</button></div>`;
+              }).join("")
+            : `<p class="side-muted" style="margin:0;">${esc(t.dEmptyHist)}</p>`}
+        </div>
       </div>
       <div class="side-card">
-        <span class="kicker ok">${esc(t.dBadges)}</span><h3>${profile.badges.length} / ${BADGE_DEFS.length}</h3>
+        <h3>${esc(t.dBadges)} (${profile.badges.length}/${BADGE_DEFS.length})</h3>
         <div class="badge-grid">${BADGE_DEFS.map(b => {
           const earned = profile.badges.includes(b.id);
           const [bn, bd] = b[lang] || b.en;
-          return `<div class="badge-tile ${earned ? "earned" : ""}"><strong>${b.icon} ${esc(bn)}</strong><span>${esc(bd)}</span></div>`;
+          return `<div class="badge-tile ${earned ? "earned" : ""}"><span class="badge-status">${earned ? "✓" : "—"}</span><div><strong>${esc(bn)}</strong><span>${esc(bd)}</span></div></div>`;
         }).join("")}</div>
       </div>
-    </div>
-    <div class="side-card">
-      <span class="kicker sec">${esc(t.dHistory)}</span><h3>${esc(t.dHistory)}</h3>
-      ${profile.history.length ? profile.history.map((h, i) => {
-        const s = docStatusOf(h.id);
-        const mark = s === "done" ? '<span class="tab-check">✓</span>' : (s === "review" ? '<span style="color:var(--burg);font-weight:800;">!</span>' : "");
-        return `<div class="hist-item"><button class="hist-btn" data-dhist="${i}">${esc(h.title)} ${mark}</button><button class="hist-del" data-ddel="${esc(h.id)}">×</button></div>`;
-      }).join("") : `<p class="side-muted">${esc(t.dEmptyHist)}</p>`}
     </div>`;
-
-  const rwBtn = document.getElementById("review-weak-btn");
-  if (rwBtn) rwBtn.onclick = startReviewWeakSpot;
 
   document.getElementById("copy-eval-btn").onclick = async () => {
     const line = `GapZoom Eval | Mastered: ${profile.completedDocs.length} | Review: ${profile.reviewDocs.length} | AI Maps: ${profile.history.length} | 1st-Try: ${acc} (${profile.firstTryRight}/${profile.firstTryTotal}) | Clarity Gain: ${avgGain} | Bridges: ${profile.customBridges.length}`;
@@ -1209,15 +1056,17 @@ function renderProgressView() {
   };
   document.getElementById("import-prof-input").onchange = async (e) => {
     const f = e.target.files?.[0]; if (!f) return;
-    try { const parsed = JSON.parse(await f.text()); if (typeof parsed.xp !== "number") throw new Error("Invalid JSON."); profile = { ...defaultProfile(), ...parsed }; saveProfile(); render(); showToast("Profile imported ✓"); } catch (err) { alert(err.message); }
+    try {
+      const parsed = JSON.parse(await f.text()); if (typeof parsed.xp !== "number") throw new Error("Invalid JSON.");
+      profile = { ...defaultProfile(), ...parsed }; saveProfile(); render(); showToast("Profile imported");
+    } catch (err) { alert(err.message); }
   };
   document.getElementById("reset-prof-btn").onclick = () => { if (!confirm(t.dResetConfirm)) return; profile = defaultProfile(); saveProfile(); st = emptyDocState(); render(); };
   document.querySelectorAll("[data-dhist]").forEach(b => b.onclick = () => { openHistoryItem(profile.history[Number(b.dataset.dhist)]); switchView("read"); });
   document.querySelectorAll("[data-ddel]").forEach(b => b.onclick = () => deleteHistoryItem(b.dataset.ddel));
   document.querySelectorAll("[data-open-graph-q]").forEach(b => b.onclick = () => {
     graphQuery = b.dataset.openGraphQ.split(/[:·]/)[0].trim();
-    const sInp = document.getElementById("graph-search");
-    if (sInp) sInp.value = graphQuery;
+    const sInp = document.getElementById("graph-search"); if (sInp) sInp.value = graphQuery;
     switchView("graph");
   });
 }
@@ -1234,65 +1083,6 @@ function switchView(v) {
   if (v === "graph") initGraphView();
   if (v === "compare") renderCompareView();
   if (v === "progress") renderProgressView();
-}
-
-function openHelpModal() {
-  const h = HELP_I18N[lang] || HELP_I18N.en;
-  document.getElementById("help-title").textContent = h.title;
-  document.getElementById("help-body").innerHTML = h.steps.map(([title, desc], i) => `
-    <div class="help-step">
-      <div class="help-num">${i + 1}</div>
-      <div><strong>${esc(title)}</strong><div class="side-muted" style="margin:2px 0 0;">${esc(desc)}</div></div>
-    </div>`).join("");
-  document.getElementById("help-overlay").classList.remove("hidden");
-}
-
-// ---------------- PDF PAGE PICKER ---------------- //
-let pdfJsPromise = null, loadedPdf = null, loadedPdfName = "", activePdfPage = "auto";
-function loadPdfJs() {
-  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-  if (pdfJsPromise) return pdfJsPromise;
-  pdfJsPromise = new Promise((resolve, reject) => {
-    const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; resolve(window.pdfjsLib); };
-    s.onerror = () => reject(new Error("Could not load PDF reader library.")); document.head.appendChild(s);
-  });
-  return pdfJsPromise;
-}
-async function readPdfPageText(pdfDoc, pageSelection) {
-  let text = "", pagesRead = 0;
-  if (pageSelection === "auto") {
-    const maxP = Math.min(pdfDoc.numPages, 8);
-    for (let i = 1; i <= maxP; i++) {
-      const p = await pdfDoc.getPage(i); const c = await p.getTextContent();
-      text += c.items.map(it => it.str).join(" ") + " ";
-      pagesRead = i;
-      if (text.length >= MAX_CHARS) break;
-    }
-  } else {
-    const p = await pdfDoc.getPage(Number(pageSelection)); const c = await p.getTextContent();
-    text = c.items.map(it => it.str).join(" ");
-    pagesRead = 1;
-  }
-  return { text: text.replace(/\s+/g, " ").trim(), pagesRead };
-}
-function renderPdfPicker() {
-  const box = document.getElementById("pdf-pages");
-  if (!loadedPdf) { box.classList.add("hidden"); return; }
-  const t = UI[lang] || UI.en;
-  let html = `<span class="micro-lbl">${esc(t.pdfPickLabel)}</span><button type="button" class="pdf-page-btn ${activePdfPage === "auto" ? "active" : ""}" data-pdfp="auto">${esc(t.pdfAllBtn)}</button>`;
-  for (let i = 1; i <= Math.min(loadedPdf.numPages, 12); i++) html += `<button type="button" class="pdf-page-btn ${String(activePdfPage) === String(i) ? "active" : ""}" data-pdfp="${i}">P${i}</button>`;
-  box.innerHTML = html; box.classList.remove("hidden");
-  box.querySelectorAll("[data-pdfp]").forEach(btn => btn.onclick = async () => {
-    activePdfPage = btn.dataset.pdfp; renderPdfPicker();
-    analyzeStatus.className = "msg"; analyzeStatus.textContent = t.pdfReading;
-    const { text, pagesRead } = await readPdfPageText(loadedPdf, activePdfPage);
-    if (text.length < 25) { customText.value = ""; updateCharCount(); analyzeStatus.textContent = t.pdfScanned; return; }
-    const trimmed = text.length > MAX_CHARS; customText.value = trimmed ? text.slice(0, MAX_CHARS) : text;
-    updateCharCount();
-    analyzeStatus.className = "msg ok";
-    analyzeStatus.textContent = trimmed ? t.fileTrimmed : t.pdfReadOk(pagesRead, loadedPdfName, customText.value.length);
-  });
 }
 
 // ---------------- STAGE DIAGRAMS ---------------- //
@@ -1320,62 +1110,6 @@ function getStage(id, openCount, deepCount, totalGaps, lang, isCustom, curData) 
     return { html: `<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="100" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="82" y="${94 - h1}" width="72" height="${h1}" rx="6" fill="var(--burg)"/><rect x="214" y="${94 - h2}" width="72" height="${h2}" rx="6" fill="var(--teal)"/><rect x="346" y="${94 - h3}" width="72" height="${h3}" rx="6" fill="${unlocked ? "var(--ok)" : "var(--muted)"}"/><text x="118" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"STOPY ↑":"RATES ↑"}</text><text x="250" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"ZAKUPY":"SPENDING"}</text><text x="382" y="106" font-size="10" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"INFLACJA":"INFLATION"}</text><text x="184" y="64" font-size="18" fill="var(--burg)" text-anchor="middle">→</text><text x="316" y="64" font-size="18" fill="var(--teal)" text-anchor="middle">→</text></svg>`, cap: unlocked ? (lang === "pl" ? "Wyższe stopy → mniejszy popyt → wolniejsze ceny" : "Higher rates → lower spending → cooler inflation") : (lang === "pl" ? "Otwórz lukę, żeby zobaczyć jak przesuwają się słupki" : "Open the gap to watch the chain move") };
   }
   return { html: `<svg viewBox="0 0 500 116" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="484" height="96" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>${!open ? `<text x="250" y="56" font-size="28" font-family="IBM Plex Mono" font-weight="600" fill="var(--ink)" letter-spacing="6" text-anchor="middle">strawberry</text><text x="250" y="84" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzisz to słowo TY (10 liter)":"How YOU see it (10 letters)"}</text>` : `<rect x="46" y="28" width="118" height="44" rx="10" fill="var(--burg)"/><rect x="178" y="28" width="102" height="44" rx="10" fill="var(--teal)"/><rect x="294" y="28" width="160" height="44" rx="10" fill="${unlocked ? "var(--ok)" : "var(--ink)"}"/><text x="105" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"str" #496</text><text x="229" y="55" font-size="17" font-family="IBM Plex Mono" font-weight="600" fill="#fff" text-anchor="middle">"aw" #675</text><text x="374" y="55" font-size="16" font-family="IBM Plex Mono" font-weight="600" fill="var(--bg)" text-anchor="middle">"berry" #19772</text><text x="250" y="92" font-size="11" font-family="IBM Plex Mono" fill="var(--muted)" text-anchor="middle">${lang==="pl"?"Jak widzi to AI (3 sklejone liczby ID!)":"How AI sees it (3 numeric chunk IDs!)"}</text>`}</svg>`, cap: open ? (lang === "pl" ? "AI nie dostaje osobnych liter — dostaje 3 kody" : "AI doesn't get 10 letters — only 3 IDs") : (lang === "pl" ? "Rozwiń lukę, żeby zobaczyć co widzi AI" : "Zoom in to see how AI actually slices this word") };
-}
-
-// ---------------- APP STATE & MAIN RENDER ---------------- //
-let lang = localStorage.getItem("gz_lang") || "en";
-let theme = localStorage.getItem("gz_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-let curId = "bio";
-let currentCustomId = "";
-let currentSourceText = "";
-let viewMode = "zoom";
-let justUnlockedTransfer = false;
-let currentData = shuffleDataOptions({ ...PRESETS[lang][0].data, _presetKey: `${lang}:bio` });
-let st = restoreDocState("bio");
-trackLangUse(lang);
-
-const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const docKey = () => (curId === "custom" ? currentCustomId || "custom" : curId);
-
-const drawer = document.getElementById("custom-drawer");
-const customText = document.getElementById("custom-text");
-const analyzeBtn = document.getElementById("analyze-btn");
-const analyzeStatus = document.getElementById("analyze-status");
-const charCountEl = document.getElementById("char-count");
-const dropzone = document.getElementById("dropzone");
-const fileInput = document.getElementById("file-input");
-const fileChip = document.getElementById("file-chip");
-const scanStepper = document.getElementById("scan-stepper");
-
-function updateCharCount() {
-  const len = customText.value.length;
-  charCountEl.textContent = `${len} / ${MAX_CHARS}`;
-  charCountEl.classList.toggle("over", len > MAX_CHARS);
-}
-function renderSentenceWithJargon(sentence, jargonMap) {
-  const keys = Object.keys(jargonMap || {}).filter(Boolean).sort((a, b) => b.length - a.length);
-  if (!keys.length) return esc(sentence);
-  const re = new RegExp(`(${keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
-  return sentence.split(re).map((part, idx) => {
-    if (idx % 2 === 1) {
-      const canonical = keys.find(k => k.toLowerCase() === part.toLowerCase()) || part;
-      return `<button type="button" class="term ${st.terms.has(canonical) ? "open" : ""}" data-t="${esc(canonical)}">${esc(part)}</button>`;
-    }
-    return esc(part);
-  }).join("");
-}
-function openHistoryItem(item) {
-  if (!item) return;
-  curId = "custom"; currentCustomId = item.id;
-  currentSourceText = item.sourceText || (item.data.sentences || []).join(" ");
-  currentData = shuffleDataOptions({ ...item.data, _lang: item.lang || item.data._lang || "en" });
-  st = restoreDocState(item.id); viewMode = "zoom"; drawer.classList.add("hidden"); render();
-}
-function resetCurrentDoc() {
-  const key = docKey(); st = emptyDocState(); delete profile.docStates[key];
-  profile.completedDocs = profile.completedDocs.filter(x => x !== key);
-  profile.reviewDocs = profile.reviewDocs.filter(x => x !== key);
-  saveProfile(); viewMode = "zoom"; render();
 }
 
 function render() {
@@ -1406,13 +1140,12 @@ function render() {
   document.getElementById("gf-mastered").textContent = t.gfMastered;
   if (document.getElementById("gf-review")) document.getElementById("gf-review").textContent = t.gfReview;
   document.getElementById("graph-search").placeholder = t.gSearch;
+  const gbBtn = document.getElementById("graph-bridge-btn");
+  if (gbBtn) gbBtn.textContent = t.gBridgeBtn;
   document.getElementById("lg-domain").textContent = t.lgDomain;
   document.getElementById("lg-prereq").textContent = t.lgPrereq;
   document.getElementById("lg-open").textContent = t.lgOpen;
   document.getElementById("lg-done").textContent = t.lgDone;
-  if (document.getElementById("lg-bridge")) document.getElementById("lg-bridge").textContent = t.lgBridge;
-  const gBridgeBtnEl = document.getElementById("graph-bridge-btn");
-  if (gBridgeBtnEl) { gBridgeBtnEl.textContent = bridgeMode ? t.gBridgeCancel : t.gBridgeBtn; gBridgeBtnEl.classList.toggle("active", bridgeMode); }
 
   const list = PRESETS[lang] || PRESETS.en;
   const isCustom = curId === "custom";
@@ -1445,8 +1178,7 @@ function render() {
   document.getElementById("tabs").innerHTML = list.map(x => {
     const s = docStatusOf(x.id);
     const badge = s === "done" ? '<span class="tab-check">✓</span>' : (s === "review" ? '<span style="color:var(--burg);font-weight:700;">!</span>' : "");
-    const longTab = x.tab.length > 20 ? "tab-long" : "";
-    return `<button class="tab ${!isCustom && x.id===curId ? "active" : ""} ${longTab}" data-id="${x.id}" title="${esc(x.tab)}">${esc(x.tab)}${badge}</button>`;
+    return `<button class="tab ${!isCustom && x.id===curId ? "active" : ""}" data-id="${x.id}">${esc(x.tab)}${badge}</button>`;
   }).join("");
 
   const recentWrap = document.getElementById("recent-wrap");
@@ -1470,35 +1202,48 @@ function render() {
     gapsByAfter.get(pos).push({ ...g, idx });
   });
 
-  let hintHtml = "";
-  {
-    hintHtml = `<div class="onboarding-card">
-      <div class="onboarding-copy">
-        <span class="kicker teal">${esc(t.introKicker)}</span>
-        <strong>${esc(t.introTitle)}</strong>
-        <span>${esc(t.introDesc)}</span>
-        <div class="onboarding-actions">
-          <button type="button" id="intro-paste-btn" class="btn-burg">${esc(t.introPaste)} <span aria-hidden="true">→</span></button>
-          <button type="button" id="intro-example-btn" class="top-btn">${esc(t.introExample)}</button>
+  // Calm onboarding 3-step banner on first arrival
+  let guideHtml = "";
+  if (!profile.guideDismissed && viewMode === "zoom") {
+    guideHtml = `
+      <div class="guide-banner">
+        <div class="guide-content">
+          <div class="guide-title">${esc(t.guideTitle)}</div>
+          <div class="guide-steps">
+            <span class="guide-step"><strong>1</strong> ${esc(t.guideStep1)}</span>
+            <span class="guide-sep">→</span>
+            <span class="guide-step"><strong>2</strong> ${esc(t.guideStep2)}</span>
+            <span class="guide-sep">→</span>
+            <span class="guide-step"><strong>3</strong> ${esc(t.guideStep3)}</span>
+          </div>
         </div>
-        <span class="onboarding-input-hint">${esc(t.introInputHint)}</span>
-        <div class="onboarding-steps">
-          <span><b>1</b>${esc(t.introStep1)}</span><i>→</i>
-          <span><b>2</b>${esc(t.introStep2)}</span><i>→</i>
-          <span><b>3</b>${esc(t.introStep3)}</span>
-        </div>
-      </div>
-    </div>`;
+        <button id="dismiss-guide-btn" class="guide-close" title="${esc(t.dismiss)}">✕</button>
+      </div>`;
   }
 
+  // 1-5 scale with clear anchors (1: Lost → 5: Clear)
   let clarityHtml = "";
   if (!anyOpen && totalGaps > 0 && viewMode === "zoom") {
-    clarityHtml = `<div class="clarity-bar"><span>${esc(t.beforeClarity)}</span><div class="rating-btns">${[1,2,3,4,5].map(n => `<button class="rate-btn ${st.beforeRating===n?"active":""}" data-brate="${n}">${n}</button>`).join("")}</div></div>`;
+    clarityHtml = `
+      <div class="clarity-bar">
+        <div class="clarity-label-col">
+          <span>${esc(t.beforeClarity)}</span>
+          <span class="clarity-sub">${esc(t.rate1)} ··· ${esc(t.rate5)}</span>
+        </div>
+        <div class="rating-btns">${[1,2,3,4,5].map(n => `<button class="rate-btn ${st.beforeRating===n?"active":""}" data-brate="${n}">${n}</button>`).join("")}</div>
+      </div>`;
   } else if (trDone && viewMode === "zoom") {
     const deltaText = (st.beforeRating && st.afterRating) ? ` (${st.beforeRating}/5 → ${st.afterRating}/5)` : "";
-    clarityHtml = `<div class="clarity-bar done"><span>${esc(t.afterClarity)}${st.afterRating ? ` <strong>${esc(t.claritySaved)} ${deltaText}</strong>` : ""}</span><div class="rating-btns">${[1,2,3,4,5].map(n => `<button class="rate-btn ${st.afterRating===n?"active":""}" data-arate="${n}">${n}</button>`).join("")}</div></div>`;
+    clarityHtml = `
+      <div class="clarity-bar done">
+        <div class="clarity-label-col">
+          <span>${esc(t.afterClarity)}${st.afterRating ? ` <strong>${esc(t.claritySaved)} ${deltaText}</strong>` : ""}</span>
+          <span class="clarity-sub">${esc(t.rate1)} ··· ${esc(t.rate5)}</span>
+        </div>
+        <div class="rating-btns">${[1,2,3,4,5].map(n => `<button class="rate-btn ${st.afterRating===n?"active":""}" data-arate="${n}">${n}</button>`).join("")}</div>
+      </div>`;
     if (st.afterRating && st.afterRating <= 3) {
-      clarityHtml += `<div class="followup-box"><span class="kicker sec">${esc(t.followupTitle)}</span><div class="followup-row"><input id="followup-input" class="text-input" type="text" placeholder="${esc(t.followupPh)}" value="${esc(st.followupQ)}" /><button id="followup-btn" class="btn-burg" style="white-space:nowrap;" ${st.followupLoading ? "disabled" : ""}>${esc(st.followupLoading ? t.followupLoading : t.followupBtn)}</button></div>${st.followupA ? `<div class="followup-ans">${esc(st.followupA)}</div>` : ""}</div>`;
+      clarityHtml += `<div class="followup-box"><span class="sub-label">${esc(t.followupTitle)}</span><div class="followup-row"><input id="followup-input" class="text-input" type="text" placeholder="${esc(t.followupPh)}" value="${esc(st.followupQ)}" /><button id="followup-btn" class="btn-burg" style="white-space:nowrap;" ${st.followupLoading ? "disabled" : ""}>${esc(st.followupLoading ? t.followupLoading : t.followupBtn)}</button></div>${st.followupA ? `<div class="followup-ans">${esc(st.followupA)}</div>` : ""}</div>`;
     }
   }
 
@@ -1513,17 +1258,22 @@ function render() {
       });
       (gapsByAfter.get(sIdx) || []).forEach(g => {
         if (!st.openGaps.has(g.idx)) {
-          bodyHtml += `<button class="gap-btn" data-open-gap="${g.idx}"><span>⊕ ${esc(g.gap_label || t.gapBtn)}</span><span class="zoom-tag">${esc(t.openTag)}</span></button>`;
+          bodyHtml += `<button class="gap-btn" data-open-gap="${g.idx}"><span>${esc(g.gap_label || t.gapBtn)}</span><span class="zoom-tag">${esc(t.openTag)}</span></button>`;
         } else {
-          const isDeep = st.deepGaps.has(g.idx), wrongs = st.wrongSet[g.idx] || [], simpText = st.simplified[g.idx], simpLoading = !!st.simpLoading[g.idx];
+          // EXPLAIN-FIRST FLOW: level1_bridge is revealed right away!
+          const isDeep = st.deepGaps.has(g.idx);
+          const wrongs = st.wrongSet[g.idx] || [];
+          const simpText = st.simplified[g.idx];
+          const simpLoading = !!st.simpLoading[g.idx];
+
           bodyHtml += `
             <div class="zoom-box">
-              <span class="kicker">${esc(t.l1)}</span>
+              <span class="sub-label" style="color:var(--burg);">${esc(t.l1)}</span>
               <p>${esc(g.level1_bridge)}</p>
               <div class="simplify-row">
                 ${!simpText
                   ? `<button type="button" class="link-btn" data-simplify="${g.idx}" ${simpLoading ? "disabled" : ""}>${esc(simpLoading ? t.simplifyLoading : t.simplifyBtn)}</button>`
-                  : `<div class="simplify-box"><span class="kicker sec">${esc(t.simplifyTag)}</span><p style="margin:4px 0 0;">${esc(simpText)}</p></div>`}
+                  : `<div class="simplify-box"><span class="sub-label">${esc(t.simplifyTag)}</span><p style="margin:4px 0 0;">${esc(simpText)}</p></div>`}
               </div>
               <div class="check">
                 <strong>${esc(t.check)}</strong> ${esc(g.check_question)}
@@ -1535,7 +1285,7 @@ function render() {
                 </div>
                 ${!isDeep && wrongs.length ? `<div class="msg">${esc(t.wrong)}</div>` : ""}
               </div>
-              ${isDeep ? `<div class="deep-box"><span class="kicker ok">${esc(t.l2)}</span><p>${esc(g.level2_deep)}</p></div>` : ""}
+              ${isDeep ? `<div class="deep-box"><span class="sub-label" style="color:var(--ok);">${esc(t.l2)}</span><p>${esc(g.level2_deep)}</p></div>` : ""}
             </div>`;
         }
       });
@@ -1549,7 +1299,7 @@ function render() {
   document.getElementById("main-card").innerHTML = `
     <div class="tag-row">
       <div style="display:flex;align-items:center;flex-wrap:wrap;">
-        <span class="kicker ${isCustom ? "sec" : ""}" style="margin:0;">${esc(isCustom ? t.kickerAI : t.kickerSample)}</span>${diffTag}${statusTag}
+        <span class="sub-label">${esc(isCustom ? t.labelAI : t.labelSample)}</span>${diffTag}${statusTag}
       </div>
       <div class="tag-actions">
         ${needsRemap ? `<button id="remap-lang-btn" class="link-btn">${esc(t.remapBtn)}</button>` : ""}
@@ -1561,8 +1311,8 @@ function render() {
       </div>
     </div>
     <h1>${esc(cur.title)}</h1>
-    ${hintHtml}
     ${viewMode === "zoom" ? `<div class="stage">${stage.html}<div class="stage-caption">${esc(stage.cap)}</div></div>` : ""}
+    ${guideHtml}
     ${clarityHtml}
     ${bodyHtml}
   `;
@@ -1575,16 +1325,16 @@ function render() {
         <div class="pdot ${anyDeep ? (anyMissed ? "active" : "done") : ""}"></div>
         <div class="pdot ${trDone ? (trPassed && !anyMissed ? "done" : "active") : ""}"></div>
       </div>
-      <span class="kicker ${anyDeep && !anyMissed ? "ok" : (anyOpen ? "sec" : "ink")}">${esc(t.radar)}</span>
+      <span class="sub-label">${esc(t.radar)}</span>
       <h3>${esc(primaryGap ? localizeRootCause(primaryGap.root_cause) : t.waitTitle)}</h3>
       <p class="side-muted">${esc(primaryGap ? primaryGap.root_tip : (totalGaps === 0 ? t.noGapsWait : t.waitDesc))}</p>
       ${primaryGap && !st.brief ? `<button class="sec-outline-btn" id="open-brief" ${st.briefLoading ? "disabled" : ""}>${esc(st.briefLoading ? t.briefLoading : t.briefBtn)}</button>` : ""}
-      ${st.brief ? `<div class="brief-box"><span class="kicker sec">${esc(t.briefTag)}</span><p><strong>${esc(t.analogy)}:</strong> ${esc(st.brief.analogy)}</p><p><strong>${esc(t.rule)}:</strong> ${esc(st.brief.core_rule || st.brief.rule)}</p><p><strong>${esc(t.example)}:</strong> ${esc(st.brief.mini_example || st.brief.example)}</p></div>` : ""}
+      ${st.brief ? `<div class="brief-box"><span class="sub-label">${esc(t.briefTag)}</span><p><strong>${esc(t.analogy)}:</strong> ${esc(st.brief.analogy)}</p><p><strong>${esc(t.rule)}:</strong> ${esc(st.brief.core_rule || st.brief.rule)}</p><p><strong>${esc(t.example)}:</strong> ${esc(st.brief.mini_example || st.brief.example)}</p></div>` : ""}
     </div>
 
     <div id="transfer-card" class="side-card ${anyDeep && tc ? "" : "locked"} ${justUnlockedTransfer ? "transfer-pulse" : ""}">
-      <span class="kicker sec">${esc(t.trTag)}</span>
-      ${!(anyDeep && tc) ? `<p class="side-muted" style="margin:6px 0 0">${esc(t.trLock)}</p><div class="notes-actions" style="grid-template-columns:1fr;margin-top:10px;"><button id="print-notes-btn" class="top-btn">${esc(t.printNotesBtn)}</button></div>` : `
+      <span class="sub-label">${esc(t.trTag)}</span>
+      ${!(anyDeep && tc) ? `<p class="side-muted" style="margin:6px 0 0">${esc(t.trLock)}</p>` : `
         <h3>${esc(t.trTitle)}</h3>
         <p class="side-muted">${esc(tc.question)}</p>
         <div class="opt-stack">
@@ -1592,10 +1342,11 @@ function render() {
         </div>
         ${st.tr!==null ? `
           <div class="msg ${trPassed ? "ok" : ""}">${esc(trPassed ? t.trOk : t.trBad)} ${esc(tc.explanation)}</div>
-          <div class="notes-actions"><button id="copy-notes-btn" class="top-btn">${esc(t.copyNotesBtn)}</button><button id="print-notes-btn" class="top-btn">${esc(t.printNotesBtn)}</button></div>
-        ` : `
-          <div class="notes-actions" style="grid-template-columns:1fr;"><button id="print-notes-btn" class="top-btn">${esc(t.printNotesBtn)}</button></div>
-        `}
+          <div class="notes-actions">
+            <button id="copy-notes-btn" class="top-btn">${esc(t.copyNotesBtn)}</button>
+            <button id="print-notes-btn" class="top-btn">${esc(t.printPdfBtn)}</button>
+          </div>
+        ` : ""}
       `}
     </div>
   `;
@@ -1606,20 +1357,8 @@ function render() {
     if (tcEl && window.innerWidth <= 880) tcEl.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  const introPasteBtn = document.getElementById("intro-paste-btn");
-  if (introPasteBtn) introPasteBtn.onclick = () => {
-    drawer.classList.remove("hidden");
-    drawer.scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(() => customText.focus({ preventScroll: true }), 250);
-  };
-  const introExampleBtn = document.getElementById("intro-example-btn");
-  if (introExampleBtn) introExampleBtn.onclick = () => {
-    const target = document.querySelector("[data-open-gap='0']") || document.querySelector(".stage");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-      if (typeof target.focus === "function") target.focus({ preventScroll: true });
-    }
-  };
+  const dg = document.getElementById("dismiss-guide-btn");
+  if (dg) dg.onclick = () => { profile.guideDismissed = true; saveProfile(); render(); };
 
   const cnBtn = document.getElementById("copy-notes-btn");
   if (cnBtn) cnBtn.onclick = async () => {
@@ -1635,13 +1374,19 @@ function render() {
       } else {
         await navigator.clipboard.writeText(plain);
       }
-      cnBtn.textContent = t.copyNotesOk;
-      setTimeout(() => (cnBtn.textContent = t.copyNotesBtn), 2000);
+      cnBtn.textContent = t.copyNotesOk; setTimeout(() => (cnBtn.textContent = t.copyNotesBtn), 2000);
     } catch { prompt("Copy notes:", plain); }
   };
 
-  const prBtn = document.getElementById("print-notes-btn");
-  if (prBtn) prBtn.onclick = () => openPrintableSheet(cur, st);
+  const pnBtn = document.getElementById("print-notes-btn");
+  if (pnBtn) pnBtn.onclick = () => {
+    const { html } = buildStudySheet(cur, st);
+    const win = window.open("", "_blank");
+    if (win) {
+      win.document.write(`<!DOCTYPE html><html><head><title>${esc(cur.title)}</title><style>body{font-family:system-ui,sans-serif;padding:32px;line-height:1.6;color:#111;max-width:760px;margin:0 auto;} h1{border-bottom:2px solid #741529;padding-bottom:8px;} h2{color:#741529;margin-top:24px;} ul{padding-left:20px;}</style></head><body>${html}<script>window.onload=()=>{window.print();}<\/script></body></html>`);
+      win.document.close();
+    }
+  };
 
   const remapBtn = document.getElementById("remap-lang-btn");
   if (remapBtn) remapBtn.onclick = () => runAnalyze(currentSourceText, currentCustomId);
@@ -1657,16 +1402,19 @@ function render() {
   if (fBtn && fInp) { fBtn.onclick = () => sendFollowup(fInp.value.trim()); fInp.onkeydown = (e) => { if (e.key === "Enter") sendFollowup(fInp.value.trim()); }; }
   document.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { curId = b.dataset.id; viewMode = "zoom"; st = restoreDocState(curId); drawer.classList.add("hidden"); render(); });
   document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+    dismissHint();
     const k = b.dataset.t; if (st.terms.has(k)) st.terms.delete(k); else { st.terms.add(k); awardXp(`term:${docKey()}:${k}`, 10, "toastTerm"); }
     persistDocState(docKey(), st); render();
   });
   document.querySelectorAll("[data-open-gap]").forEach(b => b.onclick = () => {
+    dismissHint();
     const idx = Number(b.dataset.openGap); st.openGaps.add(idx);
     awardXp(`gap:${docKey()}:${idx}`, 20, "toastGap"); unlockBadge("first_gap");
     recordBlocker(`${docKey()}:${idx}`, cur.gaps[idx]?.root_cause);
     persistDocState(docKey(), st); render();
   });
   document.querySelectorAll("[data-flow-jump]").forEach(b => b.onclick = () => {
+    dismissHint();
     const gIdx = Number(b.dataset.flowJump); st.openGaps.add(gIdx);
     awardXp(`gap:${docKey()}:${gIdx}`, 20, "toastGap"); unlockBadge("first_gap");
     recordBlocker(`${docKey()}:${gIdx}`, cur.gaps[gIdx]?.root_cause);
@@ -1720,7 +1468,9 @@ async function sendFollowup(question) {
 }
 async function loadSimplified(gIdx) {
   const gap = currentData.gaps[gIdx]; if (!gap) return;
-  if (curId !== "custom" && gap.simple_text) { st.simplified[gIdx] = gap.simple_text; awardXp(`simp:${docKey()}:${gIdx}`, 10, "toastSimple"); persistDocState(docKey(), st); render(); return; }
+  if (curId !== "custom" && gap.simple_text) {
+    st.simplified[gIdx] = gap.simple_text; awardXp(`simp:${docKey()}:${gIdx}`, 10, "toastSimple"); persistDocState(docKey(), st); render(); return;
+  }
   st.simpLoading[gIdx] = true; render();
   try {
     const res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "simplify", lang, text: gap.level1_bridge, context: (currentData.sentences || []).join(" ") }) });
@@ -1731,7 +1481,9 @@ async function loadSimplified(gIdx) {
   finally { st.simpLoading[gIdx] = false; render(); }
 }
 async function loadPrereq(rootCause) {
-  if (curId !== "custom" && currentData.prereq_lesson) { st.brief = currentData.prereq_lesson; awardXp(`brief:${docKey()}`, 25, "toastBrief"); persistDocState(docKey(), st); render(); return; }
+  if (curId !== "custom" && currentData.prereq_lesson) {
+    st.brief = currentData.prereq_lesson; awardXp(`brief:${docKey()}`, 25, "toastBrief"); persistDocState(docKey(), st); render(); return;
+  }
   st.briefLoading = true; render();
   try {
     const res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "prereq", lang, rootCause, context: (currentData.sentences || []).join(" ") }) });
@@ -1802,7 +1554,6 @@ async function handleFile(file) {
 // ---------------- EVENT WIRING ---------------- //
 document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => switchView(b.dataset.nav));
 document.getElementById("profile-btn").onclick = () => switchView("progress");
-
 document.querySelectorAll("[data-gfilter]").forEach(b => b.onclick = () => {
   if (b.dataset.gfilter === "all") clearGraphFilter();
   else {
@@ -1810,18 +1561,26 @@ document.querySelectorAll("[data-gfilter]").forEach(b => b.onclick = () => {
     document.querySelectorAll("[data-gfilter]").forEach(x => x.classList.toggle("active", x === b));
   }
 });
-
 const graphSearchEl = document.getElementById("graph-search");
 const graphClearBtn = document.getElementById("graph-clear-btn");
-graphSearchEl.oninput = (e) => {
-  graphQuery = e.target.value.trim();
-  if (graphClearBtn) graphClearBtn.classList.toggle("hidden", !graphQuery);
-};
+if (graphSearchEl) {
+  graphSearchEl.oninput = (e) => {
+    graphQuery = e.target.value.trim();
+    if (graphClearBtn) graphClearBtn.classList.toggle("hidden", !graphQuery);
+  };
+}
 if (graphClearBtn) graphClearBtn.onclick = () => clearGraphFilter();
-
 document.getElementById("graph-zoom-in").onclick = () => graphInstance?.zoomBy(1.2);
 document.getElementById("graph-zoom-out").onclick = () => graphInstance?.zoomBy(0.82);
-document.getElementById("graph-reset-btn").onclick = () => { clearGraphFilter(); bridgeMode = false; bridgeStartNode = null; bridgeLoading = false; updateGraphBanner(); graphInstance?.resetView(); };
+document.getElementById("graph-reset-btn").onclick = () => { clearGraphFilter(); graphInstance?.resetView(); };
+const gbBtn = document.getElementById("graph-bridge-btn");
+if (gbBtn) gbBtn.onclick = () => {
+  if (currentGraphData.nodes.length >= 2) {
+    const candidate = currentGraphData.nodes.find(n => n.kind !== "domain") || currentGraphData.nodes[0];
+    bridgeStartNode = candidate;
+    renderInspector(candidate, currentGraphData.nodes, currentGraphData.edges);
+  }
+};
 
 dropzone.onclick = () => fileInput.click();
 fileInput.onchange = () => handleFile(fileInput.files?.[0]);
@@ -1829,35 +1588,44 @@ dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add("drag"
 dropzone.ondragleave = () => dropzone.classList.remove("drag");
 dropzone.ondrop = (e) => { e.preventDefault(); dropzone.classList.remove("drag"); handleFile(e.dataTransfer.files?.[0]); };
 customText.oninput = updateCharCount;
-document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("gz_lang", lang); trackLangUse(lang); if (curId !== "custom") st = restoreDocState(curId); render(); });
+
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
+  lang = b.dataset.lang; localStorage.setItem("gz_lang", lang); trackLangUse(lang);
+  if (curId !== "custom") st = restoreDocState(curId);
+  render();
+});
 document.getElementById("theme-btn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; localStorage.setItem("gz_theme", theme); render(); };
+
+// Help modal (?)
+const helpOverlay = document.getElementById("help-overlay");
+const helpBtn = document.getElementById("help-btn");
+const closeHelpBtn = document.getElementById("close-help-btn");
+if (helpBtn && helpOverlay) {
+  helpBtn.onclick = () => {
+    const t = UI[lang] || UI.en;
+    document.getElementById("help-title").textContent = t.helpTitle;
+    document.getElementById("help-body").innerHTML = t.helpSteps.map((s, i) => `
+      <div class="help-step"><div class="help-num">${i + 1}</div><div>${esc(s)}</div></div>
+    `).join("");
+    helpOverlay.classList.remove("hidden");
+  };
+}
+if (closeHelpBtn && helpOverlay) closeHelpBtn.onclick = () => helpOverlay.classList.add("hidden");
+if (helpOverlay) helpOverlay.onclick = (e) => { if (e.target === helpOverlay) helpOverlay.classList.add("hidden"); };
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     drawer.classList.add("hidden");
-    const helpOv = document.getElementById("help-overlay");
-    if (helpOv) helpOv.classList.add("hidden");
-    if (bridgeMode) { bridgeMode = false; bridgeStartNode = null; bridgeLoading = false; updateGraphBanner(); }
+    if (helpOverlay) helpOverlay.classList.add("hidden");
   }
 });
-document.getElementById("paste-btn").onclick = () => {
-  const opening = drawer.classList.contains("hidden");
-  drawer.classList.toggle("hidden");
-  if (opening) setTimeout(() => customText.focus({ preventScroll: true }), 0);
-};
+
+document.getElementById("paste-btn").onclick = () => drawer.classList.toggle("hidden");
 document.getElementById("cancel-custom-btn").onclick = () => drawer.classList.add("hidden");
-document.getElementById("sample-fill-btn").onclick = () => { customText.value = (UI[lang] || UI.en).sampleText; loadedPdf = null; loadedPdfName = ""; renderPdfPicker(); fileChip.classList.add("hidden"); analyzeStatus.textContent = ""; updateCharCount(); };
-analyzeBtn.onclick = () => runAnalyze(customText.value.trim(), null);
-
-document.getElementById("help-btn").onclick = openHelpModal;
-document.getElementById("close-help-btn").onclick = () => document.getElementById("help-overlay").classList.add("hidden");
-document.getElementById("help-overlay").onclick = (e) => { if (e.target === document.getElementById("help-overlay")) document.getElementById("help-overlay").classList.add("hidden"); };
-
-document.getElementById("graph-bridge-btn").onclick = () => {
-  bridgeMode = !bridgeMode;
-  bridgeStartNode = null;
-  bridgeLoading = false;
-  updateGraphBanner();
-  renderInspector(null, currentGraphData.nodes, currentGraphData.edges);
+document.getElementById("sample-fill-btn").onclick = () => {
+  customText.value = (UI[lang] || UI.en).sampleText; loadedPdf = null; loadedPdfName = ""; renderPdfPicker();
+  fileChip.classList.add("hidden"); analyzeStatus.textContent = ""; updateCharCount();
 };
+analyzeBtn.onclick = () => runAnalyze(customText.value.trim(), null);
 
 render();

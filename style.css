@@ -81,14 +81,14 @@ body {
 }
 .nav-pill {
   background: transparent; color: var(--muted); border: none;
-  padding: 7px 14px; border-radius: 999px;
-  font-family: var(--body); font-weight: 600; font-size: 0.84rem;
+  padding: 6px 11px; border-radius: 999px;
+  font-family: var(--body); font-weight: 600; font-size: 0.82rem;
   cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s;
 }
 .nav-pill:hover { color: var(--ink); }
 .nav-pill.active { background: var(--ink); color: var(--bg); }
 
-.controls { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; justify-self: end; }
+.controls { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; justify-self: end; }
 .lang-group { display: flex; gap: 4px; flex-shrink: 0; }
 
 .profile-chip {
@@ -198,7 +198,7 @@ textarea, .text-input {
 }
 textarea { resize: vertical; }
 textarea:focus, .text-input:focus { border-color: var(--teal); }
-.search-input { width: 190px; padding: 6px 11px; font-size: 0.84rem; }
+.search-input { width: 150px; padding: 6px 11px; font-size: 0.84rem; }
 
 .scan-stepper {
   display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px;
@@ -417,7 +417,7 @@ h1 { font-family: var(--display); font-size: 2.05rem; font-weight: 600; letter-s
 .graph-filters { display: flex; gap: 6px; flex-wrap: wrap; }
 .filter-pill {
   background: var(--card); color: var(--muted); border: 1px solid var(--line);
-  padding: 7px 14px; border-radius: 999px; font-family: var(--body); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+  padding: 6px 11px; border-radius: 999px; font-family: var(--body); font-size: 0.82rem; font-weight: 600; cursor: pointer;
 }
 .filter-pill:hover { border-color: var(--teal); color: var(--ink); }
 .filter-pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }

@@ -534,6 +534,10 @@ function loadProfile() {
 }
 let profile = loadProfile();
 function saveProfile() { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch {} }
+// Explanatory notices dismiss only until the next page load — a refresh brings them back,
+// so an accidental close is never permanent.
+let guideDismissedNow = false;
+let graphWhyDismissedNow = false;
 
 function emptyDocState() {
   return { terms: new Set(), openGaps: new Set(), deepGaps: new Set(), wrongSet: {}, missedGap: {}, simplified: {}, simpLoading: {}, brief: null, briefLoading: false, tr: null, beforeRating: null, afterRating: null, followupQ: "", followupA: "", followupLoading: false };
@@ -812,11 +816,11 @@ function updateGraphBanner() {
 function updateGraphWhyBanner() {
   const el = document.getElementById("graph-why-banner");
   if (!el) return;
-  if (profile.graphWhyDismissed) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+  if (graphWhyDismissedNow) { el.classList.add("hidden"); el.innerHTML = ""; return; }
   const t = UI[lang] || UI.en;
   el.innerHTML = `<span><span class="notice-badge">${esc(t.graphWhyTitle)}</span>${esc(t.graphWhyDesc)}</span><button type="button" id="dismiss-graph-why-btn" class="top-btn" aria-label="${esc(t.close)}" title="${esc(t.close)}">✕</button>`;
   el.classList.remove("hidden");
-  document.getElementById("dismiss-graph-why-btn").onclick = () => { profile.graphWhyDismissed = true; saveProfile(); el.classList.add("hidden"); };
+  document.getElementById("dismiss-graph-why-btn").onclick = () => { graphWhyDismissedNow = true; el.classList.add("hidden"); };
 }
 
 function buildGraphData() {
@@ -1446,7 +1450,7 @@ function render() {
 
   const pasteBtnEl = document.getElementById("paste-btn");
   pasteBtnEl.textContent = t.paste;
-  pasteBtnEl.classList.toggle("hidden", !profile.guideDismissed);
+  pasteBtnEl.classList.toggle("hidden", !guideDismissedNow);
   if (document.getElementById("drawer-kicker")) document.getElementById("drawer-kicker").textContent = t.drawerKicker;
   document.getElementById("drawer-title").textContent = t.drawerTitle;
   document.getElementById("dropzone-label").textContent = t.dropLabel;
@@ -1487,7 +1491,7 @@ function render() {
   });
 
   let hintHtml = "";
-  if (!profile.guideDismissed) {
+  if (!guideDismissedNow) {
     hintHtml = `<div class="onboarding-card">
       <button type="button" id="dismiss-guide-btn" class="top-btn onboarding-close" aria-label="${esc(t.close)}" title="${esc(t.close)}">✕</button>
       <div class="onboarding-copy">
@@ -1640,7 +1644,7 @@ function render() {
     }
   };
   const dismissGuideBtn = document.getElementById("dismiss-guide-btn");
-  if (dismissGuideBtn) dismissGuideBtn.onclick = () => { profile.guideDismissed = true; saveProfile(); render(); };
+  if (dismissGuideBtn) dismissGuideBtn.onclick = () => { guideDismissedNow = true; render(); };
 
   const cnBtn = document.getElementById("copy-notes-btn");
   if (cnBtn) cnBtn.onclick = async () => {

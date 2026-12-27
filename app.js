@@ -184,7 +184,7 @@ const UI = {
     gSearch: "Search nodes...",
     lgDomain: "Domain", lgPrereq: "Prerequisite (bigger = more blocks)", lgOpen: "Topic", lgDone: "Mastered",
     gEmptyTitle: "Click any node on the graph",
-    gEmptyDesc: "Click a topic to highlight its 1→2→3 path, or use 'Connect 2 Nodes' above to discover how two subjects relate.",
+    gEmptyDesc: "Click a node to see its learning path.",
     gConnected: "Connected nodes", gOpenMap: "Open in Read & Zoom →",
     gBridgeBtn: "↔ Connect 2 Nodes", gBridgeStep1: "Step 1 of 2: Click ANY first topic or prerequisite node on the graph.",
     gBridgeStep2: (lbl) => `Step 2 of 2: Now click a second node to connect with "${lbl}".`,
@@ -277,7 +277,7 @@ const UI = {
     gSearch: "Szukaj węzłów...",
     lgDomain: "Dziedzina", lgPrereq: "Podstawa (większy = więcej luk)", lgOpen: "Temat", lgDone: "Opanowane",
     gEmptyTitle: "Kliknij dowolny węzeł na grafie",
-    gEmptyDesc: "Kliknij temat, żeby podświetlić ścieżkę 1→2→3, albo kliknij 'Połącz 2 węzły' na pasku wyżej, żeby połączyć dwie dziedziny przez AI.",
+    gEmptyDesc: "Kliknij węzeł, aby zobaczyć ścieżkę nauki.",
     gConnected: "Powiązane węzły", gOpenMap: "Otwórz w Czytniku →",
     gBridgeBtn: "↔ Połącz 2 węzły", gBridgeStep1: "Krok 1 z 2: Kliknij PIERWSZY temat lub podstawę na grafie.",
     gBridgeStep2: (lbl) => `Krok 2 z 2: Teraz kliknij DRUGI węzeł, aby połączyć go z „${lbl}”.`,
@@ -351,7 +351,7 @@ const UI = {
     errLocal: "La IA en vivo funciona en Vercel.",
     gfAll: "Todo", gfTopics: "Temas", gfPrereqs: "Bases", gfMastered: "Dominado", gfReview: "Repasar",
     gSearch: "Buscar nodos...", lgDomain: "Área", lgPrereq: "Base", lgOpen: "Tema", lgDone: "Dominado",
-    gEmptyTitle: "Pulsa un nodo", gEmptyDesc: "Pulsa un tema para ver la ruta 1→2→3 o conecta 2 nodos con IA.",
+    gEmptyTitle: "Pulsa un nodo", gEmptyDesc: "Pulsa un nodo para ver la ruta de aprendizaje.",
     gConnected: "Conectados", gOpenMap: "Abrir en Lector →",
     gBridgeBtn: "↔ Conectar 2 nodos", gBridgeStep1: "Paso 1 de 2: Pulsa el primer tema o base en el grafo.",
     gBridgeStep2: (lbl) => `Paso 2 de 2: Pulsa un segundo nodo para conectarlo con "${lbl}".`,
@@ -421,7 +421,7 @@ const UI = {
     errLocal: "Live-KI läuft auf Vercel.",
     gfAll: "Alle", gfTopics: "Themen", gfPrereqs: "Grundlagen", gfMastered: "Gemeistert", gfReview: "Wiederholen",
     gSearch: "Knoten suchen...", lgDomain: "Bereich", lgPrereq: "Grundlage", lgOpen: "Thema", lgDone: "Gemeistert",
-    gEmptyTitle: "Knoten anklicken", gEmptyDesc: "Zeigt Lernpfad 1→2→3 oder verbindet 2 Knoten mit KI.",
+    gEmptyTitle: "Knoten anklicken", gEmptyDesc: "Klicke einen Knoten für den Lernpfad.",
     gConnected: "Verbunden", gOpenMap: "Im Leser öffnen →",
     gBridgeBtn: "↔ 2 Knoten verbinden", gBridgeStep1: "Schritt 1 von 2: Klicke auf den ersten Knoten im Graphen.",
     gBridgeStep2: (lbl) => `Schritt 2 von 2: Klicke auf einen zweiten Knoten für "${lbl}".`,
@@ -920,8 +920,8 @@ function renderInspector(node, nodes, edges) {
       ? `<details class="bridge-list"${bridgeListOpen ? " open" : ""}><summary>${esc(t.gBridgesList)} (${totalBridges})</summary>${bridgePaginationHtml}<div class="bridge-list-items">${bridgeCards}</div></details>`
       : "";
     const demo = DEMO_BRIDGE_I18N[lang] || DEMO_BRIDGE_I18N.en;
-    const demoHtml = `<div class="demo-bridge-box"><span class="kicker">↔ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span><div class="side-muted" style="margin:6px 0 0;font-size:0.8rem;">${esc(demo.example)}</div></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><ol><li>${esc(t.gHow1)}</li><li>${esc(t.gHow2)}</li><li>${esc(t.gHow3)}</li></ol></div>`;
-    panel.innerHTML = `<span class="kicker ink">${esc(t.navGraph)}</span><h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p><div class="prog-sub" style="margin-top:6px;">${nodes.length} nodes · ${edges.length} links</div>${bridgeListHtml}${demoHtml}`;
+    const demoHtml = `<div class="demo-bridge-box"><span class="kicker">↔ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span><div class="side-muted" style="margin:6px 0 0;font-size:0.8rem;">${esc(demo.example)}</div></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><p style="margin:6px 0 0;">${esc(t.gHow1)} ${esc(t.gHow2)} ${esc(t.gHow3)}</p></div>`;
+    panel.innerHTML = `<h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p>${bridgeListHtml}${demoHtml}`;
     const bridgeDetails = panel.querySelector(".bridge-list");
     if (bridgeDetails) {
       bridgeDetails.querySelector("summary").onclick = (e) => {

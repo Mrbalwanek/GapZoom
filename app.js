@@ -153,7 +153,7 @@ const UI = {
     introStep1: "Reveal the missing step", introStep2: "Find the prerequisite", introStep3: "Apply it in a new context",
     beforeClarity: "Before zooming — how clear is this?",
     afterClarity: "Now — how clear is it?",
-    rate1: "1: Not at all clear", rate5: "5: Completely clear",
+    rate1: "1: Not at all clear", rate5: "5: Completely clear", startHere: "START HERE ↓", step3Note: "(outside the example)",
     graphWhyTitle: "Why this graph?", graphWhyDesc: "Subjects look separate in textbooks, but they share hidden prerequisites. Click a node to see its learning path, or connect two nodes to find a hidden bridge.",
     claritySaved: "Shift:",
     followupTitle: "Still unclear? Ask one focused question:",
@@ -246,7 +246,7 @@ const UI = {
     introStep1: "Rozwiń brakujący krok", introStep2: "Znajdź podstawę", introStep3: "Zastosuj w nowej sytuacji",
     beforeClarity: "Przed zoomem — na ile to rozumiesz?",
     afterClarity: "A teraz — na ile jest jasne?",
-    rate1: "1: Wcale niejasne", rate5: "5: Całkowicie jasne",
+    rate1: "1: Wcale niejasne", rate5: "5: Całkowicie jasne", startHere: "ZACZNIJ TUTAJ ↓", step3Note: "(poza przykładem)",
     graphWhyTitle: "Po co jest ten graf?", graphWhyDesc: "W podręcznikach przedmioty wyglądają osobno, ale mają wspólne ukryte podstawy. Kliknij węzeł, aby zobaczyć ścieżkę nauki, albo połącz dwa węzły i znajdź ukryty most.",
     claritySaved: "Zmiana:",
     followupTitle: "Nadal czegoś nie łapiesz? Zadaj krótkie pytanie:",
@@ -331,7 +331,7 @@ const UI = {
     introDesc: "Pega un párrafo del libro, tus apuntes o un fragmento de PDF. GapZoom mostrará los pasos omitidos, identificará la base que falta y comprobará si puedes usar la idea en otro contexto.",
     introPaste: "Pega tu propio texto", introExample: "Usa el ejemplo de abajo", introInputHint: "Un párrafo, una definición o varias frases confusas — hasta 5000 caracteres.",
     introStep1: "Abre el paso omitido", introStep2: "Encuentra la base", introStep3: "Aplícalo en un contexto nuevo",
-    beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", rate1: "1: Nada claro", rate5: "5: Totalmente claro", graphWhyTitle: "¿Para qué es este grafo?", graphWhyDesc: "En los libros las materias parecen separadas, pero comparten bases ocultas. Pulsa un nodo para ver la ruta de aprendizaje o conecta dos nodos para hallar un puente oculto.", claritySaved: "Mejora:",
+    beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", rate1: "1: Nada claro", rate5: "5: Totalmente claro", startHere: "EMPIEZA AQUÍ ↓", step3Note: "(fuera del ejemplo)", graphWhyTitle: "¿Para qué es este grafo?", graphWhyDesc: "En los libros las materias parecen separadas, pero comparten bases ocultas. Pulsa un nodo para ver la ruta de aprendizaje o conecta dos nodos para hallar un puente oculto.", claritySaved: "Mejora:",
     followupTitle: "¿Aún dudas? Pregunta:", followupPh: "ej. ¿Por qué no se equilibra solo?",
     followupBtn: "Preguntar", followupLoading: "Pensando...",
     gapBtn: "Abrir paso omitido", openTag: "ABRIR",
@@ -401,7 +401,7 @@ const UI = {
     introDesc: "Füge einen Absatz aus dem Lehrbuch, deine Notizen oder einen PDF-Ausschnitt ein. GapZoom zeigt ausgelassene Schritte, findet die fehlende Grundlage und prüft, ob du das Wissen in einem neuen Kontext anwenden kannst.",
     introPaste: "Eigenen Text einfügen", introExample: "Beispiel unten nutzen", introInputHint: "Ein Absatz, eine Definition oder einige unklare Sätze — bis zu 5000 Zeichen.",
     introStep1: "Fehlenden Schritt öffnen", introStep2: "Grundlage finden", introStep3: "Neu anwenden",
-    beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", rate1: "1: Gar nicht klar", rate5: "5: Völlig klar", graphWhyTitle: "Wozu dieser Graph?", graphWhyDesc: "In Lehrbüchern wirken Fächer getrennt, teilen aber verborgene Grundlagen. Klicke einen Knoten für den Lernpfad oder verbinde zwei Knoten zu einer Brücke.", claritySaved: "Zuwachs:",
+    beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", rate1: "1: Gar nicht klar", rate5: "5: Völlig klar", startHere: "HIER STARTEN ↓", step3Note: "(außerhalb des Beispiels)", graphWhyTitle: "Wozu dieser Graph?", graphWhyDesc: "In Lehrbüchern wirken Fächer getrennt, teilen aber verborgene Grundlagen. Klicke einen Knoten für den Lernpfad oder verbinde zwei Knoten zu einer Brücke.", claritySaved: "Zuwachs:",
     followupTitle: "Noch unklar? Kurze Rückfrage:", followupPh: "z.B. Warum gleicht es sich nicht aus?",
     followupBtn: "Fragen", followupLoading: "Denke...",
     gapBtn: "Schritt öffnen", openTag: "ÖFFNEN",
@@ -814,7 +814,7 @@ function updateGraphWhyBanner() {
   if (!el) return;
   if (profile.graphWhyDismissed) { el.classList.add("hidden"); el.innerHTML = ""; return; }
   const t = UI[lang] || UI.en;
-  el.innerHTML = `<span><strong>${esc(t.graphWhyTitle)}</strong> ${esc(t.graphWhyDesc)}</span><button type="button" id="dismiss-graph-why-btn" class="top-btn" aria-label="${esc(t.close)}" title="${esc(t.close)}">✕</button>`;
+  el.innerHTML = `<span><span class="notice-badge">${esc(t.graphWhyTitle)}</span>${esc(t.graphWhyDesc)}</span><button type="button" id="dismiss-graph-why-btn" class="top-btn" aria-label="${esc(t.close)}" title="${esc(t.close)}">✕</button>`;
   el.classList.remove("hidden");
   document.getElementById("dismiss-graph-why-btn").onclick = () => { profile.graphWhyDismissed = true; saveProfile(); el.classList.add("hidden"); };
 }
@@ -1490,6 +1490,7 @@ function render() {
     hintHtml = `<div class="onboarding-card">
       <button type="button" id="dismiss-guide-btn" class="top-btn onboarding-close" aria-label="${esc(t.close)}" title="${esc(t.close)}">✕</button>
       <div class="onboarding-copy">
+        <div class="notice-badge">${esc(t.startHere)}</div>
         <span class="kicker teal">${esc(t.introKicker)}</span>
         <strong>${esc(t.introTitle)}</strong>
         <span>${esc(t.introDesc)}</span>
@@ -1501,7 +1502,7 @@ function render() {
         <div class="onboarding-steps">
           <span><b>1</b>${esc(t.introStep1)}</span><i>→</i>
           <span><b>2</b>${esc(t.introStep2)}</span><i>→</i>
-          <span><b>3</b>${esc(t.introStep3)}</span>
+          <span class="step-outside"><b>3</b>${esc(t.introStep3)} <span class="step-note">${esc(t.step3Note)}</span></span>
         </div>
       </div>
     </div>`;
@@ -1577,11 +1578,13 @@ function render() {
       </div>
     </div>
     <h1>${esc(cur.title)}</h1>
-    ${hintHtml}
     ${viewMode === "zoom" ? `<div class="stage">${stage.html}<div class="stage-caption">${esc(stage.cap)}</div></div>` : ""}
     ${clarityHtml}
     ${bodyHtml}
   `;
+
+  const onboardingSlot = document.getElementById("onboarding-slot");
+  if (onboardingSlot) { onboardingSlot.innerHTML = hintHtml; onboardingSlot.classList.toggle("hidden", !hintHtml); }
 
   const primaryGap = anyOpen ? cur.gaps[Array.from(st.openGaps)[0]] : null;
   document.getElementById("side").innerHTML = `

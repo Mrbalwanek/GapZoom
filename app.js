@@ -1445,7 +1445,9 @@ function render() {
   const trPassed = trDone && !!tc?.options?.[st.tr]?.correct;
   if (trDone) updateDocMastery(docKey(), true, trPassed, anyMissed);
 
-  document.getElementById("paste-btn").textContent = t.paste;
+  const pasteBtnEl = document.getElementById("paste-btn");
+  pasteBtnEl.textContent = t.paste;
+  pasteBtnEl.classList.toggle("hidden", !profile.guideDismissed);
   if (document.getElementById("drawer-kicker")) document.getElementById("drawer-kicker").textContent = t.drawerKicker;
   document.getElementById("drawer-title").textContent = t.drawerTitle;
   document.getElementById("dropzone-label").textContent = t.dropLabel;
@@ -1491,7 +1493,6 @@ function render() {
       <button type="button" id="dismiss-guide-btn" class="top-btn onboarding-close" aria-label="${esc(t.close)}" title="${esc(t.close)}">✕</button>
       <div class="onboarding-copy">
         <div class="notice-badge">${esc(t.startHere)}</div>
-        <span class="kicker teal">${esc(t.introKicker)}</span>
         <strong>${esc(t.introTitle)}</strong>
         <span>${esc(t.introDesc)}</span>
         <div class="onboarding-actions">

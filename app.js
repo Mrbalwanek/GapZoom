@@ -154,7 +154,7 @@ const UI = {
     beforeClarity: "Before zooming — how clear is this?",
     afterClarity: "Now — how clear is it?",
     rate1: "1: Not at all clear", rate5: "5: Completely clear", startHere: "START HERE ↓", step3Note: "(outside the example)",
-    graphWhyTitle: "Why this graph?", graphWhyDesc: "Separate subjects, shared hidden prerequisites. Click a node to explore — or connect two to find a bridge.",
+    graphWhyTitle: "Why this graph?", graphWhyDesc: "A map of links between topics and subjects: it shows which prerequisites you need to understand a topic and where different subjects share the same underlying principles. Click a node to see its learning path and connections. Use 'Connect 2 Nodes' to link any two topics — AI reveals the shared principle.",
     claritySaved: "Shift:",
     followupTitle: "Still unclear? Ask one focused question:",
     followupPh: "e.g. Why doesn't the charge just stay balanced?",
@@ -247,7 +247,7 @@ const UI = {
     beforeClarity: "Przed zoomem — na ile to rozumiesz?",
     afterClarity: "A teraz — na ile jest jasne?",
     rate1: "1: Wcale niejasne", rate5: "5: Całkowicie jasne", startHere: "ZACZNIJ TUTAJ ↓", step3Note: "(poza przykładem)",
-    graphWhyTitle: "Po co jest ten graf?", graphWhyDesc: "Osobne przedmioty, wspólne ukryte podstawy. Kliknij węzeł albo połącz dwa, aby znaleźć most.",
+    graphWhyTitle: "Po co jest ten graf?", graphWhyDesc: "Mapa powiązań między tematami i przedmiotami: pokazuje, jakich podstaw potrzebujesz, aby zrozumieć dany temat, i gdzie różne przedmioty mają wspólne ukryte zasady. Kliknij węzeł, aby zobaczyć ścieżkę nauki i powiązania. Przycisk „Połącz 2 węzły” łączy dowolne dwa tematy — AI pokaże wspólną zasadę.",
     claritySaved: "Zmiana:",
     followupTitle: "Nadal czegoś nie łapiesz? Zadaj krótkie pytanie:",
     followupPh: "np. Czemu ten ładunek sam się nie wyrównuje?",
@@ -331,7 +331,7 @@ const UI = {
     introDesc: "Pega un párrafo del libro, tus apuntes o un fragmento de PDF. GapZoom mostrará los pasos omitidos, identificará la base que falta y comprobará si puedes usar la idea en otro contexto.",
     introPaste: "Pega tu propio texto", introExample: "Usa el ejemplo de abajo", introInputHint: "Un párrafo, una definición o varias frases confusas — hasta 5000 caracteres.",
     introStep1: "Abre el paso omitido", introStep2: "Encuentra la base", introStep3: "Aplícalo en un contexto nuevo",
-    beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", rate1: "1: Nada claro", rate5: "5: Totalmente claro", startHere: "EMPIEZA AQUÍ ↓", step3Note: "(fuera del ejemplo)", graphWhyTitle: "¿Para qué es este grafo?", graphWhyDesc: "Materias separadas, bases ocultas compartidas. Pulsa un nodo o conecta dos para hallar un puente.", claritySaved: "Mejora:",
+    beforeClarity: "Antes — ¿qué tan claro?", afterClarity: "¿Y ahora?", rate1: "1: Nada claro", rate5: "5: Totalmente claro", startHere: "EMPIEZA AQUÍ ↓", step3Note: "(fuera del ejemplo)", graphWhyTitle: "¿Para qué es este grafo?", graphWhyDesc: "Un mapa de enlaces entre temas y materias: muestra qué bases necesitas para entender un tema y dónde materias distintas comparten los mismos principios ocultos. Pulsa un nodo para ver su ruta de aprendizaje y conexiones. «Conectar 2 nodos» enlaza dos temas: la IA revela el principio común.", claritySaved: "Mejora:",
     followupTitle: "¿Aún dudas? Pregunta:", followupPh: "ej. ¿Por qué no se equilibra solo?",
     followupBtn: "Preguntar", followupLoading: "Pensando...",
     gapBtn: "Abrir paso omitido", openTag: "ABRIR",
@@ -401,7 +401,7 @@ const UI = {
     introDesc: "Füge einen Absatz aus dem Lehrbuch, deine Notizen oder einen PDF-Ausschnitt ein. GapZoom zeigt ausgelassene Schritte, findet die fehlende Grundlage und prüft, ob du das Wissen in einem neuen Kontext anwenden kannst.",
     introPaste: "Eigenen Text einfügen", introExample: "Beispiel unten nutzen", introInputHint: "Ein Absatz, eine Definition oder einige unklare Sätze — bis zu 5000 Zeichen.",
     introStep1: "Fehlenden Schritt öffnen", introStep2: "Grundlage finden", introStep3: "Neu anwenden",
-    beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", rate1: "1: Gar nicht klar", rate5: "5: Völlig klar", startHere: "HIER STARTEN ↓", step3Note: "(außerhalb des Beispiels)", graphWhyTitle: "Wozu dieser Graph?", graphWhyDesc: "Getrennte Fächer, gemeinsame Grundlagen. Klicke einen Knoten oder verbinde zwei zu einer Brücke.", claritySaved: "Zuwachs:",
+    beforeClarity: "Vorher — wie klar?", afterClarity: "Und jetzt?", rate1: "1: Gar nicht klar", rate5: "5: Völlig klar", startHere: "HIER STARTEN ↓", step3Note: "(außerhalb des Beispiels)", graphWhyTitle: "Wozu dieser Graph?", graphWhyDesc: "Eine Karte der Verbindungen zwischen Themen und Fächern: Sie zeigt, welche Grundlagen du für ein Thema brauchst und wo verschiedene Fächer dieselben verborgenen Prinzipien teilen. Klicke einen Knoten für seinen Lernpfad und seine Verbindungen. „2 Knoten verbinden“ verlinkt zwei Themen — die KI zeigt das gemeinsame Prinzip.", claritySaved: "Zuwachs:",
     followupTitle: "Noch unklar? Kurze Rückfrage:", followupPh: "z.B. Warum gleicht es sich nicht aus?",
     followupBtn: "Fragen", followupLoading: "Denke...",
     gapBtn: "Schritt öffnen", openTag: "ÖFFNEN",
@@ -919,7 +919,7 @@ function renderInspector(node, nodes, edges) {
       ? `<details class="bridge-list"${bridgeListOpen ? " open" : ""}><summary>${esc(t.gBridgesList)} (${totalBridges})</summary>${bridgePaginationHtml}<div class="bridge-list-items">${bridgeCards}</div></details>`
       : "";
     const demo = DEMO_BRIDGE_I18N[lang] || DEMO_BRIDGE_I18N.en;
-    const demoHtml = `<div class="demo-bridge-box"><span class="kicker">↔ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span></div><div class="howto-box"><span class="kicker ink">${esc(t.gHowTitle)}</span><p style="margin:6px 0 0;">${esc(t.gHow1)} ${esc(t.gHow2)}</p></div>`;
+    const demoHtml = `<div class="demo-bridge-box"><span class="kicker">↔ ${esc(t.gDemoTitle)}</span><strong>${esc(demo.principle)}</strong><span>${esc(demo.explanation)}</span></div>`;
     panel.innerHTML = `<h3>${esc(t.gEmptyTitle)}</h3><p class="side-muted">${esc(t.gEmptyDesc)}</p>${bridgeListHtml}${demoHtml}`;
     const bridgeDetails = panel.querySelector(".bridge-list");
     if (bridgeDetails) {

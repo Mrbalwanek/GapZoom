@@ -912,6 +912,7 @@ function renderInspector(node, nodes, edges) {
         <button type="button" class="bridge-delete" data-delete-bridge="${index}" aria-label="${esc(t.gBridgeDelete)}" title="${esc(t.gBridgeDelete)}">×</button>
         <strong class="bridge-route">${esc(labelFor(b.source))} ↔ ${esc(labelFor(b.target))}</strong>
         <span class="bridge-principle">${esc(b.principle)}</span>
+        <span>${esc(b.explanation || "")}</span>
       </div>`;
     }).join("");
     const bridgePaginationHtml = pageCount > 1 ? `<div class="bridge-pagination">
